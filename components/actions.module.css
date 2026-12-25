@@ -42,3 +42,16 @@
 .secondary:hover .arrow {
   transform: translateX(3px);
 }
+
+@media (max-width: 760px) {
+  .actions {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .primary {
+    height: 44px;
+    padding: 0 16px;
+    font-size: 14.5px;
+  }
+}

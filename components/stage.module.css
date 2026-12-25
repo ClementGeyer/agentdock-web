@@ -140,3 +140,43 @@
   margin: 0 10px;
   background: rgba(255, 255, 255, 0.12);
 }
+
+@media (max-width: 760px) {
+  .stage {
+    width: calc(100% - 40px);
+  }
+
+  .frame {
+    aspect-ratio: 350 / 384;
+    border-radius: 14px;
+  }
+
+  /* A close-up of the bottom-right corner, where the dock is. At this fixed
+     scale 1040x598 is smaller than the frame from about 390px up, so the
+     wallpaper grows to the size of the frame. */
+  .desktop {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    min-width: calc(100cqw / 0.64);
+    min-height: calc(100cqw / 0.64 * 384 / 350);
+    transform: scale(0.64);
+    transform-origin: 100% 100%;
+  }
+
+  /* Two rows: the views, then the scenes. */
+  .controls {
+    flex-direction: column;
+    margin-top: 16px;
+    font-size: 12px;
+  }
+
+  .control {
+    padding: 6px 7px;
+  }
+
+  .rule {
+    display: none;
+  }
+}

@@ -29,3 +29,23 @@
   color: var(--ink);
   font-weight: 500;
 }
+
+@media (max-width: 760px) {
+  .trust {
+    padding-top: 88px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 36px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .prose {
+    font-size: 16px;
+  }
+}

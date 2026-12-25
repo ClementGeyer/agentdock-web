@@ -6,7 +6,7 @@
 
 Next.js 16 (App Router, TypeScript) app deployed on Vercel: `main` is production, `debug` and pull requests get preview deployments.
 
-There is one route, `/`, prerendered as static HTML. It stacks the six blocks of `docs/DESIGN.md`. Block 3, the Windows 11 stage, is the only interactive part and the only Client Component; its content is a fixed mock, not live data. The ≤ 760 px layout is not built yet: below that width the stage is the whole desktop, scaled down.
+There is one route, `/`, prerendered as static HTML. It stacks the six blocks of `docs/DESIGN.md`. Block 3, the Windows 11 stage, is the only interactive part and the only Client Component; its content is a fixed mock, not live data. There is one breakpoint, 760 px; below it the stage is a close-up of the desktop's bottom-right corner.
 
 ## Folders
 
@@ -28,6 +28,7 @@ None. No API routes, no database, no third-party scripts and no environment vari
 - **Vitest + Testing Library + jsdom** for tests, the setup the Next.js docs recommend. `npm test` is `vitest run`, so it exits. `@vitejs/plugin-react` is left out: Vitest compiles the JSX without it.
 - **`@/` points to the repo root.** It is declared once, in `tsconfig.json`; Vitest reads it from there (`resolve.tsconfigPaths`).
 - **CSS Modules and CSS variables**, no styling library. A color used in several places is a variable in `globals.css`; a value used once stays in its module.
+- **The mobile layout is CSS only.** A module that needs mobile rules ends with one `@media (max-width: 760px)` block, and `globals.css` has the one for `.wrap`. `panel` and `pill` have none: only the scale of the desktop changes. The width is repeated because a media query cannot read a CSS variable. The markup is the same at every width: the desktop line breaks, the taskbar icons and the `|` of the control strip are hidden with `display: none`.
 - **Fonts come from `next/font/google`**, which downloads them at build time and serves them from our own domain. `adjustFontFallback` is off so the font stacks are exactly those of `docs/DESIGN.md`.
 - **The stage reads the query string in the browser**, with `useSyncExternalStore`, so `/` stays static. The HTML always holds the default state (panel open, Needs you), which can show for a moment before `?view=` or `?scene=` applies on a slow connection. Avoiding that needs an inline script that repeats the parsing and the scenes, which is not worth it for a preview link.
 - **`data-open` and `data-scene` on the dock drive the look** of the pill and the panel. Their CSS Modules select on these attributes instead of receiving more props.
@@ -46,7 +47,9 @@ None. No API routes, no database, no third-party scripts and no environment vari
 - `npm run build` needs network access to Google Fonts.
 - `next/font/google` only works inside the Next.js compiler. A test that imports `app/layout.tsx` must mock it, as `app/layout.test.tsx` does.
 - At 1440×900 the stage frame ends 2 px above the fold. Any extra height in the nav or hero pushes it below, which `docs/DESIGN.md` forbids.
-- The desktop is authored at 1040×598 px and scaled to the frame, so a size in `taskbar`, `pill` or `panel` is about 17% smaller on screen at full width.
-- The stage scale is declared twice in `stage.module.css`. The first line is the fallback for browsers that cannot divide two CSS lengths; without it they would cut the pill and the panel off.
+- The desktop is authored at 1040×598 px and scaled to the frame, so a size in `taskbar`, `pill` or `panel` is about 17% smaller on screen at full width, and 36% smaller at ≤ 760 px, where the scale is fixed at 0.64.
+- At ≤ 760 px the desktop has a minimum size tied to the frame. Without it, 1040×598 at 0.64 is smaller than the frame from about 390 px up and the wallpaper stops short. Its `384 / 350` is the `aspect-ratio` of the frame: change both together.
+- `overflow-x: hidden` on `body` hides an overflow without fixing it. Turn it off when checking the mobile layout.
+- The desktop stage scale is declared twice in `stage.module.css`. The first line is the fallback for browsers that cannot divide two CSS lengths; without it they would cut the pill and the panel off.
 - The frame is positioned and has a large shadow, so it paints over any unpositioned text that follows it. That is why the control strip is `position: relative`.
 - Vitest cannot render `async` Server Components. Keep components synchronous if they need a unit test.
