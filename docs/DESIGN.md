@@ -35,7 +35,7 @@ High-craft dark-minimal, at the level of Alcove, Linear and Ghostty. Typography,
 - Text selection: background \`rgba(208,215,227,0.22)\`, text \`#fff\`.
 - Keyboard focus: \`:focus-visible { outline: 2px solid #D0D7E3; outline-offset: 3px; border-radius: 6px; }\`
 - Links inherit color and have no underline.
-- Page metadata: \`<title>agentdock — See which agent needs you, without opening GitHub.</title>\`, description \`A small Windows pill that follows every issue from queued to merged.\`, \`lang="en"\`.
+- Page metadata: \`<title>agentdock — Track your coding agent fleet from your desktop.</title>\`, description \`A small Windows pill that follows every issue from queued to merged.\`, \`lang="en"\`.
 
 ---
 
@@ -52,12 +52,12 @@ Contrast is measured against the page ground \`#050507\` unless noted. Ratios ar
 | Hover surface | \`#141419\` | Header icon buttons in the panel on hover | decorative |
 | Primary ink | \`#F5F7FA\` | Headings, wordmark, active controls, primary button fill | 18.97:1 |
 | Secondary ink | \`#A1A7B3\` | Subhead, body prose, nav links, state descriptions | 8.43:1 |
-| Faint metadata | \`#8A909C\` | Meta line, control strip, footer, queue hint, model line | 6.35:1 |
+| Faint metadata | \`#8A909C\` | Meta line, preview capsule, footer, queue hint, model line | 6.35:1 |
 | Inline code | \`#D0D7E3\` | \`gh\` in running text | 14.07:1 |
 | Hairline | \`rgba(255,255,255,0.08)\` | Section rules, footer rule, taskbar top edge | decorative |
 | Frame rim | \`rgba(255,255,255,0.10)\` | 1 px ring around the desktop frame | decorative |
 | Nav Download outline | \`rgba(255,255,255,0.12)\`, hover \`rgba(255,255,255,0.22)\` | Inset 1 px ring | decorative |
-| Control separator | \`rgba(255,255,255,0.12)\` | Vertical rule in the control strip | decorative |
+| Control separator | \`rgba(255,255,255,0.12)\` | Vertical rule in the preview capsule | decorative |
 | Top light | \`radial-gradient(ellipse 70% 60% at 50% -10%, rgba(150,162,186,0.13), rgba(90,100,125,0.05) 45%, transparent 72%)\` | One atmospheric wash, 820 px tall, behind the top of the page | — |
 | Focus ring | \`#D0D7E3\` | Keyboard focus | 14.07:1 |
 
@@ -123,7 +123,7 @@ All text colors meet WCAG AA (≥ 4.5:1). The asleep rim and dividers are decora
 | Primary button | 15 px | 500 | — | \`-0.005em\` | \`#050507\` on \`#F5F7FA\` |
 | Secondary link | 15 px | 500 | — | — | \`#A1A7B3\` |
 | Meta line | 13 px | 400 | — | \`0.005em\` | \`#8A909C\` |
-| Control strip | 13 px | 500 | 1 | — | \`#8A909C\`, pressed \`#F5F7FA\` |
+| Preview capsule | 13 px | 500 | 1 | — | \`#8A909C\`, pressed \`#F5F7FA\` |
 | State title | 16 px | 500 | — | \`-0.01em\` | \`#F5F7FA\` |
 | State sentence | 14.5 px | 400 | 1.6 | — | \`#A1A7B3\` |
 | Trust heading | 34 px | 600 | 1.12 | \`-0.03em\` | \`#F5F7FA\` |
@@ -165,7 +165,7 @@ All text colors meet WCAG AA (≥ 4.5:1). The asleep rim and dividers are decora
 | H1 → sub | 16 px |
 | Sub → actions | 20 px |
 | Actions → meta | 14 px |
-| Frame → control strip | 22 px |
+| Frame → preview capsule | 16 px (8 px at desktop widths ≥ 761 px, so the stage and capsule sit above the 900 px fold) |
 | Stage → states | 120 px top padding on states |
 | States → trust | 120 px top padding on trust |
 | Trust → close | 128 px top padding on close |
@@ -183,15 +183,15 @@ All text colors meet WCAG AA (≥ 4.5:1). The asleep rim and dividers are decora
 
 Centered.
 
-- H1, exact: \`See which agent needs you, without opening GitHub.\`
-  Desktop line break after the comma: \`See which agent needs you,\` / \`without opening GitHub.\` (a \`<br>\` hidden at ≤ 760 px).
-- Sub, exact: \`A small Windows pill that follows every issue from queued to merged: what Claude is coding, which checks failed, and what is waiting on you. It reads GitHub through the gh login you already have.\`
-  \`gh\` is inline mono. Desktop breaks after the colon and after "you." so the three lines are balanced; those breaks are hidden at ≤ 760 px.
+- H1, exact: \`Track your coding agent fleet from your desktop.\`
+  Desktop line break after "fleet": \`Track your coding agent fleet\` / \`from your desktop.\` (a \`<br>\` hidden at ≤ 760 px).
+- Sub, exact: \`A small Windows pill that tracks every issue from queued to merged — what your agents are coding, which checks failed, and what is waiting on you.\`
+  Agent-agnostic. No \`gh\` in the hero. Desktop line break after the em dash; that break is hidden at ≤ 760 px.
 - Actions, centered, gap 26 px:
   - Primary: \`Download for Windows\` with a 16 px Windows logo glyph → \`https://github.com/ClementGeyer/agentdock/releases/latest\`. Height 46 px, padding 0 20 px, radius 10 px, fill \`#F5F7FA\`, ink \`#050507\`, shadow \`0 1px 0 rgba(255,255,255,0.6) inset, 0 10px 30px -12px rgba(245,247,250,0.28)\`. Hover: \`#fff\`, \`translateY(-1px)\`. Transition 160 ms, easing \`cubic-bezier(0.22, 1, 0.36, 1)\`.
   - Windows glyph path (viewBox \`0 0 16 16\`, \`fill="currentColor"\`): \`M1.2 2.9 6.9 2.1v5.5H1.2V2.9Zm6.5-.9 7.1-1v6.6H7.7V2Zm0 6.4h7.1V15l-7.1-1V8.4Zm-6.5 0h5.7v5.5l-5.7-.8V8.4Z\`
   - Secondary: \`View on GitHub →\` → \`https://github.com/ClementGeyer/agentdock\`. The arrow moves \`translateX(3px)\` on hover (200 ms).
-- Meta line, exact: \`Windows · Free & MIT · Requires gh\` (\`gh\` in mono).
+- Meta line under the actions, exact: \`Free & open source · Connects in seconds\`. Do not include \`Windows\`, \`MIT\`, or \`Requires gh\`.
 
 ### Block 3 — Windows 11 desktop stage
 
@@ -235,15 +235,22 @@ Centered.
 - \`.dock\`: absolute, **\`right: 14px\`, \`bottom: 58px\`** (14 px above the 44 px taskbar), z-index 6.
 - Pill and panel are both anchored to the dock's bottom-right corner.
 
-#### Control strip
+#### Preview capsule
 
-Centered under the frame, 22 px below it. \`role="group" aria-label="Preview controls"\`. Plain text buttons, no boxes.
+A compact floating hairline capsule, centered under the frame. It replaces the old control strip (\`Expanded panel\` · \`Collapsed pill\` | \`Needs you\` · \`Coding\` · \`All asleep\`). There is no \`All asleep\` control.
 
-\`Expanded panel\` · \`Collapsed pill\` | \`Needs you\` · \`Coding\` · \`All asleep\`
+\`Needs you\` | \`Coding\` | \`Show pill\` / \`Show panel\`
 
-- Buttons: 13 px, weight 500, padding 7 px 10 px, radius 7 px, \`#8A909C\`; hover \`#A1A7B3\`; \`aria-pressed="true"\` → \`#F5F7FA\`.
-- \`·\` separators at opacity 0.5. The \`|\` is a 1×14 px rule, \`rgba(255,255,255,0.12)\`, margin 0 10 px.
-- Each group (view, scene) is wrapped so it wraps as a unit on mobile.
+- Wrapper: \`role="group" aria-label="Preview controls"\`. \`display: flex\`, centered, \`width: max-content\`, \`margin: 16px auto 0\`, \`padding: 3px\`, \`border-radius: 999px\`, background \`rgba(11, 11, 15, 0.72)\`, hairline \`box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08)\`.
+- Scene group: \`role="group" aria-label="Dock state"\`, inline-flex, gap 2 px.
+  - \`Needs you\`: 12×12 diamond mark, then the label. The mark is the S3 diamond, stroke \`#F87171\`.
+  - \`Coding\`: 13×11 three-slash mark, then the label.
+  - Marks are \`opacity: 0.55\`; the pressed scene mark is \`opacity: 1\`.
+- Buttons: inline-flex, gap 7 px, height 30 px, padding 0 12 px, no border, radius 999 px, transparent background, \`#8A909C\`, \`500 13px/1\` Inter, letter-spacing -0.005em. Hover: \`#A1A7B3\`. Transition color and background 150 ms.
+- Pressed scene button (\`aria-pressed="true"\`): background \`#181A20\`, color \`#F5F7FA\`, \`box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06)\`.
+- Separator between the scene group and the view toggle: 1×14 px, margin \`0 4px 0 6px\`, \`rgba(255,255,255,0.10)\`.
+- View toggle: one button. Label is \`Show pill\` while the panel is open, and \`Show panel\` while the pill is shown. Padding \`0 12px 0 10px\`, color \`#A1A7B3\`; hover \`#F5F7FA\`.
+- Direct click on the dock itself still toggles: clicking the collapsed pill opens the panel; clicking the open panel closes it back to the pill.
 
 ### Block 4 — Four states in one row
 
@@ -272,7 +279,7 @@ Centered under the frame, 22 px below it. \`role="group" aria-label="Preview con
 - Close: padding 128 px top, 120 px bottom, centered. Heading \`Keep your agents in sight.\` Then the same actions row as the hero: \`Download for Windows\` → \`https://github.com/ClementGeyer/agentdock/releases/latest\`, \`View on GitHub →\` → \`https://github.com/ClementGeyer/agentdock\`.
 - Footer: \`border-top: 1px solid rgba(255,255,255,0.08)\`. Inner row space-between, padding 26 px top, 30 px bottom, 13 px, \`#8A909C\`. Hover links \`#F5F7FA\`.
   - Left: \`Built by Clément Geyer (@cge_dev)\`, linked to \`https://x.com/cge_dev\`.
-  - Right, gap 22 px: \`clementgeyer.com\` → \`https://clementgeyer.com\`; \`GitHub\` → \`https://github.com/ClementGeyer/agentdock\`; \`MIT License\` → \`https://github.com/ClementGeyer/agentdock/blob/main/LICENSE\`.
+  - Right, gap 22 px: \`clementgeyer.com\` → \`https://clementgeyer.com\`; \`GitHub\` → \`https://github.com/ClementGeyer/agentdock\`; \`MIT License\` → \`https://github.com/ClementGeyer/agentdock/blob/main/LICENSE\`; subtle \`Sponsor\` → \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`. Same size and color as the other footer links.
 
 ---
 
@@ -383,23 +390,21 @@ Rendered at 14×14 in the asleep pill and asleep panel header, 16×16 in the sta
 
 ## 6. Interaction and accessibility
 
-State lives on the dock element: \`data-open\` (present = panel open) and \`data-scene\` (\`needs\` | \`coding\` | \`asleep\`).
+State lives on the dock element: \`data-open\` (present = panel open) and \`data-scene\` (\`needs\` | \`coding\`). The asleep artwork may stay in the markup, but nothing in the capsule or the query string selects it.
 
 | Trigger | Result |
 |---|---|
-| Page load, no query | Panel open and pinned, scene \`needs\` |
-| \`?view=pill\` | Panel closed, pill visible, not pinned |
-| \`?scene=coding\` / \`?scene=asleep\` / \`?scene=needs\` | Selects that scene (unknown values ignored) |
-| Pointer enters pill | Opens after **60 ms** |
-| Pointer leaves the dock while not pinned | Closes after **220 ms** |
-| Pointer re-enters the dock | Cancels a pending close |
-| Click pill | Opens and **pins** |
-| Click Pin in the header | Unpins and closes |
-| \`Expanded panel\` control | Opens and pins |
-| \`Collapsed pill\` control | Closes and unpins |
-| Scene controls | Switch scene; open/closed state unchanged |
+| Page load, no query | Panel open, scene \`needs\` |
+| \`?view=pill\` | Panel closed, pill visible |
+| \`?scene=coding\` / \`?scene=needs\` | Selects that scene |
+| \`?scene=asleep\` or any other unknown scene | Ignored; scene stays \`needs\` |
+| Click pill | Opens the panel |
+| Click the open panel | Closes it back to the pill |
+| Capsule view toggle | Toggles open and closed. Label \`Show pill\` when open, \`Show panel\` when closed |
+| Capsule \`Needs you\` / \`Coding\` | Switch scene; open/closed state unchanged |
 
-- Controls reflect state with \`aria-pressed\`: the view button matching the current open/closed state, and the active scene button.
+- Scene buttons reflect the active scene with \`aria-pressed\`. The view toggle label follows the open/closed state.
+- Pin and Settings stay in the panel header. They are not preview controls.
 - Scene visibility: only the active scene's content renders, in both pill and panel.
 - Keyboard: pill, Pin, Settings and control buttons are real \`<button>\`s and reachable by Tab, with the shared focus ring. Enter/Space activate them.
 - Accessible names: \`Open AgentDock\` (pill), \`Unpin\` (Pin), \`Settings\`, \`Primary\` (nav), \`Preview controls\`, \`AgentDock on a Windows 11 desktop\`, \`The four states\`. Decorative SVGs and the taskbar are \`aria-hidden="true"\`.
@@ -420,13 +425,15 @@ One breakpoint: **\`max-width: 760px\`**. Verified at 390×844. No horizontal ov
 | Desktop frame | Radius 14 px, **\`aspect-ratio: 350 / 384\`** |
 | Desktop canvas | Close-up of the bottom-right corner: \`transform: scale(0.64)\`, \`transform-origin: 100% 100%\`, \`left: auto; right: 0; top: auto; bottom: 0\`. The panel stays legible |
 | Taskbar on mobile | Centered Start/app cluster hidden (\`display: none\`) so no glyph is sliced at the left edge. Tray and clock remain |
-| Control strip | Margin-top 16 px, 12 px, gap 0, button padding 6 px 7 px, separator margin 0 4 px. Wraps into two rows: views, then scenes |
+| Preview capsule | Stays one row. Margin-top 14 px. Buttons height 28 px, padding 0 10 px, 12.5 px |
 | States | Top padding 88 px. Grid 2×2, gap 36 px 28 px, padding-top 32 px |
 | Trust | Top padding 88 px. One column, gap 22 px, padding-top 36 px. Heading 28 px, prose 16 px |
 | Close | Padding 96 px top, 88 px bottom. Heading 34 px |
 | Footer | Column, left-aligned, gap 10 px |
 
 The product UI inside the stage keeps its authored proportions; only the canvas scale changes.
+
+At desktop widths (≥ 761 px), tighten the hero just enough that the stage and the capsule sit above the 900 px fold: nav height 56 px, hero padding 2 px top and 6 px bottom, sub margin-top 12 px, actions margin-top 14 px, meta margin-top 10 px, capsule margin-top 8 px.
 
 ---
 
@@ -435,14 +442,14 @@ The product UI inside the stage keeps its authored proportions; only the canvas 
 - [ ] Exactly six blocks, in order. No cards, badges, metrics, testimonials, logo walls or emoji.
 - [ ] Desktop stage has no editor or terminal window and no desktop icons.
 - [ ] At 1440×900 the full desktop frame, open panel and taskbar are visible above the fold; \`?view=pill\` shows the collapsed pill above the taskbar.
-- [ ] H1 and sub match the copy exactly; \`gh\` is mono.
+- [ ] H1 and sub match the v2 copy exactly. The hero does not mention \`gh\`. The under-CTA line is exactly \`Free & open source · Connects in seconds\`.
 - [ ] Panel header is icon-only: counts left, Pin + Settings right, no Lock, no summary sentence.
 - [ ] Coding status line is never truncated; model and effort sit under the track with steps and ref on the right.
 - [ ] Needs input icon is the S3 diamond everywhere, never a bullseye.
 - [ ] Trust block contains the exact sentence "agentdock only sends read queries, and the token stays in the Rust process." and the unsigned installer line. "read-only token" appears nowhere. No auto-update claim.
-- [ ] Links point to the targets listed above.
-- [ ] Hover, click, pin, query params and scene switching behave as in section 6; focus rings visible; reduced motion disables transitions.
-- [ ] At 390 px: stacked hero actions, legible bottom-right stage crop, two-row controls, 2×2 states, stacked trust, no horizontal overflow.
+- [ ] Links point to the targets listed above. The footer \`Sponsor\` link goes to \`https://github.com/sponsors/ClementGeyer\` with \`target="_blank"\` and \`rel="noopener noreferrer"\`.
+- [ ] The capsule is \`Needs you\` | \`Coding\` | \`Show pill\` / \`Show panel\`, with no \`All asleep\`. Click, query params and scene switching behave as in section 6; clicking the dock toggles pill and panel; focus rings visible; reduced motion disables transitions.
+- [ ] At 390 px: stacked hero actions, legible bottom-right stage crop, one-row preview capsule, 2×2 states, stacked trust, no horizontal overflow.
 
 ---
 
