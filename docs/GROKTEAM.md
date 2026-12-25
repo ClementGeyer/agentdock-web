@@ -1,7 +1,7 @@
 # Message à envoyer à la team Grok pour ce projet
 
 ```
-Nouveau projet : github.com/__REPO__
+Nouveau projet : github.com/ClementGeyer/agentdock-web
 
 Toi et ton équipe, vous définissez le projet avec moi et vous créez les
 issues. Claude code. Il ne voit pas nos conversations : il ne sait que ce
