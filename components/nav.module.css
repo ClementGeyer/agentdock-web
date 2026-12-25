@@ -1,0 +1,42 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.wordmark {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.github {
+  color: var(--ink-secondary);
+  transition: color 160ms;
+}
+
+.github:hover {
+  color: var(--ink);
+}
+
+.download {
+  padding: 7px 14px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition:
+    background-color 160ms,
+    box-shadow 160ms;
+}
+
+.download:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}

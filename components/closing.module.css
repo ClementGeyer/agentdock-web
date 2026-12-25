@@ -1,0 +1,12 @@
+.closing {
+  padding: 128px 0 120px;
+  text-align: center;
+}
+
+.heading {
+  margin-bottom: 28px;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
