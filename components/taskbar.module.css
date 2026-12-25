@@ -73,3 +73,11 @@
   width: 6px;
   border-left: 1px solid var(--hairline);
 }
+
+/* The stage only shows the right side of the desktop, which would cut the
+   centered icons. */
+@media (max-width: 760px) {
+  .apps {
+    display: none;
+  }
+}

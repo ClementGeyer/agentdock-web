@@ -10,3 +10,14 @@
   line-height: 1.12;
   letter-spacing: -0.035em;
 }
+
+@media (max-width: 760px) {
+  .closing {
+    padding: 96px 0 88px;
+  }
+
+  .heading {
+    margin-bottom: 26px;
+    font-size: 34px;
+  }
+}

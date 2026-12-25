@@ -33,6 +33,12 @@
   box-sizing: border-box;
 }
 
+/* Keeps iPhones from enlarging text on their own in landscape. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   background: var(--top-light) top / 100% 820px no-repeat var(--ground);
@@ -85,6 +91,18 @@ code {
 .wrap {
   width: min(1080px, 100% - 64px);
   margin-inline: auto;
+}
+
+/* The only breakpoint. Each block has its own rules for it in its module. */
+@media (max-width: 760px) {
+  /* A guard: nothing is meant to be wider than the page. */
+  body {
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    width: calc(100% - 40px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

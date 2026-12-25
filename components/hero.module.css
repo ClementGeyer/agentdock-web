@@ -34,3 +34,25 @@
   color: inherit;
   font-size: 12px;
 }
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 28px 0 32px;
+  }
+
+  .heading {
+    margin-bottom: 20px;
+    font-size: 40px;
+    line-height: 1.06;
+  }
+
+  .sub {
+    margin-bottom: 26px;
+    font-size: 16.5px;
+  }
+
+  /* The line breaks are placed for the desktop widths. */
+  .hero br {
+    display: none;
+  }
+}
