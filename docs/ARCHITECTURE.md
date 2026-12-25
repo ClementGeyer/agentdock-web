@@ -4,22 +4,32 @@
 
 ## Overview
 
-Next.js app deployed on Vercel: `main` is production, `debug` and pull requests get preview deployments.
+Next.js 16 (App Router, TypeScript) app deployed on Vercel: `main` is production, `debug` and pull requests get preview deployments.
+
+There is one route, `/`, prerendered as static HTML. For now it is a page shell with a single heading: the six blocks of `docs/DESIGN.md`, the fonts and the styles are not built yet.
 
 ## Folders
 
-TBD
+- `app/`: the App Router. `layout.tsx` holds the `<html>` shell and the page metadata, `page.tsx` is the `/` route.
+- Tests sit next to the file they cover, as `*.test.ts(x)`. Next.js does not turn them into routes.
+- Config at the root: `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.mts`.
 
 ## Data & external services
 
-TBD
+None. No API routes, no database, no third-party scripts and no environment variables, which is why there is no `.env.example`.
 
 ## Technical decisions & why
 
-- TBD
+- **Node 22** is set twice: `.nvmrc` for local work and CI, `engines.node` in `package.json` for Vercel. Change both together.
+- **Vitest + Testing Library + jsdom** for tests, the setup the Next.js docs recommend. `npm test` is `vitest run`, so it exits. `@vitejs/plugin-react` is left out: Vitest compiles the JSX without it.
+- **`@/` points to the repo root.** It is declared once, in `tsconfig.json`; Vitest reads it from there (`resolve.tsconfigPaths`).
+- **No `typecheck` script**: `npm run build` already type-checks the project, tests included.
+- **No `AGENTS.md`**: `next dev` writes one by default, but agent instructions belong in `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.
 
 ## Pitfalls
 
-<!-- Things that cost time once and that the next Claude should know. -->
-
-- TBD
+- The Next.js docs for the installed version are in `node_modules/next/dist/docs/`. Use them rather than memory.
+- `npm install` prints `ERESOLVE overriding peer dependency` warnings: three plugins inside `eslint-config-next` do not list ESLint 10 yet. ESLint 10 is what the official Next.js template uses, and the rules run. Do not add `--force` or `--legacy-peer-deps`.
+- Keep TypeScript below 6.1: `eslint-config-next` 16.5 does not support newer versions.
+- jsdom 31 needs Node 22.22.2 or later within Node 22.
+- Vitest cannot render `async` Server Components. Keep components synchronous if they need a unit test.
