@@ -12,10 +12,8 @@ Next.js (App Router) with TypeScript, deployed on Vercel. Node 22 (`.nvmrc`). `l
 
 ## Current priorities, in order
 
-1. Scaffold the Next.js app (App Router, TypeScript, Node 22, `lint` / `test` / `build`, one real test, lockfile).
-2. Build the six editorial blocks from `docs/DESIGN.md`: nav, hero, stage placeholder slot, four states, trust, closing CTA and footer, with exact copy and links.
-3. Build the interactive Windows 11 stage: desktop frame, taskbar, real V1 pill and panel, control strip, and the three scenes (Needs you, Coding, All asleep), including hover, pin, and `?view=` / `?scene=`.
-4. Match the mobile layout at ≤ 760 px (verified at 390 px) and pass the acceptance checklist in `docs/DESIGN.md`.
+1. Apply the approved v2 hero and stage polish in `docs/DESIGN.md`: the new headline, subhead and under-CTA line, and the compact floating hairline capsule under the stage (`Needs you` | `Coding` | `Show pill` / `Show panel`). Drop `All asleep` from the switcher. Keep direct click-to-toggle on the dock itself.
+2. Leave the "Local by design / Open source" trust block untouched.
 
 ## Decisions made & why
 
@@ -25,6 +23,10 @@ Next.js (App Router) with TypeScript, deployed on Vercel. Node 22 (`.nvmrc`). `l
 - V1 is a free MIT Windows app. The installer is unsigned, so SmartScreen may ask once. Do not claim auto-updates, star counts, or a Windows version beyond "Windows".
 - Fonts: Inter for the page, JetBrains Mono only for `gh`. Product UI inside the stage uses Geist / Geist Mono, as specified in `docs/DESIGN.md`.
 - One breakpoint, `max-width: 760px`. On mobile the stage is a bottom-right close-up so the panel stays legible.
+- Approved v2 hero, exact: headline `Track your coding agent fleet from your desktop.` Subhead `A small Windows pill that tracks every issue from queued to merged — what your agents are coding, which checks failed, and what is waiting on you.` The hero is agent-agnostic and does not mention `gh`. Under-CTA metadata, exact: `Free & open source · Connects in seconds`. Drop `Windows`, `MIT` and `Requires gh` from that line.
+- Approved v2 stage switcher: a compact floating hairline capsule under the stage, `Needs you` | `Coding` | `Show pill` / `Show panel`. No `All asleep` control. Direct click on the dock still toggles the pill and the panel. Specs are in `docs/DESIGN.md`.
+- The "Local by design / Open source" trust block stays as it is, including the approved token sentence and the unsigned-installer line.
+- Approved footer addition: a subtle `Sponsor` link after `MIT License`, to `https://github.com/sponsors/ClementGeyer`, with `target="_blank"` and `rel="noopener noreferrer"`. Same size and color as the other footer links.
 
 ## What I do not want
 
