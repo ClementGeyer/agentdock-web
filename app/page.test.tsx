@@ -39,13 +39,20 @@ test("the nav, main and footer links go to the approved targets", () => {
       "MIT License",
       "https://github.com/ClementGeyer/agentdock/blob/main/LICENSE",
     ],
+    ["Sponsor", "https://github.com/sponsors/ClementGeyer"],
   ]);
+});
+
+test("the Sponsor link opens a new tab that cannot reach this one", () => {
+  const sponsor = screen.getByRole("link", { name: "Sponsor" });
+  expect(sponsor.getAttribute("target")).toBe("_blank");
+  expect(sponsor.getAttribute("rel")).toBe("noopener noreferrer");
 });
 
 test("the headings are exact and in order", () => {
   const headings = screen.getAllByRole("heading");
   expect(headings.map((h) => [h.tagName, h.textContent])).toEqual([
-    ["H1", "See which agent needs you, without opening GitHub."],
+    ["H1", "Track your coding agent fleet from your desktop."],
     ["H2", "Needs you"],
     ["H2", "Working"],
     ["H2", "Done"],
@@ -58,8 +65,8 @@ test("the headings are exact and in order", () => {
 test("the body copy is exact", () => {
   const paragraphs = [...document.querySelectorAll("p")];
   expect(paragraphs.map((p) => p.textContent)).toEqual([
-    "A small Windows pill that follows every issue from queued to merged: what Claude is coding, which checks failed, and what is waiting on you. It reads GitHub through the gh login you already have.",
-    "Windows · Free & MIT · Requires gh",
+    "A small Windows pill that tracks every issue from queued to merged — what your agents are coding, which checks failed, and what is waiting on you.",
+    "Free & open source · Connects in seconds",
     "Checks failed, or Claude is waiting on your answer.",
     "Claude is coding. Open the panel to see the current step.",
     "The pull request merged and the issue is closed.",

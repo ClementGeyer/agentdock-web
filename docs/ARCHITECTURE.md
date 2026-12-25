@@ -12,7 +12,7 @@ There is one route, `/`, prerendered as static HTML. It stacks the six blocks of
 
 - `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts and the page metadata, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the page container.
 - `components/`: one file per block (`nav`, `hero`, `stage`, `states`, `trust`, then `closing` and `footer` for block 6), each with its own CSS Module. `actions` and `status-icons` are shared.
-  - `stage` holds the state, the hover timers, the frame and the control strip. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene.
+  - `stage` holds the state, the frame and the preview capsule. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene.
 - `lib/links.ts`: every external URL of the site.
 - `lib/stage-state.ts`: the scenes, the state of the stage, and how `?view=` and `?scene=` map to it.
 - Tests sit next to the file they cover, as `*.test.ts(x)`. Next.js does not turn them into routes.
@@ -28,12 +28,15 @@ None. No API routes, no database, no third-party scripts and no environment vari
 - **Vitest + Testing Library + jsdom** for tests, the setup the Next.js docs recommend. `npm test` is `vitest run`, so it exits. `@vitejs/plugin-react` is left out: Vitest compiles the JSX without it.
 - **`@/` points to the repo root.** It is declared once, in `tsconfig.json`; Vitest reads it from there (`resolve.tsconfigPaths`).
 - **CSS Modules and CSS variables**, no styling library. A color used in several places is a variable in `globals.css`; a value used once stays in its module.
-- **The mobile layout is CSS only.** A module that needs mobile rules ends with one `@media (max-width: 760px)` block, and `globals.css` has the one for `.wrap`. `panel` and `pill` have none: only the scale of the desktop changes. The width is repeated because a media query cannot read a CSS variable. The markup is the same at every width: the desktop line breaks, the taskbar icons and the `|` of the control strip are hidden with `display: none`.
+- **The mobile layout is CSS only.** A module that needs mobile rules ends with one `@media (max-width: 760px)` block, and `globals.css` has the one for `.wrap`. `panel` and `pill` have none: only the scale of the desktop changes. The width is repeated because a media query cannot read a CSS variable. The markup is the same at every width: the desktop line breaks and the taskbar icons are hidden with `display: none`.
 - **Fonts come from `next/font/google`**, which downloads them at build time and serves them from our own domain. `adjustFontFallback` is off so the font stacks are exactly those of `docs/DESIGN.md`.
 - **The stage reads the query string in the browser**, with `useSyncExternalStore`, so `/` stays static. The HTML always holds the default state (panel open, Needs you), which can show for a moment before `?view=` or `?scene=` applies on a slow connection. Avoiding that needs an inline script that repeats the parsing and the scenes, which is not worth it for a preview link.
-- **`data-open` and `data-scene` on the dock drive the look** of the pill and the panel. Their CSS Modules select on these attributes instead of receiving more props.
-- **The pill and the panel are both always in the DOM**, so they can fade. The hidden one is `inert`, which keeps it out of the Tab order. Clicking the pill or Unpin makes that button inert, so the code moves focus to the other one.
-- **A click anywhere in an unpinned panel pins it.** After 60 ms of hovering the panel covers the pill, so most mouse clicks meant for the pill land on the panel.
+- **`data-open` and `data-scene` on the dock hold its state**, as `docs/DESIGN.md` asks. The CSS Modules of the pill and the panel select on `data-open` to fade; `data-scene` has no style of its own.
+- **The pill and the panel are both always in the DOM**, so they can fade. The hidden one is `inert`, which keeps it out of the Tab order. A click on either one makes it inert, so the code moves focus to the other: to Unpin in the panel, or to the pill.
+- **The dock only reacts to clicks, not to hovering.** The open panel covers the pill, so if hovering opened it, the click meant for the pill would land on the panel and close it.
+- **The whole panel is clickable and closes on click.** Unpin has no handler of its own: its click bubbles to the panel, which gives the keyboard a way to close it. Settings is decorative and stops its click.
+- **The asleep scene is not in the stage.** Nothing can select it, so its pill and panel were removed; `AsleepIcon` is only used by the states row.
+- **The marks of the preview capsule are the status icons, cropped** (`cropped` on `NeedsInputIcon` and `WorkingIcon`), so the drawings exist once.
 - **Tests repeat the copy and URLs** instead of importing them, so an accidental change to either one fails.
 - **No `typecheck` script**: `npm run build` already type-checks the project, tests included.
 - **No `AGENTS.md`**: `next dev` writes one by default, but agent instructions belong in `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.
@@ -46,10 +49,10 @@ None. No API routes, no database, no third-party scripts and no environment vari
 - jsdom 31 needs Node 22.22.2 or later within Node 22.
 - `npm run build` needs network access to Google Fonts.
 - `next/font/google` only works inside the Next.js compiler. A test that imports `app/layout.tsx` must mock it, as `app/layout.test.tsx` does.
-- At 1440×900 the stage frame ends 2 px above the fold. Any extra height in the nav or hero pushes it below, which `docs/DESIGN.md` forbids.
+- At 1440×900 the preview capsule ends 15 px above the fold. More extra height than that in the nav or hero pushes it below, which `docs/DESIGN.md` forbids.
 - The desktop is authored at 1040×598 px and scaled to the frame, so a size in `taskbar`, `pill` or `panel` is about 17% smaller on screen at full width, and 36% smaller at ≤ 760 px, where the scale is fixed at 0.64.
 - At ≤ 760 px the desktop has a minimum size tied to the frame. Without it, 1040×598 at 0.64 is smaller than the frame from about 390 px up and the wallpaper stops short. Its `384 / 350` is the `aspect-ratio` of the frame: change both together.
 - `overflow-x: hidden` on `body` hides an overflow without fixing it. Turn it off when checking the mobile layout.
 - The desktop stage scale is declared twice in `stage.module.css`. The first line is the fallback for browsers that cannot divide two CSS lengths; without it they would cut the pill and the panel off.
-- The frame is positioned and has a large shadow, so it paints over any unpositioned text that follows it. That is why the control strip is `position: relative`.
+- The frame is positioned and has a large shadow, so it paints over any unpositioned text that follows it. That is why the preview capsule is `position: relative`.
 - Vitest cannot render `async` Server Components. Keep components synchronous if they need a unit test.

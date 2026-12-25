@@ -11,7 +11,7 @@ vi.mock("next/font/google", () => ({
 
 test("the page metadata matches the copy approved in docs/DESIGN.md", () => {
   expect(metadata.title).toBe(
-    "agentdock — See which agent needs you, without opening GitHub.",
+    "agentdock — Track your coding agent fleet from your desktop.",
   );
   expect(metadata.description).toBe(
     "A small Windows pill that follows every issue from queued to merged.",

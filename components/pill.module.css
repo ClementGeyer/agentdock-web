@@ -22,16 +22,7 @@
     transform 260ms var(--ease);
 }
 
-[data-scene="asleep"] > .pill {
-  height: 24px;
-  border-color: #4c5361;
-  color: var(--ink-secondary);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.pill:hover,
-[data-scene="asleep"] > .pill:hover {
+.pill:hover {
   border-color: #848d9c;
 }
 

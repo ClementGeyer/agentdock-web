@@ -1,17 +1,21 @@
 import type { ReactNode } from "react";
 
+/** The part of the 16×16 grid to show: x, y, width and height. */
+type Crop = [number, number, number, number];
+
 function StatusIcon({
-  size = 16,
+  crop = [0, 0, 16, 16],
   children,
 }: {
-  size?: number;
+  crop?: Crop;
   children: ReactNode;
 }) {
+  const [, , width, height] = crop;
   return (
     <svg
-      width={size}
-      height={size}
-      viewBox="0 0 16 16"
+      width={width}
+      height={height}
+      viewBox={crop.join(" ")}
       fill="none"
       aria-hidden="true"
     >
@@ -20,9 +24,10 @@ function StatusIcon({
   );
 }
 
-export function NeedsInputIcon() {
+/** 16×16 by default. Cropped, it is the 12×12 mark of the preview capsule. */
+export function NeedsInputIcon({ cropped }: { cropped?: boolean }) {
   return (
-    <StatusIcon>
+    <StatusIcon crop={cropped ? [2, 2, 12, 12] : undefined}>
       <path
         d="M8 3.4 12.6 8 8 12.6 3.4 8Z"
         fill="#F87171"
@@ -42,9 +47,10 @@ export function NeedsInputIcon() {
   );
 }
 
-export function WorkingIcon() {
+/** 16×16 by default. Cropped, it is the 13×11 mark of the preview capsule. */
+export function WorkingIcon({ cropped }: { cropped?: boolean }) {
   return (
-    <StatusIcon>
+    <StatusIcon crop={cropped ? [2, 2.5, 13, 11] : undefined}>
       <path d="M2.5 11.5 5 4.5h2.2L4.7 11.5Z" fill="#D0D7E3" />
       <path d="M6.9 11.5 9.4 4.5h2.2l-2.5 7Z" fill="#FBBF24" />
       <path
@@ -65,10 +71,9 @@ export function DoneIcon() {
   );
 }
 
-/** 16×16 by default, 14×14 inside the product UI. */
-export function AsleepIcon({ size }: { size?: number }) {
+export function AsleepIcon() {
   return (
-    <StatusIcon size={size}>
+    <StatusIcon>
       <path
         d="M7.65 2.80A5.70 5.70 0 1 0 13.19 8.84A4.20 4.20 0 0 1 7.65 2.80Z"
         fill="#D0D7E3"
