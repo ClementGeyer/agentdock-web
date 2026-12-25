@@ -1,16 +1,12 @@
 import { expect, test } from "vitest";
 import { stateFromQuery } from "@/lib/stage-state";
 
-const opened = { open: true, pinned: true };
-const closed = { open: false, pinned: false };
-
 test.each([
-  ["", { scene: "needs", ...opened }],
-  ["?view=pill", { scene: "needs", ...closed }],
-  ["?scene=needs", { scene: "needs", ...opened }],
-  ["?scene=coding", { scene: "coding", ...opened }],
-  ["?scene=asleep", { scene: "asleep", ...opened }],
-  ["?view=pill&scene=asleep", { scene: "asleep", ...closed }],
+  ["", { scene: "needs", open: true }],
+  ["?view=pill", { scene: "needs", open: false }],
+  ["?scene=needs", { scene: "needs", open: true }],
+  ["?scene=coding", { scene: "coding", open: true }],
+  ["?view=pill&scene=coding", { scene: "coding", open: false }],
 ])("the query %j selects the matching state", (search, state) => {
   expect(stateFromQuery(search)).toEqual(state);
 });
@@ -18,6 +14,7 @@ test.each([
 test.each([
   "?view=lock",
   "?view=",
+  "?scene=asleep",
   "?scene=done",
   "?scene=",
   "?scene=Coding",
@@ -25,16 +22,16 @@ test.each([
   "?view=lock&scene=done",
   "?theme=light",
 ])("the unknown query %j is ignored", (search) => {
-  expect(stateFromQuery(search)).toEqual({ scene: "needs", ...opened });
+  expect(stateFromQuery(search)).toEqual({ scene: "needs", open: true });
 });
 
 test("an unknown value does not cancel a known one", () => {
-  expect(stateFromQuery("?view=pill&scene=done")).toEqual({
+  expect(stateFromQuery("?view=pill&scene=asleep")).toEqual({
     scene: "needs",
-    ...closed,
+    open: false,
   });
   expect(stateFromQuery("?view=lock&scene=coding")).toEqual({
     scene: "coding",
-    ...opened,
+    open: true,
   });
 });

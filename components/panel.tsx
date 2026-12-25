@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from "react";
+import type { MouseEventHandler, ReactNode, Ref } from "react";
 import type { Scene } from "@/lib/stage-state";
 import styles from "./panel.module.css";
 import { sceneCounts } from "./scene-counts";
@@ -35,25 +35,27 @@ const codingTasks: CodingTask[] = [
   },
 ];
 
-/** The expanded AgentDock. Shown when the dock around it has `data-open`. */
+/**
+ * The expanded AgentDock. Shown when the dock around it has `data-open`, and
+ * clickable as a whole.
+ */
 export function Panel({
   scene,
-  pinned,
   inert,
   pinRef,
-  onUnpin,
+  onClick,
 }: {
   scene: Scene;
-  pinned: boolean;
   inert: boolean;
   pinRef: Ref<HTMLButtonElement>;
-  onUnpin: () => void;
+  onClick: () => void;
 }) {
   return (
     <div
       role="dialog"
       aria-label="AgentDock panel"
       inert={inert}
+      onClick={onClick}
       className={styles.panel}
     >
       <div className={styles.header}>
@@ -65,39 +67,31 @@ export function Panel({
             </span>
           ))}
         </div>
-        {/* Unpinned, the click is left to the dock, which pins on any click. */}
-        <HeaderButton
-          ref={pinRef}
-          label={pinned ? "Unpin" : "Pin"}
-          pressed={pinned}
-          onClick={pinned ? onUnpin : undefined}
-        >
+        {/* Its click bubbles to the panel, so the keyboard can close it too. */}
+        <HeaderButton ref={pinRef} label="Unpin" pressed>
           <path d="M6 2.5h4l-.6 4 2.1 2.3H4.5l2.1-2.3L6 2.5ZM8 8.8v4.7" />
         </HeaderButton>
-        <HeaderButton label="Settings">
+        {/* Decorative, so its click must not reach the panel. */}
+        <HeaderButton
+          label="Settings"
+          onClick={(event) => event.stopPropagation()}
+        >
           <path d="M2.5 5h5M11.5 5h2M2.5 11h2M8.5 11h5" />
           <circle cx="9.5" cy="5" r="1.8" />
           <circle cx="6.5" cy="11" r="1.8" />
         </HeaderButton>
       </div>
       <div className={styles.body}>
-        {scene === "asleep" ? (
-          <>
-            <Repo name="agentdock" />
-            <Repo name="portfolio_2026" />
-            <Repo name="freelance-hub" />
-          </>
-        ) : (
-          <Repo name="agentdock">
-            {scene === "needs" && <FailedRow />}
-            {(scene === "needs" ? codingTasks.slice(0, 1) : codingTasks).map(
-              (task) => (
-                <CodingRow key={task.issue} task={task} />
-              ),
-            )}
-            <div className={styles.queue}>1 more task in queue</div>
-          </Repo>
-        )}
+        <div className={styles.repo}>
+          <div className={styles.band}>agentdock</div>
+          {scene === "needs" && <FailedRow />}
+          {(scene === "needs" ? codingTasks.slice(0, 1) : codingTasks).map(
+            (task) => (
+              <CodingRow key={task.issue} task={task} />
+            ),
+          )}
+          <div className={styles.queue}>1 more task in queue</div>
+        </div>
       </div>
     </div>
   );
@@ -113,7 +107,7 @@ function HeaderButton({
   label: string;
   pressed?: boolean;
   ref?: Ref<HTMLButtonElement>;
-  onClick?: () => void;
+  onClick?: MouseEventHandler;
   children: ReactNode;
 }) {
   return (
@@ -139,15 +133,6 @@ function HeaderButton({
         {children}
       </svg>
     </button>
-  );
-}
-
-function Repo({ name, children }: { name: string; children?: ReactNode }) {
-  return (
-    <div className={styles.repo}>
-      <div className={styles.band}>{name}</div>
-      {children}
-    </div>
   );
 }
 

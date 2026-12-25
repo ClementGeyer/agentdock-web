@@ -3,7 +3,7 @@ import type { Scene } from "@/lib/stage-state";
 import styles from "./pill.module.css";
 import { sceneCounts } from "./scene-counts";
 
-/** The collapsed AgentDock. Its look depends on the dock's data attributes. */
+/** The collapsed AgentDock. Faded out when the dock around it has `data-open`. */
 export function Pill({
   scene,
   ...props

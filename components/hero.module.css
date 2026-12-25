@@ -1,11 +1,12 @@
+/* Kept tight on desktop, so the stage and its capsule sit above the fold. */
 .hero {
-  padding: 8px 0 18px;
+  padding: 2px 0 6px;
   text-align: center;
 }
 
 .heading {
   max-width: 900px;
-  margin: 0 auto 16px;
+  margin: 0 auto 12px;
   font-size: clamp(38px, 4.4vw, 60px);
   font-weight: 600;
   line-height: 1.04;
@@ -15,24 +16,17 @@
 
 .sub {
   max-width: 700px;
-  margin: 0 auto 20px;
+  margin: 0 auto 14px;
   color: var(--ink-secondary);
   font-size: 17px;
   text-wrap: pretty;
 }
 
 .meta {
-  margin-top: 14px;
+  margin-top: 10px;
   color: var(--ink-faint);
   font-size: 13px;
-  /* At 1.6, the stage frame ends 4px below the fold at 1440x900. */
-  line-height: 1.2;
   letter-spacing: 0.005em;
-}
-
-.meta code {
-  color: inherit;
-  font-size: 12px;
 }
 
 @media (max-width: 760px) {
@@ -49,6 +43,10 @@
   .sub {
     margin-bottom: 26px;
     font-size: 16.5px;
+  }
+
+  .meta {
+    margin-top: 14px;
   }
 
   /* The line breaks are placed for the desktop widths. */

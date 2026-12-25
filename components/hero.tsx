@@ -5,19 +5,17 @@ export function Hero() {
   return (
     <section className={`wrap ${styles.hero}`}>
       <h1 className={styles.heading}>
-        See which agent needs you,
-        <br /> without opening GitHub.
+        Track your coding agent fleet
+        <br /> from your desktop.
       </h1>
       <p className={styles.sub}>
-        A small Windows pill that follows every issue from queued to merged:
-        <br /> what Claude is coding, which checks failed, and what is waiting
-        on you.
-        <br /> It reads GitHub through the <code>gh</code> login you already
-        have.
+        A small Windows pill that tracks every issue from queued to merged —
+        <br /> what your agents are coding, which checks failed, and what is
+        waiting on you.
       </p>
       <Actions />
       <p className={styles.meta}>
-        Windows · Free &amp; MIT · Requires <code>gh</code>
+        Free &amp; open source · Connects in seconds
       </p>
     </section>
   );

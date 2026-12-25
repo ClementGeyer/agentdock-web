@@ -7,12 +7,9 @@ import {
   within,
 } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { Stage } from "@/components/stage";
 
-beforeEach(() => {
-  vi.useFakeTimers();
-});
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
@@ -31,47 +28,65 @@ const button = (name: string) => screen.getByRole("button", { name });
 const pill = () => button("Open AgentDock");
 const panel = () => screen.getByRole("dialog", { name: "AgentDock panel" });
 const dock = () => panel().parentElement!;
-const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
-/** The labels of the pressed controls: the current view, then the scene. */
-const pressed = () =>
+/** The capsule's buttons, as [label, aria-pressed]. */
+const capsule = () =>
   within(screen.getByRole("group", { name: "Preview controls" }))
-    .getAllByRole("button", { pressed: true })
-    .map((control) => control.textContent);
+    .getAllByRole("button")
+    .map((control) => [
+      control.textContent,
+      control.getAttribute("aria-pressed"),
+    ]);
 
 /** Checks the view, and that only what is visible can be used or focused. */
-function expectView(view: "Expanded panel" | "Collapsed pill") {
-  const open = view === "Expanded panel";
-  expect(pressed()[0]).toBe(view);
+function expectView(view: "panel" | "pill") {
+  const open = view === "panel";
   expect(dock().hasAttribute("data-open")).toBe(open);
   expect(panel().hasAttribute("inert")).toBe(!open);
   expect(pill().hasAttribute("inert")).toBe(open);
+  expect(capsule().at(-1)).toEqual([open ? "Show pill" : "Show panel", null]);
 }
 
-test("the page loads on the Needs you scene with the panel open and pinned", () => {
-  load();
-  expectView("Expanded panel");
-  expect(pressed()).toEqual(["Expanded panel", "Needs you"]);
-  expect(button("Unpin").getAttribute("aria-pressed")).toBe("true");
+/** Checks the scene of the dock and the pressed button of the capsule. */
+function expectScene(scene: "needs" | "coding") {
+  expect(dock().getAttribute("data-scene")).toBe(scene);
+  expect(capsule().slice(0, -1)).toEqual([
+    ["Needs you", String(scene === "needs")],
+    ["Coding", String(scene === "coding")],
+  ]);
+}
 
-  fireEvent.pointerEnter(dock());
-  fireEvent.pointerLeave(dock());
-  wait(1000);
-  expectView("Expanded panel");
+test("the page loads on the Needs you scene with the panel open", () => {
+  load();
+  expectView("panel");
+  expectScene("needs");
+});
+
+test("the scene buttons of the capsule are a group of their own", () => {
+  load();
+  expect(
+    within(screen.getByRole("group", { name: "Dock state" }))
+      .getAllByRole("button")
+      .map((control) => control.textContent),
+  ).toEqual(["Needs you", "Coding"]);
 });
 
 test("the query string selects the view and the scene", () => {
   load("?view=pill&scene=coding");
-  expectView("Collapsed pill");
-  expect(pressed()).toEqual(["Collapsed pill", "Coding"]);
+  expectView("pill");
+  expectScene("coding");
 });
 
-test("unknown query values keep the default view and scene", () => {
-  load("?view=lock&scene=done");
-  expect(pressed()).toEqual(["Expanded panel", "Needs you"]);
-});
+test.each(["?scene=asleep", "?view=lock&scene=done"])(
+  "the query %j keeps the default view and scene",
+  (search) => {
+    load(search);
+    expectView("panel");
+    expectScene("needs");
+  },
+);
 
-test("the scene controls change the pill and the panel, not the view", () => {
+test("the scene buttons change the pill and the panel, not the view", () => {
   load("?view=pill");
   const header = () => panel().firstElementChild!.textContent;
   const text = () => panel().textContent;
@@ -89,14 +104,23 @@ test("the scene controls change the pill and the panel, not the view", () => {
   expect(text()).toContain("#45");
   expect(text()).toContain("Claude Sonnet 5.6 · high1/4#46");
   expect(text()).toContain("1 more task in queue");
-  expectView("Collapsed pill");
+  expectView("pill");
+  expectScene("coding");
 
-  fireEvent.click(button("Expanded panel"));
-  fireEvent.click(button("All asleep"));
-  expect(pill().textContent).toBe("3 asleep");
-  expect(text()).toBe("3 asleepagentdockportfolio_2026freelance-hub");
-  expectView("Expanded panel");
-  expect(pressed()).toEqual(["Expanded panel", "All asleep"]);
+  fireEvent.click(button("Show panel"));
+  fireEvent.click(button("Needs you"));
+  expect(text()).toContain("Checks failed#48");
+  expectView("panel");
+  expectScene("needs");
+});
+
+test("the view button toggles between the panel and the pill", () => {
+  load("?scene=coding");
+  fireEvent.click(button("Show pill"));
+  expectView("pill");
+  fireEvent.click(button("Show panel"));
+  expectView("panel");
+  expectScene("coding");
 });
 
 test("the panel header only has Pin and Settings", () => {
@@ -106,83 +130,34 @@ test("the panel header only has Pin and Settings", () => {
       .getAllByRole("button")
       .map((control) => control.getAttribute("aria-label")),
   ).toEqual(["Unpin", "Settings"]);
-});
-
-test("hovering the pill opens the panel after 60 ms, leaving closes it after 220 ms", () => {
-  load("?view=pill");
-  fireEvent.pointerEnter(pill());
-  wait(59);
-  expectView("Collapsed pill");
-  wait(1);
-  expectView("Expanded panel");
-  expect(button("Pin").getAttribute("aria-pressed")).toBe("false");
-
-  fireEvent.pointerLeave(dock());
-  wait(219);
-  expectView("Expanded panel");
-  wait(1);
-  expectView("Collapsed pill");
-});
-
-test("coming back to the dock cancels the pending close", () => {
-  load("?view=pill");
-  fireEvent.pointerEnter(pill());
-  wait(60);
-  fireEvent.pointerLeave(dock());
-  wait(200);
-  fireEvent.pointerEnter(dock());
-  wait(1000);
-  expectView("Expanded panel");
-});
-
-test("leaving the pill before 60 ms does not open the panel", () => {
-  load("?view=pill");
-  fireEvent.pointerEnter(pill());
-  wait(30);
-  fireEvent.pointerLeave(dock());
-  wait(60);
-  expectView("Collapsed pill");
-});
-
-test("a finger on the pill does not count as hovering", () => {
-  load("?view=pill");
-  fireEvent.pointerEnter(pill(), { pointerType: "touch" });
-  wait(1000);
-  expectView("Collapsed pill");
-});
-
-test("clicking the pill pins the panel, and Pin closes it", () => {
-  load("?view=pill");
-  fireEvent.click(pill());
-  expectView("Expanded panel");
-  // The pill is hidden now, so focus has to follow.
-  expect(document.activeElement).toBe(button("Unpin"));
-  fireEvent.pointerLeave(dock());
-  wait(1000);
-  expectView("Expanded panel");
-
-  fireEvent.click(button("Unpin"));
-  expectView("Collapsed pill");
-  expect(document.activeElement).toBe(pill());
-});
-
-test("clicking the panel opened by hovering pins it", () => {
-  load("?view=pill");
-  fireEvent.pointerEnter(pill());
-  wait(60);
-  fireEvent.click(button("Pin"));
-  fireEvent.pointerLeave(dock());
-  wait(1000);
-  expectView("Expanded panel");
   expect(button("Unpin").getAttribute("aria-pressed")).toBe("true");
 });
 
-test("the view controls pin and unpin", () => {
+test("clicking the pill opens the panel, and clicking the panel closes it", () => {
   load("?view=pill");
-  fireEvent.click(button("Expanded panel"));
-  expectView("Expanded panel");
-  expect(button("Unpin")).toBeTruthy();
-  fireEvent.click(button("Collapsed pill"));
-  expectView("Collapsed pill");
-  expect(button("Pin")).toBeTruthy();
+  fireEvent.click(pill());
+  expectView("panel");
+  // The pill is hidden now, so focus has to follow.
+  expect(document.activeElement).toBe(button("Unpin"));
+
+  fireEvent.click(within(panel()).getByText("Fix OAuth callback redirect"));
+  expectView("pill");
+  expect(document.activeElement).toBe(pill());
+});
+
+test("Unpin closes the panel, and Settings does nothing", () => {
+  load();
+  fireEvent.click(button("Settings"));
+  expectView("panel");
+  fireEvent.click(button("Unpin"));
+  expectView("pill");
+});
+
+// It would put the panel under the pointer, and the click would close it.
+test("hovering the pill does not open the panel, even after a while", () => {
+  vi.useFakeTimers();
+  load("?view=pill");
+  fireEvent.pointerEnter(pill());
+  act(() => vi.advanceTimersByTime(1000));
+  expectView("pill");
 });

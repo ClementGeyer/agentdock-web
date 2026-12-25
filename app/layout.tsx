@@ -33,7 +33,7 @@ const fontVariables = [inter, jetBrainsMono, geist, geistMono]
   .join(" ");
 
 export const metadata: Metadata = {
-  title: "agentdock — See which agent needs you, without opening GitHub.",
+  title: "agentdock — Track your coding agent fleet from your desktop.",
   description:
     "A small Windows pill that follows every issue from queued to merged.",
 };

@@ -29,4 +29,10 @@
     align-items: flex-start;
     gap: 10px;
   }
+
+  /* Below about 385px the links do not fit on one line. */
+  .links {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
 }
