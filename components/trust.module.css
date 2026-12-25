@@ -1,0 +1,31 @@
+.trust {
+  padding-top: 120px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--hairline);
+}
+
+.heading {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.prose {
+  display: grid;
+  gap: 18px;
+  max-width: 600px;
+  color: var(--ink-secondary);
+  font-size: 17px;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 500;
+}

@@ -443,3 +443,12 @@ The product UI inside the stage keeps its authored proportions; only the canvas 
 - [ ] Links point to the targets listed above.
 - [ ] Hover, click, pin, query params and scene switching behave as in section 6; focus rings visible; reduced motion disables transitions.
 - [ ] At 390 px: stacked hero actions, legible bottom-right stage crop, two-row controls, 2×2 states, stacked trust, no horizontal overflow.
+
+---
+
+## 9. Components to reuse
+
+| Component | File | Use |
+|---|---|---|
+| `Actions` | `components/actions.tsx` | `Download for Windows` button and `View on GitHub →` link (hero, closing CTA) |
+| `NeedsInputIcon`, `WorkingIcon`, `DoneIcon`, `AsleepIcon` | `components/status-icons.tsx` | The four 16×16 status icons of section 5 |

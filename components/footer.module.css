@@ -1,0 +1,24 @@
+.footer {
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 26px 0 30px;
+}
+
+.links {
+  display: flex;
+  gap: 22px;
+}
+
+.footer a {
+  transition: color 160ms;
+}
+
+.footer a:hover {
+  color: var(--ink);
+}
