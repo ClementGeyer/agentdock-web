@@ -1,0 +1,226 @@
+.panel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  overflow: hidden;
+  border: 1px solid var(--rim);
+  border-radius: 14px;
+  background: var(--ground);
+  box-shadow:
+    0 30px 60px -18px rgba(0, 0, 0, 0.85),
+    0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transform-origin: 100% 100%;
+  transition:
+    opacity 160ms linear,
+    transform 320ms cubic-bezier(0.3, 0.15, 0, 1);
+}
+
+[data-open] > .panel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 8px 8px 8px 16px;
+  border-bottom: 1px solid #26282e;
+}
+
+.counts {
+  display: flex;
+  flex: 1;
+  gap: 9px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+}
+
+[data-scene="asleep"] > .panel .counts {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.headerButton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--ink-faint);
+}
+
+.headerButton:hover {
+  background: #141419;
+  color: var(--ink);
+}
+
+.headerButton[aria-pressed="true"] {
+  color: var(--coding);
+}
+
+/* Repo blocks */
+
+.body {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.repo {
+  margin: 0 8px;
+  overflow: hidden;
+  border: 1px solid #2c3140;
+  border-radius: 10px;
+  background: #0b0b0f;
+}
+
+.band {
+  padding: 6px 12px;
+  background: #1a1d28;
+  color: #c9d0e2;
+  font-weight: 600;
+}
+
+[data-scene="asleep"] > .panel .repo {
+  border-color: #23262e;
+}
+
+[data-scene="asleep"] > .panel .band {
+  background: #121318;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+/* Task rows */
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  column-gap: 9px;
+  padding: 7px 12px 10px;
+}
+
+.row + .row,
+.queue {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.failed {
+  --tone: #ff7a70;
+}
+
+.coding {
+  --tone: var(--coding);
+  padding-bottom: 12px;
+}
+
+.mark {
+  margin-top: 2px;
+  color: var(--tone);
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.title {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  color: var(--ink-secondary);
+  font-size: 12px;
+}
+
+.state {
+  color: var(--tone);
+  font-weight: 500;
+}
+
+.mono {
+  flex: none;
+  color: var(--ink-faint);
+  font: 11.5px/1.6 var(--product-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  color: var(--ink-faint);
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.refs {
+  display: flex;
+  gap: 8px;
+  font-family: var(--product-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps {
+  color: var(--ink-secondary);
+}
+
+.queue {
+  padding: 5px 12px 6px 35px;
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+/* Progress track */
+
+.track {
+  display: grid;
+  grid-template-columns: 1fr 4fr 3fr 1fr;
+  gap: 3px;
+  margin-top: 7px;
+}
+
+/* On the bottom edge of the row, in line with its text: `grid-column` makes the
+   second column the containing block, so `left: 0` starts after the mark. */
+.failed > .track {
+  position: absolute;
+  right: 12px;
+  bottom: 3px;
+  left: 0;
+  grid-column: 2;
+}
+
+.segment {
+  height: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: #3a3f4a;
+}
+
+.segment > i {
+  display: block;
+  height: 100%;
+  background: var(--tone);
+  opacity: 0.6;
+  transform-origin: 0 50%;
+}

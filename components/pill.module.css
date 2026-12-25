@@ -1,0 +1,55 @@
+.pill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--rim);
+  border-radius: 999px;
+  background: var(--ground);
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.8);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: 100% 100%;
+  transition:
+    opacity 120ms linear,
+    border-color 120ms linear,
+    transform 260ms var(--ease);
+}
+
+[data-scene="asleep"] > .pill {
+  height: 24px;
+  border-color: #4c5361;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pill:hover,
+[data-scene="asleep"] > .pill:hover {
+  border-color: #848d9c;
+}
+
+[data-open] > .pill {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.divider {
+  width: 1px;
+  height: 14px;
+  margin: 0 10px;
+  background: var(--rim);
+  opacity: 0.7;
+}
