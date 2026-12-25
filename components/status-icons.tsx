@@ -1,8 +1,20 @@
 import type { ReactNode } from "react";
 
-function StatusIcon({ children }: { children: ReactNode }) {
+function StatusIcon({
+  size = 16,
+  children,
+}: {
+  size?: number;
+  children: ReactNode;
+}) {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
       {children}
     </svg>
   );
@@ -53,9 +65,10 @@ export function DoneIcon() {
   );
 }
 
-export function AsleepIcon() {
+/** 16×16 by default, 14×14 inside the product UI. */
+export function AsleepIcon({ size }: { size?: number }) {
   return (
-    <StatusIcon>
+    <StatusIcon size={size}>
       <path
         d="M7.65 2.80A5.70 5.70 0 1 0 13.19 8.84A4.20 4.20 0 0 1 7.65 2.80Z"
         fill="#D0D7E3"

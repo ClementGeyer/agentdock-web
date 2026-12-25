@@ -3,6 +3,8 @@ import { metadata, viewport } from "@/app/layout";
 
 // `next/font/google` only exists inside the Next.js compiler.
 vi.mock("next/font/google", () => ({
+  Geist: () => ({ variable: "" }),
+  Geist_Mono: () => ({ variable: "" }),
   Inter: () => ({ variable: "" }),
   JetBrains_Mono: () => ({ variable: "" }),
 }));
