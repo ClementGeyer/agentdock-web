@@ -8,7 +8,7 @@ agentdock-web is the promotional website for **agentdock**, a free MIT Windows d
 
 ## Stack
 
-Next.js (App Router) with TypeScript, deployed on Vercel. Node 22 (`.nvmrc`). `lint`, `test` and `build` scripts in `package.json`, committed lockfile, and at least one real single-run test. No database, CMS, auth, analytics or API routes. **Zero environment variables**: the build and the Vercel preview must pass with none set.
+Next.js (App Router) with TypeScript, deployed on Vercel. Node 22 (`.nvmrc`). `lint`, `test` and `build` scripts in `package.json`, committed lockfile, and at least one real single-run test. No database, CMS, auth or API routes. An optional, env-gated revlog tracking snippet is allowed: it reads `NEXT_PUBLIC_REVLOG_ENDPOINT` and `NEXT_PUBLIC_REVLOG_PRODUCT_ID`, and renders nothing when either is unset. **Zero environment variables** are required: the build and the Vercel preview must pass with none set.
 
 ## Current priorities, in order
 
@@ -27,10 +27,11 @@ Next.js (App Router) with TypeScript, deployed on Vercel. Node 22 (`.nvmrc`). `l
 - Approved v4 preview controls: an `Interactive preview` toolbar above the desktop stage, replacing the floating capsule under the stage. Left: the label and four state pills, `Needs you` (red), `Coding` (amber), `In review` (blue dashed ring and track), `Merged` (green). Right: the `Expanded` | `Pill` toggle. Each scene shows the `agentdock` and `revlog` repo rows. No `All asleep` control. Direct click on the dock still toggles the pill and the panel. Specs are in `docs/DESIGN.md`.
 - The "Local by design / Open source" trust block keeps its heading, two-column layout, typography and spacing, but its three paragraphs use the approved plain-English overview above. Visible copy has no Rust, `gh` CLI, Tauri, WebView, cloud-relay or read-queries jargon.
 - Approved footer addition: a subtle `Sponsor` link after `GitHub`, to `https://github.com/sponsors/ClementGeyer`, with `target="_blank"` and `rel="noopener noreferrer"`. Same size and color as the other footer links.
+- Approved by Clément (26 Dec 2026): the optional revlog tracking snippet may record page visits (referrer and UTM tags) and clicks on the Windows download buttons and the footer `Sponsor` link. It sets no cookies, collects no personal data, and changes no visible design.
 
 ## What I do not want
 
 - Extra pages, a blog, docs site, pricing, accounts, or a contact form.
 - Generic SaaS feature-card grids, eyebrow badges, fake metrics, testimonials, logo walls, emoji, or a fake editor/terminal/browser window or desktop icons inside the stage.
-- Environment variables, a backend, or third-party scripts required to build or view the page.
+- Environment variables, a backend, or third-party scripts required to build or view the page. The optional env-gated revlog tracking snippet is allowed and must render nothing when `NEXT_PUBLIC_REVLOG_ENDPOINT` or `NEXT_PUBLIC_REVLOG_PRODUCT_ID` is unset.
 - Claims that are not in `docs/DESIGN.md`, including auto-updates and "read-only token".
