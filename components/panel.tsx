@@ -3,37 +3,77 @@ import type { Scene } from "@/lib/stage-state";
 import styles from "./panel.module.css";
 import { sceneCounts } from "./scene-counts";
 
-type CodingTask = {
-  title: string;
-  time: string;
-  step: string;
-  /** How much of the coding segment is filled, from 0 to 1. */
-  progress: number;
-  model: string;
-  steps: string;
-  issue: string;
-};
+/** Steps done, out of how many. */
+type Steps = [number, number];
 
-const codingTasks: CodingTask[] = [
-  {
-    title: "Move model and effort under track",
-    time: "4m 23s",
-    step: "Read the docs and update status icons",
-    progress: 0.43,
-    model: "Claude Opus 5.6 · xhigh",
-    steps: "3/7",
-    issue: "#45",
+/** The task each repo shows in each scene. */
+const sceneRows: Record<Scene, { agentdock: ReactNode; revlog: ReactNode }> = {
+  needs: {
+    agentdock: (
+      <FailedRow title="Fix OAuth callback redirect" time="12m" issue="#48" />
+    ),
+    revlog: (
+      <CodingRow
+        title="Streamline 2-screen Overview"
+        time="6m 12s"
+        step="Wire channel table"
+        model="Claude Opus 5.6 · xhigh"
+        steps={[3, 5]}
+        issue="#19"
+      />
+    ),
   },
-  {
-    title: "Soften the collapsed pill outline",
-    time: "1m 08s",
-    step: "Update rim tokens in styles.css",
-    progress: 0.25,
-    model: "Claude Sonnet 5.6 · high",
-    steps: "1/4",
-    issue: "#46",
+  coding: {
+    agentdock: (
+      <CodingRow
+        title="Redesign V1 Settings panel"
+        time="4m 23s"
+        step="Build 4-corner position widget"
+        model="Claude Opus 5.6 · xhigh"
+        steps={[3, 5]}
+        issue="#57"
+      />
+    ),
+    revlog: (
+      <CodingRow
+        title="Add 30-day revenue sparkline"
+        time="2m 41s"
+        step="Reconcile daily totals"
+        model="Codex · high"
+        steps={[2, 4]}
+        issue="#22"
+      />
+    ),
   },
-];
+  review: {
+    agentdock: (
+      <ReviewRow
+        title="Add GitHub Releases auto-updater"
+        time="3m"
+        detail="CI checks running"
+        steps={[4, 5]}
+        pr="PR #56"
+      />
+    ),
+    revlog: (
+      <ReviewRow
+        title="Ship 1-click action logger"
+        time="9m"
+        detail="Awaiting review"
+        steps={[4, 5]}
+        pr="PR #21"
+      />
+    ),
+  },
+  merged: {
+    agentdock: (
+      <MergedRow title="Soften collapsed pill outline" time="12m" pr="PR #52" />
+    ),
+    revlog: (
+      <MergedRow title="Deep-black silver theme tokens" time="28m" pr="PR #18" />
+    ),
+  },
+};
 
 /**
  * The expanded AgentDock. Shown when the dock around it has `data-open`, and
@@ -84,13 +124,11 @@ export function Panel({
       <div className={styles.body}>
         <div className={styles.repo}>
           <div className={styles.band}>agentdock</div>
-          {scene === "needs" && <FailedRow />}
-          {(scene === "needs" ? codingTasks.slice(0, 1) : codingTasks).map(
-            (task) => (
-              <CodingRow key={task.issue} task={task} />
-            ),
-          )}
-          <div className={styles.queue}>1 more task in queue</div>
+          {sceneRows[scene].agentdock}
+        </div>
+        <div className={styles.repo}>
+          <div className={styles.band}>revlog</div>
+          {sceneRows[scene].revlog}
         </div>
       </div>
     </div>
@@ -136,82 +174,204 @@ function HeaderButton({
   );
 }
 
-function FailedRow() {
+/** What every row starts with: its mark, then the title and the time. */
+function Row({
+  tone,
+  mark,
+  title,
+  time,
+  children,
+}: {
+  tone: string;
+  mark: ReactNode;
+  title: string;
+  time: string;
+  children: ReactNode;
+}) {
   return (
-    <div className={`${styles.row} ${styles.failed}`}>
-      <Mark>
-        <path
-          d="M7 2.4 11.6 7 7 11.6 2.4 7Z"
-          fill="currentColor"
-          fillOpacity="0.12"
-          stroke="currentColor"
-          strokeWidth="1.2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M7 4.75v2.15"
-          stroke="currentColor"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-        />
-        <circle cx="7" cy="8.75" r="0.7" fill="currentColor" />
-      </Mark>
-      <div className={styles.task}>
+    <div className={`${styles.row} ${tone}`}>
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 14 14"
+        fill="none"
+        aria-hidden="true"
+        className={styles.mark}
+      >
+        {mark}
+      </svg>
+      <div>
         <div className={styles.line}>
-          <span className={styles.title}>Fix OAuth callback redirect</span>
-          <span className={styles.mono}>12m</span>
+          <span className={styles.title}>{title}</span>
+          <span className={styles.mono}>{time}</span>
         </div>
-        <div className={styles.line}>
-          <span className={styles.status}>
-            <span className={styles.state}>Checks failed</span>
-          </span>
-          <span className={styles.mono}>#48</span>
-        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function FailedRow({
+  issue,
+  ...task
+}: {
+  title: string;
+  time: string;
+  issue: string;
+}) {
+  return (
+    <Row
+      {...task}
+      tone={styles.failed}
+      mark={
+        <>
+          <path
+            d="M7 2.4 11.6 7 7 11.6 2.4 7Z"
+            fill="currentColor"
+            fillOpacity="0.12"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M7 4.75v2.15"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+          <circle cx="7" cy="8.75" r="0.7" fill="currentColor" />
+        </>
+      }
+    >
+      <div className={styles.line}>
+        <span className={styles.status}>
+          <span className={styles.state}>Checks failed</span>
+        </span>
+        <span className={styles.mono}>{issue}</span>
       </div>
       <Track fills={[1, 1, 1, 0]} />
-    </div>
+    </Row>
   );
 }
 
-function CodingRow({ task }: { task: CodingTask }) {
+function CodingRow({
+  step,
+  model,
+  steps,
+  issue,
+  ...task
+}: {
+  title: string;
+  time: string;
+  step: string;
+  model: string;
+  steps: Steps;
+  issue: string;
+}) {
+  const [done, total] = steps;
   return (
-    <div className={`${styles.row} ${styles.coding}`}>
-      <Mark>
-        <circle cx="7" cy="7" r="3" fill="currentColor" />
-      </Mark>
-      <div className={styles.task}>
-        <div className={styles.line}>
-          <span className={styles.title}>{task.title}</span>
-          <span className={styles.mono}>{task.time}</span>
-        </div>
-        <div className={styles.status}>
-          <span className={styles.state}>Coding</span> · {task.step}
-        </div>
-        <Track fills={[1, task.progress, 0, 0]} />
-        <div className={styles.meta}>
-          <span>{task.model}</span>
-          <span className={styles.refs}>
-            <span className={styles.steps}>{task.steps}</span>
-            <span>{task.issue}</span>
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Mark({ children }: { children: ReactNode }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      aria-hidden="true"
-      className={styles.mark}
+    <Row
+      {...task}
+      tone={styles.coding}
+      mark={<circle cx="7" cy="7" r="3" fill="currentColor" />}
     >
-      {children}
-    </svg>
+      <div className={styles.status}>
+        <span className={styles.state}>Coding</span> · {step}
+      </div>
+      <Track fills={[1, done / total, 0, 0]} />
+      <div className={styles.meta}>
+        <span>{model}</span>
+        <Refs steps={steps} issue={issue} />
+      </div>
+    </Row>
+  );
+}
+
+function ReviewRow({
+  detail,
+  steps,
+  pr,
+  ...task
+}: {
+  title: string;
+  time: string;
+  detail: string;
+  steps: Steps;
+  pr: string;
+}) {
+  return (
+    <Row
+      {...task}
+      tone={styles.review}
+      mark={
+        // InReviewIcon on the 14×14 grid, so everything is 1 px up and left.
+        <>
+          <circle
+            cx="7"
+            cy="7"
+            r="5.6"
+            fill="currentColor"
+            fillOpacity="0.12"
+            stroke="currentColor"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M4.6 7.2 6.3 8.9 9.5 5.3"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </>
+      }
+    >
+      <div className={styles.status}>
+        <span className={styles.state}>In review</span> · {detail}
+      </div>
+      <Track fills={[1, 1, 0.5, 0]} />
+      <div className={styles.meta}>
+        <Refs steps={steps} issue={pr} />
+      </div>
+    </Row>
+  );
+}
+
+function MergedRow({
+  pr,
+  ...task
+}: {
+  title: string;
+  time: string;
+  pr: string;
+}) {
+  return (
+    <Row
+      {...task}
+      tone={styles.merged}
+      mark={
+        <path
+          d="M2.8 7.4 5.6 10.2 11.2 4"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      }
+    >
+      <div className={styles.status}>
+        <span className={styles.state}>{pr} Merged</span> into debug
+      </div>
+    </Row>
+  );
+}
+
+/** The steps and the issue or pull request, on the right under the track. */
+function Refs({ steps, issue }: { steps: Steps; issue: string }) {
+  return (
+    <span className={styles.refs}>
+      <span className={styles.steps}>{steps.join("/")}</span>
+      <span>{issue}</span>
+    </span>
   );
 }
 

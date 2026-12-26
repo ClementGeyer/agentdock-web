@@ -9,6 +9,7 @@
   --focus: #d0d7e3;
   --rim: #6e7785;
   --coding: #f2b457;
+  --done: #9be8bc;
   --top-light: radial-gradient(
     ellipse 70% 60% at 50% -10%,
     rgba(150, 162, 186, 0.13),
@@ -87,9 +88,9 @@ code {
   border-radius: 6px;
 }
 
-/* The page container, shared by every block except the stage. */
+/* The page container, shared by every block. */
 .wrap {
-  width: min(1080px, 100% - 64px);
+  width: min(1160px, 100% - 64px);
   margin-inline: auto;
 }
 
@@ -101,7 +102,7 @@ code {
   }
 
   .wrap {
-    width: calc(100% - 40px);
+    width: calc(100% - 32px);
   }
 }
 

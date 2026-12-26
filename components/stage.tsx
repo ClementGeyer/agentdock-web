@@ -6,18 +6,54 @@ import { type Scene, type StageState, stateFromQuery } from "@/lib/stage-state";
 import { Panel } from "./panel";
 import { Pill } from "./pill";
 import styles from "./stage.module.css";
-import { NeedsInputIcon, WorkingIcon } from "./status-icons";
+import {
+  DoneIcon,
+  InReviewIcon,
+  NeedsInputIcon,
+  WorkingIcon,
+} from "./status-icons";
 import { Taskbar } from "./taskbar";
 
-const sceneButtons: { value: Scene; label: string; mark: ReactNode }[] = [
-  { value: "needs", label: "Needs you", mark: <NeedsInputIcon cropped /> },
-  { value: "coding", label: "Coding", mark: <WorkingIcon cropped /> },
+const sceneButtons: {
+  value: Scene;
+  label: string;
+  /** Replaces the label on mobile, where there is less room. */
+  shortLabel?: string;
+  mark: ReactNode;
+  /** The color of the dot that replaces the mark on mobile. */
+  dot: string;
+}[] = [
+  {
+    value: "needs",
+    label: "Needs you",
+    mark: <NeedsInputIcon cropped />,
+    dot: "#F87171",
+  },
+  {
+    value: "coding",
+    label: "Coding",
+    mark: <WorkingIcon cropped />,
+    dot: "#FBBF24",
+  },
+  {
+    value: "review",
+    label: "In review",
+    shortLabel: "Review",
+    mark: <InReviewIcon cropped />,
+    dot: "#60A5FA",
+  },
+  {
+    value: "merged",
+    label: "Merged",
+    mark: <DoneIcon cropped />,
+    dot: "#9BE8BC",
+  },
 ];
 
 // The query string only changes with a page load, so there is nothing to watch.
 const subscribe = () => () => {};
 
-/** The Windows 11 desktop with AgentDock, and the preview capsule under it. */
+/** The interactive preview toolbar, and the Windows 11 desktop with AgentDock. */
 export function Stage() {
   // The page is static: the HTML always holds the default state, and the query
   // applies when React hydrates.
@@ -49,10 +85,70 @@ export function Stage() {
   }
 
   return (
-    <section
-      aria-label="AgentDock on a Windows 11 desktop"
-      className={styles.stage}
-    >
+    <section aria-label="AgentDock on a Windows 11 desktop" className="wrap">
+      <div
+        role="group"
+        aria-label="Interactive preview controls"
+        className={styles.toolbar}
+      >
+        <div className={styles.left}>
+          <span className={styles.label}>Interactive preview</span>
+          <div role="group" aria-label="Dock state" className={styles.scenes}>
+            {sceneButtons.map(({ value, label, shortLabel, mark, dot }) => (
+              <button
+                key={value}
+                type="button"
+                aria-label={label}
+                aria-pressed={scene === value}
+                onClick={() => change({ scene: value })}
+                className={styles.scene}
+              >
+                <span className={styles.desktopOnly}>{mark}</span>
+                <span
+                  className={`${styles.mobileOnly} ${styles.dot}`}
+                  style={{ backgroundColor: dot }}
+                />
+                {shortLabel ? (
+                  <>
+                    <span className={styles.desktopOnly}>{label}</span>
+                    <span className={styles.mobileOnly}>{shortLabel}</span>
+                  </>
+                ) : (
+                  label
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div role="group" aria-label="Dock view" className={styles.views}>
+          <button
+            type="button"
+            aria-pressed={open}
+            onClick={() => change({ open: true })}
+            className={`${styles.view} ${styles.desktopOnly}`}
+          >
+            Expanded
+          </button>
+          <button
+            type="button"
+            aria-pressed={!open}
+            onClick={() => change({ open: false })}
+            className={`${styles.view} ${styles.desktopOnly}`}
+          >
+            Pill
+          </button>
+          {/* On mobile, one button replaces the two above. It never goes away,
+              so it keeps the keyboard focus. */}
+          <button
+            type="button"
+            onClick={() => change({ open: !open })}
+            className={`${styles.viewText} ${styles.mobileOnly}`}
+          >
+            {open ? "Show pill" : "Show panel"}
+          </button>
+        </div>
+      </div>
+
       <div className={styles.frame}>
         <div className={styles.desktop}>
           <Taskbar />
@@ -75,31 +171,6 @@ export function Stage() {
             />
           </div>
         </div>
-      </div>
-
-      <div role="group" aria-label="Preview controls" className={styles.capsule}>
-        <div role="group" aria-label="Dock state" className={styles.scenes}>
-          {sceneButtons.map(({ value, label, mark }) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={scene === value}
-              onClick={() => change({ scene: value })}
-              className={`${styles.control} ${styles.scene}`}
-            >
-              {mark}
-              {label}
-            </button>
-          ))}
-        </div>
-        <span aria-hidden="true" className={styles.rule} />
-        <button
-          type="button"
-          onClick={() => change({ open: !open })}
-          className={`${styles.control} ${styles.view}`}
-        >
-          {open ? "Show pill" : "Show panel"}
-        </button>
       </div>
     </section>
   );

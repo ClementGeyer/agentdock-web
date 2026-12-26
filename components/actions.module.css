@@ -46,12 +46,15 @@
 @media (max-width: 760px) {
   .actions {
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
   .primary {
     height: 44px;
-    padding: 0 16px;
+    padding: 0 18px;
+  }
+
+  .secondary {
     font-size: 14.5px;
   }
 }

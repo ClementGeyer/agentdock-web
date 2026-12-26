@@ -1,5 +1,5 @@
 .states {
-  padding-top: 120px;
+  padding-top: 116px;
 }
 
 .row {
@@ -29,12 +29,12 @@
 
 @media (max-width: 760px) {
   .states {
-    padding-top: 88px;
+    padding-top: 72px;
   }
 
   .row {
     grid-template-columns: repeat(2, 1fr);
-    gap: 36px 28px;
-    padding-top: 32px;
+    gap: 32px 24px;
+    padding-top: 28px;
   }
 }

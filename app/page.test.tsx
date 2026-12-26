@@ -66,7 +66,7 @@ test("the body copy is exact", () => {
   const paragraphs = [...document.querySelectorAll("p")];
   expect(paragraphs.map((p) => p.textContent)).toEqual([
     "A small Windows pill that tracks every issue from queued to merged — what your agents are coding, which checks failed, and what is waiting on you.",
-    "Free & open source · Connects in seconds",
+    "Free & open source",
     "Checks failed, or Claude is waiting on your answer.",
     "Claude is coding. Open the panel to see the current step.",
     "The pull request merged and the issue is closed.",

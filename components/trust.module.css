@@ -1,5 +1,5 @@
 .trust {
-  padding-top: 120px;
+  padding-top: 116px;
 }
 
 .columns {
@@ -32,13 +32,13 @@
 
 @media (max-width: 760px) {
   .trust {
-    padding-top: 88px;
+    padding-top: 72px;
   }
 
   .columns {
     grid-template-columns: 1fr;
     gap: 22px;
-    padding-top: 36px;
+    padding-top: 32px;
   }
 
   .heading {

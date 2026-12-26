@@ -6,6 +6,8 @@ test.each([
   ["?view=pill", { scene: "needs", open: false }],
   ["?scene=needs", { scene: "needs", open: true }],
   ["?scene=coding", { scene: "coding", open: true }],
+  ["?scene=review", { scene: "review", open: true }],
+  ["?scene=merged", { scene: "merged", open: true }],
   ["?view=pill&scene=coding", { scene: "coding", open: false }],
 ])("the query %j selects the matching state", (search, state) => {
   expect(stateFromQuery(search)).toEqual(state);

@@ -82,6 +82,10 @@
   background: #0b0b0f;
 }
 
+.repo + .repo {
+  margin-top: 8px;
+}
+
 .band {
   padding: 6px 12px;
   background: #1a1d28;
@@ -99,11 +103,6 @@
   padding: 7px 12px 10px;
 }
 
-.row + .row,
-.queue {
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
-}
-
 .failed {
   --tone: #ff7a70;
 }
@@ -111,6 +110,16 @@
 .coding {
   --tone: var(--coding);
   padding-bottom: 12px;
+}
+
+.review {
+  --tone: #60a5fa;
+  padding-bottom: 12px;
+}
+
+.merged {
+  --tone: var(--done);
+  padding-bottom: 9px;
 }
 
 .mark {
@@ -161,18 +170,13 @@
 .refs {
   display: flex;
   gap: 8px;
+  margin-left: auto;
   font-family: var(--product-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .steps {
   color: var(--ink-secondary);
-}
-
-.queue {
-  padding: 5px 12px 6px 35px;
-  color: var(--ink-faint);
-  font-size: 12px;
 }
 
 /* Progress track */
@@ -184,14 +188,13 @@
   margin-top: 7px;
 }
 
-/* On the bottom edge of the row, in line with its text: `grid-column` makes the
-   second column the containing block, so `left: 0` starts after the mark. */
-.failed > .track {
+/* On the bottom edge of the row, in line with its text: 35px is the padding,
+   the mark and the column gap. */
+.failed .track {
   position: absolute;
   right: 12px;
   bottom: 3px;
-  left: 0;
-  grid-column: 2;
+  left: 35px;
 }
 
 .segment {
@@ -207,4 +210,16 @@
   background: var(--tone);
   opacity: 0.6;
   transform-origin: 0 50%;
+}
+
+/* The panel fills the stage, which drops it when it is closed. */
+@media (max-width: 760px) {
+  .panel {
+    position: relative;
+    width: 100%;
+  }
+
+  :not([data-open]) > .panel {
+    display: none;
+  }
 }

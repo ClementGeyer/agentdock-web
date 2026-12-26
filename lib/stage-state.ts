@@ -1,4 +1,4 @@
-export const SCENES = ["needs", "coding"] as const;
+export const SCENES = ["needs", "coding", "review", "merged"] as const;
 export type Scene = (typeof SCENES)[number];
 
 export type StageState = {
