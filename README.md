@@ -4,7 +4,7 @@ Le but et les priorités du projet sont dans [BRIEF.md](BRIEF.md).
 
 ## Commandes
 
-Il faut Node 22 (`.nvmrc`, donc `nvm use`), en 22.22.2 ou plus récent. Aucune variable d'environnement n'est nécessaire.
+Il faut Node 22 (`.nvmrc`, donc `nvm use`), en 22.22.2 ou plus récent. Aucune variable d'environnement n'est nécessaire. Les deux de `.env.example` sont facultatives : elles activent le suivi des visites et des clics avec revlog.
 
 | Commande | Effet |
 | --- | --- |

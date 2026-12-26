@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import Script from "next/script";
 import type { ReactNode } from "react";
+import { revlogScript } from "@/lib/revlog";
 import "./globals.css";
 
 // All are variable fonts, so every weight in docs/DESIGN.md is included.
@@ -38,9 +40,22 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  // Optional: null unless both variables are set and the endpoint is allowed.
+  const revlog = revlogScript(
+    process.env.NEXT_PUBLIC_REVLOG_ENDPOINT,
+    process.env.NEXT_PUBLIC_REVLOG_PRODUCT_ID,
+  );
+
   return (
     <html lang="en" className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {revlog && (
+          <Script id="revlog" strategy="afterInteractive">
+            {revlog}
+          </Script>
+        )}
+      </body>
     </html>
   );
 }
