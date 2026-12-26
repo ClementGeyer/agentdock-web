@@ -10,17 +10,28 @@ There is one route, `/`, prerendered as static HTML. It stacks the six blocks of
 
 ## Folders
 
-- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts and the page metadata, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block.
+- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata and the optional tracking script, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block.
 - `components/`: one file per block (`nav`, `hero`, `stage`, `states`, `trust`, then `closing` and `footer` for block 6), each with its own CSS Module. `actions` and `status-icons` are shared.
   - `stage` holds the state, the preview toolbar and the frame. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene; the rows of the two repos are in `panel`.
 - `lib/links.ts`: every external URL of the site.
+- `lib/revlog.ts`: checks the two revlog variables and writes the source of the tracking script.
 - `lib/stage-state.ts`: the scenes, the state of the stage, and how `?view=` and `?scene=` map to it.
 - Tests sit next to the file they cover, as `*.test.ts(x)`. Next.js does not turn them into routes.
 - Config at the root: `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.mts`.
 
 ## Data & external services
 
-No API routes, no database, and no required environment variables, which is why there is no `.env.example`. An optional, env-gated revlog tracking snippet is allowed when both `NEXT_PUBLIC_REVLOG_ENDPOINT` and `NEXT_PUBLIC_REVLOG_PRODUCT_ID` are set; when either is unset it renders nothing and makes no network call. The build and the preview must still pass with zero environment variables.
+No API routes, no database, and no required environment variables: the build and the preview must pass with none set.
+
+The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_ENDPOINT` and `NEXT_PUBLIC_REVLOG_PRODUCT_ID` turn on a tracking script. Without both, or if the endpoint is not `https://`, `http://localhost` or `http://127.0.0.1`, nothing is rendered or sent. The script posts JSON to `{endpoint}/api/track`:
+
+| `type` | Sent on | Fields besides `type`, `productId` and `visitorId` |
+| --- | --- | --- |
+| `visit` | page load | `url`, `referrer`, and `utm_source`, `utm_medium`, `utm_campaign` when the URL has them |
+| `download` | click on a `Download for Windows` button (hero and closing CTA) | none |
+| `sponsor_click` | click on the footer `Sponsor` link | none |
+
+`visitorId` is a random id kept in `localStorage` under `revlog_visitor_id`. There are no cookies and no personal data, as `BRIEF.md` requires.
 
 ## Technical decisions & why
 
@@ -41,6 +52,9 @@ No API routes, no database, and no required environment variables, which is why 
 - **The marks of the preview toolbar are the status icons, cropped** (`cropped` in `status-icons`), so the drawings exist once.
 - **Tests repeat the copy and URLs** instead of importing them, so an accidental change to either one fails.
 - **The security headers are set in `next.config.ts`**, on every path, and `X-Powered-By` is off. `X-Frame-Options: DENY` means no site can show this one in an iframe, ours included. There is no Content Security Policy.
+- **The tracking script is our own inline script**, not a file loaded from revlog, so the page loads no third-party code. `next/script` runs it after hydration.
+- **It finds the links by their `href`**, with one click listener on the document, so `actions` and `footer` stay Server Components and their markup is the same with or without tracking. The selectors are in `lib/revlog.ts`. The nav `Download` link is not counted.
+- **Events are sent with `sendBeacon`, as plain text**: it does not delay the navigation, and that content type needs no CORS preflight. The server must parse the body as JSON whatever its content type.
 - **No `typecheck` script**: `npm run build` already type-checks the project, tests included.
 - **No `AGENTS.md`**: `next dev` writes one by default, but agent instructions belong in `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.
 
@@ -58,4 +72,8 @@ No API routes, no database, and no required environment variables, which is why 
 - The frame shows the bottom 394 px of the desktop, and the dock starts 58 px from the bottom. A panel taller than about 336 px is cut off at the top; the tallest scene, Coding, is about 305 px.
 - `overflow-x: hidden` on `body` hides an overflow without fixing it. Turn it off when checking the mobile layout.
 - The desktop stage scale is declared twice in `stage.module.css`. The first line is the fallback for browsers that cannot divide two CSS lengths; without it they would cut the pill and the panel off.
+- The revlog variables are read at build time, because `/` is static. After changing them in Vercel, redeploy.
+- If a Content Security Policy is added, it must allow the revlog origin in `connect-src`, and the inline tracking script.
+- `next/script` runs a script once per `id`, even across tests, so only one test per file can load it.
+- Vitest makes `document.defaultView` the global scope of the test, but a `<script>` tag runs in the window of jsdom. A stub made with `vi.stubGlobal` is not visible there.
 - Vitest cannot render `async` Server Components. Keep components synchronous if they need a unit test.
