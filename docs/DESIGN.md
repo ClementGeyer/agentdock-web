@@ -272,7 +272,7 @@ A sleek horizontal bar spanning the full stage width, **above** the Windows desk
 - Right, three paragraphs, 18 px apart:
   1. \`agentdock watches your GitHub repos for AI coding agents (Claude, Codex, Copilot, Cursor, Devin, Jules, Grok) so you can see what is working, in review, or queued at a glance.\`
   2. \`It sits quietly as a small pill in the corner of your screen, expands when you want details, and only notifies you when something merges, fails, or needs you.\`
-  3. \`It uses your existing GitHub login, \`**\`only reads your repo status, and keeps everything local on your PC\`**\` — no separate account and no cloud server.\` The bold phrase is \`<strong>\`.
+  3. `Runs locally. Read-only GitHub access. No account, no cloud.`
 
   Approved plain-English copy, exact. Keep the heading, the two-column layout, the typography and the spacing. The MIT license paragraph and the unsigned-installer / SmartScreen line are removed: visible copy never mentions MIT or any license, an unsigned installer, SmartScreen or a security prompt.
 
