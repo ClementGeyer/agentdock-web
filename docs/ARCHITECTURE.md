@@ -38,6 +38,7 @@ None. No API routes, no database, no third-party scripts and no environment vari
 - **The asleep scene is not in the stage.** Nothing can select it, so its pill and panel were removed; `AsleepIcon` is only used by the states row.
 - **The marks of the preview capsule are the status icons, cropped** (`cropped` on `NeedsInputIcon` and `WorkingIcon`), so the drawings exist once.
 - **Tests repeat the copy and URLs** instead of importing them, so an accidental change to either one fails.
+- **The security headers are set in `next.config.ts`**, on every path, and `X-Powered-By` is off. `X-Frame-Options: DENY` means no site can show this one in an iframe, ours included. There is no Content Security Policy.
 - **No `typecheck` script**: `npm run build` already type-checks the project, tests included.
 - **No `AGENTS.md`**: `next dev` writes one by default, but agent instructions belong in `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.
 
