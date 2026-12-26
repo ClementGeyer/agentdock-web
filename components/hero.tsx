@@ -14,9 +14,7 @@ export function Hero() {
         waiting on you.
       </p>
       <Actions />
-      <p className={styles.meta}>
-        Free &amp; open source · Connects in seconds
-      </p>
+      <p className={styles.meta}>Free &amp; open source</p>
     </section>
   );
 }

@@ -24,7 +24,7 @@ function StatusIcon({
   );
 }
 
-/** 16×16 by default. Cropped, it is the 12×12 mark of the preview capsule. */
+/** 16×16 by default. Cropped, it is the 12×12 mark of the preview toolbar. */
 export function NeedsInputIcon({ cropped }: { cropped?: boolean }) {
   return (
     <StatusIcon crop={cropped ? [2, 2, 12, 12] : undefined}>
@@ -47,7 +47,7 @@ export function NeedsInputIcon({ cropped }: { cropped?: boolean }) {
   );
 }
 
-/** 16×16 by default. Cropped, it is the 13×11 mark of the preview capsule. */
+/** 16×16 by default. Cropped, it is the 13×11 mark of the preview toolbar. */
 export function WorkingIcon({ cropped }: { cropped?: boolean }) {
   return (
     <StatusIcon crop={cropped ? [2, 2.5, 13, 11] : undefined}>
@@ -62,9 +62,34 @@ export function WorkingIcon({ cropped }: { cropped?: boolean }) {
   );
 }
 
-export function DoneIcon() {
+/** 16×16 by default. Cropped, it is the 13×13 mark of the preview toolbar. */
+export function InReviewIcon({ cropped }: { cropped?: boolean }) {
   return (
-    <StatusIcon>
+    <StatusIcon crop={cropped ? [1.5, 1.5, 13, 13] : undefined}>
+      <circle
+        cx="8"
+        cy="8"
+        r="5.6"
+        fill="#60A5FA"
+        fillOpacity="0.12"
+        stroke="#60A5FA"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M5.6 8.2 7.3 9.9 10.5 6.3"
+        stroke="#60A5FA"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </StatusIcon>
+  );
+}
+
+/** 16×16 by default. Cropped, it is the 12×12 mark of the preview toolbar. */
+export function DoneIcon({ cropped }: { cropped?: boolean }) {
+  return (
+    <StatusIcon crop={cropped ? [2, 2, 12, 12] : undefined}>
       <circle cx="8" cy="8" r="5.5" fill="#9BE8BC" fillOpacity="0.14" />
       <circle cx="8" cy="8" r="2.75" fill="#9BE8BC" />
     </StatusIcon>

@@ -74,10 +74,9 @@
   border-left: 1px solid var(--hairline);
 }
 
-/* The stage only shows the right side of the desktop, which would cut the
-   centered icons. */
+/* The mobile stage is not a desktop: it only holds AgentDock. */
 @media (max-width: 760px) {
-  .apps {
+  .taskbar {
     display: none;
   }
 }

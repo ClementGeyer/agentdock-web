@@ -6,13 +6,13 @@
 
 Next.js 16 (App Router, TypeScript) app deployed on Vercel: `main` is production, `debug` and pull requests get preview deployments.
 
-There is one route, `/`, prerendered as static HTML. It stacks the six blocks of `docs/DESIGN.md`. Block 3, the Windows 11 stage, is the only interactive part and the only Client Component; its content is a fixed mock, not live data. There is one breakpoint, 760 px; below it the stage is a close-up of the desktop's bottom-right corner.
+There is one route, `/`, prerendered as static HTML. It stacks the six blocks of `docs/DESIGN.md`. Block 3, the Windows 11 stage, is the only interactive part and the only Client Component; its content is a fixed mock, not live data. There is one breakpoint, 760 px; at that width and below there is no desktop, and the stage only holds the pill or the panel.
 
 ## Folders
 
-- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts and the page metadata, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the page container.
+- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts and the page metadata, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block.
 - `components/`: one file per block (`nav`, `hero`, `stage`, `states`, `trust`, then `closing` and `footer` for block 6), each with its own CSS Module. `actions` and `status-icons` are shared.
-  - `stage` holds the state, the frame and the preview capsule. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene.
+  - `stage` holds the state, the preview toolbar and the frame. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene; the rows of the two repos are in `panel`.
 - `lib/links.ts`: every external URL of the site.
 - `lib/stage-state.ts`: the scenes, the state of the stage, and how `?view=` and `?scene=` map to it.
 - Tests sit next to the file they cover, as `*.test.ts(x)`. Next.js does not turn them into routes.
@@ -28,7 +28,7 @@ None. No API routes, no database, no third-party scripts and no environment vari
 - **Vitest + Testing Library + jsdom** for tests, the setup the Next.js docs recommend. `npm test` is `vitest run`, so it exits. `@vitejs/plugin-react` is left out: Vitest compiles the JSX without it.
 - **`@/` points to the repo root.** It is declared once, in `tsconfig.json`; Vitest reads it from there (`resolve.tsconfigPaths`).
 - **CSS Modules and CSS variables**, no styling library. A color used in several places is a variable in `globals.css`; a value used once stays in its module.
-- **The mobile layout is CSS only.** A module that needs mobile rules ends with one `@media (max-width: 760px)` block, and `globals.css` has the one for `.wrap`. `panel` and `pill` have none: only the scale of the desktop changes. The width is repeated because a media query cannot read a CSS variable. The markup is the same at every width: the desktop line breaks and the taskbar icons are hidden with `display: none`.
+- **The mobile layout is CSS only.** A module that needs mobile rules ends with one `@media (max-width: 760px)` block, and `globals.css` has the one for `.wrap`. The width is repeated because a media query cannot read a CSS variable. The markup is the same at every width: what only exists on one side, such as the taskbar or the marks and dots of the scene buttons, is hidden with `display: none` on the other.
 - **Fonts come from `next/font/google`**, which downloads them at build time and serves them from our own domain. `adjustFontFallback` is off so the font stacks are exactly those of `docs/DESIGN.md`.
 - **The stage reads the query string in the browser**, with `useSyncExternalStore`, so `/` stays static. The HTML always holds the default state (panel open, Needs you), which can show for a moment before `?view=` or `?scene=` applies on a slow connection. Avoiding that needs an inline script that repeats the parsing and the scenes, which is not worth it for a preview link.
 - **`data-open` and `data-scene` on the dock hold its state**, as `docs/DESIGN.md` asks. The CSS Modules of the pill and the panel select on `data-open` to fade; `data-scene` has no style of its own.
@@ -36,7 +36,9 @@ None. No API routes, no database, no third-party scripts and no environment vari
 - **The dock only reacts to clicks, not to hovering.** The open panel covers the pill, so if hovering opened it, the click meant for the pill would land on the panel and close it.
 - **The whole panel is clickable and closes on click.** Unpin has no handler of its own: its click bubbles to the panel, which gives the keyboard a way to close it. Settings is decorative and stops its click.
 - **The asleep scene is not in the stage.** Nothing can select it, so its pill and panel were removed; `AsleepIcon` is only used by the states row.
-- **The marks of the preview capsule are the status icons, cropped** (`cropped` on `NeedsInputIcon` and `WorkingIcon`), so the drawings exist once.
+- **`Show pill` / `Show panel` is a button of its own**, next to `Expanded` and `Pill`, and CSS shows either the pair or the single one. `docs/DESIGN.md` describes the prototype's way: relabel the pair with `::after` and hide the one that matches the view. That would hide the button just pressed, which loses the keyboard focus, and `::after` would add to its accessible name.
+- **The scene buttons have an `aria-label`**, so the third one is named "In review" at every width although it reads `Review` on mobile.
+- **The marks of the preview toolbar are the status icons, cropped** (`cropped` in `status-icons`), so the drawings exist once.
 - **Tests repeat the copy and URLs** instead of importing them, so an accidental change to either one fails.
 - **The security headers are set in `next.config.ts`**, on every path, and `X-Powered-By` is off. `X-Frame-Options: DENY` means no site can show this one in an iframe, ours included. There is no Content Security Policy.
 - **No `typecheck` script**: `npm run build` already type-checks the project, tests included.
@@ -50,10 +52,10 @@ None. No API routes, no database, no third-party scripts and no environment vari
 - jsdom 31 needs Node 22.22.2 or later within Node 22.
 - `npm run build` needs network access to Google Fonts.
 - `next/font/google` only works inside the Next.js compiler. A test that imports `app/layout.tsx` must mock it, as `app/layout.test.tsx` does.
-- At 1440×900 the preview capsule ends 15 px above the fold. More extra height than that in the nav or hero pushes it below, which `docs/DESIGN.md` forbids.
-- The desktop is authored at 1040×598 px and scaled to the frame, so a size in `taskbar`, `pill` or `panel` is about 17% smaller on screen at full width, and 36% smaller at ≤ 760 px, where the scale is fixed at 0.64.
-- At ≤ 760 px the desktop has a minimum size tied to the frame. Without it, 1040×598 at 0.64 is smaller than the frame from about 390 px up and the wallpaper stops short. Its `384 / 350` is the `aspect-ratio` of the frame: change both together.
+- At 1440×900 the open panel ends 5 px above the fold. More extra height than that in the nav, the hero or the toolbar pushes it below, which `docs/DESIGN.md` forbids.
+- The toolbar just fits on one line at 761 px, with 6 px to spare. A longer label or a wider gap overflows there first.
+- The desktop is authored at 1040×598 px and scaled to the frame, so a size in `taskbar`, `pill` or `panel` is about 12% larger on screen at full width, and 33% smaller at 761 px. At ≤ 760 px nothing is scaled.
+- The frame shows the bottom 394 px of the desktop, and the dock starts 58 px from the bottom. A panel taller than about 336 px is cut off at the top; the tallest scene, Coding, is about 305 px.
 - `overflow-x: hidden` on `body` hides an overflow without fixing it. Turn it off when checking the mobile layout.
 - The desktop stage scale is declared twice in `stage.module.css`. The first line is the fallback for browsers that cannot divide two CSS lengths; without it they would cut the pill and the panel off.
-- The frame is positioned and has a large shadow, so it paints over any unpositioned text that follows it. That is why the preview capsule is `position: relative`.
 - Vitest cannot render `async` Server Components. Keep components synchronous if they need a unit test.

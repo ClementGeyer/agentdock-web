@@ -13,11 +13,11 @@
 
 @media (max-width: 760px) {
   .closing {
-    padding: 96px 0 88px;
+    padding: 80px 0 72px;
   }
 
   .heading {
     margin-bottom: 26px;
-    font-size: 34px;
+    font-size: 32px;
   }
 }

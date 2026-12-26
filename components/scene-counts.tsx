@@ -1,6 +1,11 @@
 import type { ComponentType } from "react";
 import type { Scene } from "@/lib/stage-state";
-import { DoneIcon, NeedsInputIcon, WorkingIcon } from "./status-icons";
+import {
+  DoneIcon,
+  InReviewIcon,
+  NeedsInputIcon,
+  WorkingIcon,
+} from "./status-icons";
 
 type Count = { Icon: ComponentType; label: string };
 
@@ -15,4 +20,9 @@ export const sceneCounts: Record<Scene, Count[]> = {
     { Icon: WorkingIcon, label: "2" },
     { Icon: DoneIcon, label: "1" },
   ],
+  review: [
+    { Icon: InReviewIcon, label: "2" },
+    { Icon: DoneIcon, label: "1" },
+  ],
+  merged: [{ Icon: DoneIcon, label: "3" }],
 };

@@ -29,12 +29,16 @@ const pill = () => button("Open AgentDock");
 const panel = () => screen.getByRole("dialog", { name: "AgentDock panel" });
 const dock = () => panel().parentElement!;
 
-/** The capsule's buttons, as [label, aria-pressed]. */
-const capsule = () =>
-  within(screen.getByRole("group", { name: "Preview controls" }))
+/** The buttons of a toolbar group, as [accessible name, aria-pressed]. */
+const controls = (group: "Dock state" | "Dock view") =>
+  within(
+    within(
+      screen.getByRole("group", { name: "Interactive preview controls" }),
+    ).getByRole("group", { name: group }),
+  )
     .getAllByRole("button")
     .map((control) => [
-      control.textContent,
+      control.getAttribute("aria-label") ?? control.textContent,
       control.getAttribute("aria-pressed"),
     ]);
 
@@ -44,15 +48,23 @@ function expectView(view: "panel" | "pill") {
   expect(dock().hasAttribute("data-open")).toBe(open);
   expect(panel().hasAttribute("inert")).toBe(!open);
   expect(pill().hasAttribute("inert")).toBe(open);
-  expect(capsule().at(-1)).toEqual([open ? "Show pill" : "Show panel", null]);
+  // jsdom has no layout, so the two desktop buttons and the mobile one, which
+  // CSS never shows together, are all there.
+  expect(controls("Dock view")).toEqual([
+    ["Expanded", String(open)],
+    ["Pill", String(!open)],
+    [open ? "Show pill" : "Show panel", null],
+  ]);
 }
 
-/** Checks the scene of the dock and the pressed button of the capsule. */
-function expectScene(scene: "needs" | "coding") {
+/** Checks the scene of the dock and the pressed button of the toolbar. */
+function expectScene(scene: "needs" | "coding" | "review" | "merged") {
   expect(dock().getAttribute("data-scene")).toBe(scene);
-  expect(capsule().slice(0, -1)).toEqual([
+  expect(controls("Dock state")).toEqual([
     ["Needs you", String(scene === "needs")],
     ["Coding", String(scene === "coding")],
+    ["In review", String(scene === "review")],
+    ["Merged", String(scene === "merged")],
   ]);
 }
 
@@ -62,20 +74,34 @@ test("the page loads on the Needs you scene with the panel open", () => {
   expectScene("needs");
 });
 
-test("the scene buttons of the capsule are a group of their own", () => {
+test("the preview toolbar comes before the desktop", () => {
   load();
+  const toolbar = screen.getByRole("group", {
+    name: "Interactive preview controls",
+  });
+  expect(toolbar.textContent).toMatch(/^Interactive preview/);
   expect(
-    within(screen.getByRole("group", { name: "Dock state" }))
-      .getAllByRole("button")
-      .map((control) => control.textContent),
-  ).toEqual(["Needs you", "Coding"]);
+    toolbar.compareDocumentPosition(dock()) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
 });
 
-test("the query string selects the view and the scene", () => {
-  load("?view=pill&scene=coding");
-  expectView("pill");
-  expectScene("coding");
+test("the In review button is labelled Review on mobile", () => {
+  load();
+  expect(
+    [...button("In review").querySelectorAll("span")]
+      .map((span) => span.textContent)
+      .filter(Boolean),
+  ).toEqual(["In review", "Review"]);
 });
+
+test.each(["needs", "coding", "review", "merged"] as const)(
+  "the query string selects the view and the %s scene",
+  (scene) => {
+    load(`?view=pill&scene=${scene}`);
+    expectView("pill");
+    expectScene(scene);
+  },
+);
 
 test.each(["?scene=asleep", "?view=lock&scene=done"])(
   "the query %j keeps the default view and scene",
@@ -86,41 +112,89 @@ test.each(["?scene=asleep", "?view=lock&scene=done"])(
   },
 );
 
-test("the scene buttons change the pill and the panel, not the view", () => {
+// What each scene shows: the counts of the pill and of the panel header, then
+// the text of the two repo blocks.
+const scenes = [
+  {
+    scene: "needs",
+    name: "Needs you",
+    counts: "111",
+    agentdock: "Fix OAuth callback redirect12mChecks failed#48",
+    revlog:
+      "Streamline 2-screen Overview6m 12sCoding · Wire channel tableClaude Opus 5.6 · xhigh3/5#19",
+  },
+  {
+    scene: "coding",
+    name: "Coding",
+    counts: "21",
+    agentdock:
+      "Redesign V1 Settings panel4m 23sCoding · Build 4-corner position widgetClaude Opus 5.6 · xhigh3/5#57",
+    revlog:
+      "Add 30-day revenue sparkline2m 41sCoding · Reconcile daily totalsCodex · high2/4#22",
+  },
+  {
+    scene: "review",
+    name: "In review",
+    counts: "21",
+    agentdock:
+      "Add GitHub Releases auto-updater3mIn review · CI checks running4/5PR #56",
+    revlog: "Ship 1-click action logger9mIn review · Awaiting review4/5PR #21",
+  },
+  {
+    scene: "merged",
+    name: "Merged",
+    counts: "3",
+    agentdock: "Soften collapsed pill outline12mPR #52 Merged into debug",
+    revlog: "Deep-black silver theme tokens28mPR #18 Merged into debug",
+  },
+] as const;
+
+test.each(scenes)(
+  "the $name button shows its scene in the pill and the panel",
+  ({ scene, name, counts, agentdock, revlog }) => {
+    // Starts on another scene, so the click always changes something.
+    load(scene === "needs" ? "?scene=merged" : "");
+    fireEvent.click(button(name));
+    expectScene(scene);
+    expectView("panel");
+
+    const [header, body] = panel().children;
+    expect([pill().textContent, header.textContent]).toEqual([counts, counts]);
+    expect([...body.children].map((repo) => repo.textContent)).toEqual([
+      `agentdock${agentdock}`,
+      `revlog${revlog}`,
+    ]);
+  },
+);
+
+test("the scene buttons leave the pill collapsed", () => {
   load("?view=pill");
-  const header = () => panel().firstElementChild!.textContent;
-  const text = () => panel().textContent;
-
-  expect([pill().textContent, header()]).toEqual(["111", "111"]);
-  expect(text()).toContain("Checks failed#48");
-  expect(text()).toContain("Coding · Read the docs and update status icons");
-  expect(text()).toContain("Claude Opus 5.6 · xhigh3/7#45");
-  expect(text()).not.toContain("#46");
-  expect(text()).toContain("1 more task in queue");
-
-  fireEvent.click(button("Coding"));
-  expect([pill().textContent, header()]).toEqual(["21", "21"]);
-  expect(text()).not.toContain("Checks failed");
-  expect(text()).toContain("#45");
-  expect(text()).toContain("Claude Sonnet 5.6 · high1/4#46");
-  expect(text()).toContain("1 more task in queue");
-  expectView("pill");
-  expectScene("coding");
-
-  fireEvent.click(button("Show panel"));
-  fireEvent.click(button("Needs you"));
-  expect(text()).toContain("Checks failed#48");
-  expectView("panel");
-  expectScene("needs");
+  for (const { scene, name } of scenes) {
+    fireEvent.click(button(name));
+    expectScene(scene);
+    expectView("pill");
+  }
 });
 
-test("the view button toggles between the panel and the pill", () => {
-  load("?scene=coding");
+test("Expanded and Pill select the view and keep the scene", () => {
+  load("?scene=review");
+  fireEvent.click(button("Pill"));
+  expectView("pill");
+  // Unlike the mobile button, they select a view, so a second click is a no-op.
+  fireEvent.click(button("Pill"));
+  expectView("pill");
+  fireEvent.click(button("Expanded"));
+  expectView("panel");
+  expectScene("review");
+});
+
+test("the mobile view button toggles between the panel and the pill", () => {
+  load("?scene=merged");
   fireEvent.click(button("Show pill"));
   expectView("pill");
   fireEvent.click(button("Show panel"));
   expectView("panel");
-  expectScene("coding");
+  expectScene("merged");
 });
 
 test("the panel header only has Pin and Settings", () => {
