@@ -20,7 +20,7 @@ There is one route, `/`, prerendered as static HTML. It stacks the six blocks of
 
 ## Data & external services
 
-None. No API routes, no database, no third-party scripts and no environment variables, which is why there is no `.env.example`.
+No API routes, no database, and no required environment variables, which is why there is no `.env.example`. An optional, env-gated revlog tracking snippet is allowed when both `NEXT_PUBLIC_REVLOG_ENDPOINT` and `NEXT_PUBLIC_REVLOG_PRODUCT_ID` are set; when either is unset it renders nothing and makes no network call. The build and the preview must still pass with zero environment variables.
 
 ## Technical decisions & why
 
