@@ -4,7 +4,6 @@
   --ink: #f5f7fa;
   --ink-secondary: #a1a7b3;
   --ink-faint: #8a909c;
-  --ink-code: #d0d7e3;
   --hairline: rgba(255, 255, 255, 0.08);
   --focus: #d0d7e3;
   --rim: #6e7785;
@@ -20,9 +19,6 @@
 
   --sans:
     var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono:
-    var(--font-jetbrains-mono), ui-monospace, "Cascadia Mono", Consolas,
-    monospace;
   /* Product UI inside the stage. */
   --product: var(--font-geist), "Segoe UI", var(--sans);
   --product-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -68,13 +64,6 @@ button {
   color: inherit;
   font: inherit;
   cursor: pointer;
-}
-
-code {
-  color: var(--ink-code);
-  font-family: var(--mono);
-  font-size: 0.88em;
-  font-weight: 500;
 }
 
 ::selection {

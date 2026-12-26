@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
@@ -9,11 +9,6 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  adjustFontFallback: false,
-});
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
   adjustFontFallback: false,
 });
 // The Geist pair is only for the product UI inside the stage.
@@ -28,7 +23,7 @@ const geistMono = Geist_Mono({
   adjustFontFallback: false,
 });
 
-const fontVariables = [inter, jetBrainsMono, geist, geistMono]
+const fontVariables = [inter, geist, geistMono]
   .map((font) => font.variable)
   .join(" ");
 

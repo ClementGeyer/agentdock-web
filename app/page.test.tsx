@@ -35,10 +35,6 @@ test("the nav, main and footer links go to the approved targets", () => {
     ["Built by Clément Geyer (@cge_dev)", "https://x.com/cge_dev"],
     ["clementgeyer.com", "https://clementgeyer.com"],
     ["GitHub", GITHUB],
-    [
-      "MIT License",
-      "https://github.com/ClementGeyer/agentdock/blob/main/LICENSE",
-    ],
     ["Sponsor", "https://github.com/sponsors/ClementGeyer"],
   ]);
 });
@@ -71,20 +67,27 @@ test("the body copy is exact", () => {
     "Claude is coding. Open the panel to see the current step.",
     "The pull request merged and the issue is closed.",
     "Nothing is queued or running, so the pill shrinks to a moon.",
-    "agentdock reads GitHub through the gh login already on your machine. There is no GitHub App, no cloud relay, and no account of its own. agentdock only sends read queries, and the token stays in the Rust process.",
-    "It is free and MIT licensed, so you can read the source or build it yourself.",
-    "The V1 Windows installer is unsigned, so Windows SmartScreen may ask once on first run.",
+    "agentdock watches your GitHub repos for AI coding agents (Claude, Codex, Copilot, Cursor, Devin, Jules, Grok) so you can see what is working, in review, or queued at a glance.",
+    "It sits quietly as a small pill in the corner of your screen, expands when you want details, and only notifies you when something merges, fails, or needs you.",
+    "It uses your existing GitHub login, only reads your repo status, and keeps everything local on your PC — no separate account and no cloud server.",
   ]);
 });
 
-test("the trust block says what the app does with the token, in the approved words", () => {
+test("the trust block emphasizes that the app only reads and stays local", () => {
   expect(
     screen.getByText(
-      "agentdock only sends read queries, and the token stays in the Rust process.",
+      "only reads your repo status, and keeps everything local on your PC",
     ).tagName,
   ).toBe("STRONG");
-  expect(document.body.textContent).not.toMatch(/read-only token/i);
-  expect(document.body.textContent).not.toMatch(/auto-?\s?update/i);
+});
+
+test("the page has no license or installer jargon and no banned claim", () => {
+  const text = document.body.textContent;
+  expect(text).not.toMatch(/MIT/);
+  expect(text).not.toMatch(/licen[sc]e/i);
+  expect(text).not.toMatch(/unsigned|SmartScreen|security prompt/i);
+  expect(text).not.toMatch(/read-only token/i);
+  expect(text).not.toMatch(/auto-?\s?update/i);
 });
 
 test("the stage slot sits between the hero and the four states", () => {

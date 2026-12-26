@@ -10,21 +10,21 @@ export function Trust() {
         </h2>
         <div className={styles.prose}>
           <p>
-            agentdock reads GitHub through the <code>gh</code> login already on
-            your machine. There is no GitHub App, no cloud relay, and no account
-            of its own.{" "}
+            agentdock watches your GitHub repos for AI coding agents (Claude,
+            Codex, Copilot, Cursor, Devin, Jules, Grok) so you can see what is
+            working, in review, or queued at a glance.
+          </p>
+          <p>
+            It sits quietly as a small pill in the corner of your screen,
+            expands when you want details, and only notifies you when something
+            merges, fails, or needs you.
+          </p>
+          <p>
+            It uses your existing GitHub login,{" "}
             <strong>
-              agentdock only sends read queries, and the token stays in the Rust
-              process.
-            </strong>
-          </p>
-          <p>
-            It is free and MIT licensed, so you can read the source or build it
-            yourself.
-          </p>
-          <p>
-            The V1 Windows installer is unsigned, so Windows SmartScreen may ask
-            once on first run.
+              only reads your repo status, and keeps everything local on your PC
+            </strong>{" "}
+            — no separate account and no cloud server.
           </p>
         </div>
       </div>
