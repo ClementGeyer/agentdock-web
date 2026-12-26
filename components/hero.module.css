@@ -22,6 +22,24 @@
   text-wrap: pretty;
 }
 
+/* The shared actions, then the Sponsor link, which only the hero has. */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.sponsor {
+  color: var(--ink-faint);
+  font-size: 14px;
+  transition: color 160ms;
+}
+
+.sponsor:hover {
+  color: var(--ink);
+}
+
 .meta {
   margin-top: 14px;
   color: var(--ink-faint);
@@ -44,6 +62,15 @@
     max-width: 340px;
     margin-bottom: 30px;
     font-size: 15.5px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sponsor {
+    font-size: 13.5px;
   }
 
   .meta {

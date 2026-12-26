@@ -5,6 +5,8 @@
   --ink-secondary: #a1a7b3;
   --ink-faint: #8a909c;
   --hairline: rgba(255, 255, 255, 0.08);
+  --control: #181a20;
+  --control-ring: rgba(255, 255, 255, 0.14);
   --focus: #d0d7e3;
   --rim: #6e7785;
   --coding: #f2b457;

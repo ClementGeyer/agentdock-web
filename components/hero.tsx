@@ -1,3 +1,4 @@
+import { SPONSOR_URL } from "@/lib/links";
 import { Actions } from "./actions";
 import styles from "./hero.module.css";
 
@@ -13,7 +14,17 @@ export function Hero() {
         <br /> what your agents are coding, which checks failed, and what is
         waiting on you.
       </p>
-      <Actions />
+      <div className={styles.actions}>
+        <Actions />
+        <a
+          href={SPONSOR_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.sponsor}
+        >
+          Sponsor
+        </a>
+      </div>
       <p className={styles.meta}>Free &amp; open source</p>
     </section>
   );

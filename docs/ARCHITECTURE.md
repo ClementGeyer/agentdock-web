@@ -6,12 +6,13 @@
 
 Next.js 16 (App Router, TypeScript) app deployed on Vercel: `main` is production, `debug` and pull requests get preview deployments.
 
-There is one route, `/`, prerendered as static HTML. It stacks the six blocks of `docs/DESIGN.md`. Block 3, the Windows 11 stage, is the only interactive part and the only Client Component; its content is a fixed mock, not live data. There is one breakpoint, 760 px; at that width and below there is no desktop, and the stage only holds the pill or the panel.
+There is one route, `/`, prerendered as static HTML. It stacks the six blocks of `docs/DESIGN.md`, plus the Support / Tip section between the closing CTA and the footer. Block 3, the Windows 11 stage, is the only interactive part and the only Client Component; its content is a fixed mock, not live data. There is one breakpoint, 760 px; at that width and below there is no desktop, and the stage only holds the pill or the panel.
 
 ## Folders
 
 - `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata and the optional tracking script, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block. `icon.svg` (favicon), `apple-icon.png` and `opengraph-image.png` with its `.alt.txt` are Next.js file conventions: Next.js writes their tags in the `<head>`, so `metadata` does not list them.
-- `components/`: one file per block (`nav`, `hero`, `stage`, `states`, `trust`, then `closing` and `footer` for block 6), each with its own CSS Module. `actions` and `status-icons` are shared.
+- `components/`: one file per block (`nav`, `hero`, `stage`, `states`, `trust`, then `closing` and `footer` for block 6, with `support`, the Support / Tip section, between those two), each with its own CSS Module. `actions` and `status-icons` are shared.
+  - `actions` is the download button and the source link, used by `hero` and `closing`. The `Sponsor` link of the hero is in `hero`, not in `actions`, because the closing CTA must not have it.
   - `stage` holds the state, the preview toolbar and the frame. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene; the rows of the two repos are in `panel`.
 - `assets/brand/`: the master files of the logo, Option A (Docking Aperture, Amber). Do not edit them, and do not link to them: they are not served. See "Brand assets".
 - `public/`: files served as they are. Only `agentdock-mark.svg`, the logo of the nav.
@@ -68,7 +69,7 @@ The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_END
 - **Tests repeat the copy and URLs** instead of importing them, so an accidental change to either one fails.
 - **The security headers are set in `next.config.ts`**, on every path, and `X-Powered-By` is off. `X-Frame-Options: DENY` means no site can show this one in an iframe, ours included. There is no Content Security Policy.
 - **The tracking script is our own inline script**, not a file loaded from revlog, so the page loads no third-party code. `next/script` runs it after hydration.
-- **It finds the links by their `href`**, with one click listener on the document, so `actions` and `footer` stay Server Components and their markup is the same with or without tracking. The selectors are in `lib/revlog.ts`. The nav `Download` link is not counted.
+- **It finds the links by their `href`**, with one click listener on the document, so `actions` and `footer` stay Server Components and their markup is the same with or without tracking. The selectors are in `lib/revlog.ts`. The nav `Download` link is not counted, and neither are the two links to GitHub Sponsors in `<main>` (hero and Support / Tip section): `BRIEF.md` only allows tracking the footer one.
 - **Events are sent with `sendBeacon`, as plain text**: it does not delay the navigation, and that content type needs no CORS preflight. The server must parse the body as JSON whatever its content type.
 - **No `typecheck` script**: `npm run build` already type-checks the project, tests included.
 - **No `AGENTS.md`**: `next dev` writes one by default, but agent instructions belong in `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.

@@ -4,6 +4,7 @@ import Home from "@/app/page";
 
 const DOWNLOAD = "https://github.com/ClementGeyer/agentdock/releases/latest";
 const GITHUB = "https://github.com/ClementGeyer/agentdock";
+const SPONSOR = "https://github.com/sponsors/ClementGeyer";
 
 beforeEach(() => {
   render(<Home />);
@@ -29,13 +30,18 @@ test("the nav, main and footer links go to the approved targets", () => {
     ["Download for Windows", DOWNLOAD],
     ["View on GitHub →", GITHUB],
   ];
-  expect(linksIn(screen.getByRole("main"))).toEqual([...actions, ...actions]);
+  expect(linksIn(screen.getByRole("main"))).toEqual([
+    ...actions,
+    ["Sponsor", SPONSOR], // Only in the hero.
+    ...actions,
+    ["Leave a tip", SPONSOR],
+  ]);
 
   expect(linksIn(screen.getByRole("contentinfo"))).toEqual([
     ["Built by Clément Geyer (@cge_dev)", "https://x.com/cge_dev"],
     ["clementgeyer.com", "https://clementgeyer.com"],
     ["GitHub", GITHUB],
-    ["Sponsor", "https://github.com/sponsors/ClementGeyer"],
+    ["Sponsor", SPONSOR],
   ]);
 });
 
@@ -48,10 +54,21 @@ test("the nav brand shows the logo, hidden from assistive tech", () => {
   expect(logo?.getAttribute("aria-hidden")).toBe("true");
 });
 
-test("the Sponsor link opens a new tab that cannot reach this one", () => {
-  const sponsor = screen.getByRole("link", { name: "Sponsor" });
-  expect(sponsor.getAttribute("target")).toBe("_blank");
-  expect(sponsor.getAttribute("rel")).toBe("noopener noreferrer");
+test("the links to GitHub Sponsors open a new tab that cannot reach this one", () => {
+  // In order: the hero, the Support / Tip section and the footer.
+  const links = screen.getAllByRole("link", { name: /^(Sponsor|Leave a tip)$/ });
+  expect(
+    links.map((link) => [
+      link.textContent,
+      link.getAttribute("href"),
+      link.getAttribute("target"),
+      link.getAttribute("rel"),
+    ]),
+  ).toEqual([
+    ["Sponsor", SPONSOR, "_blank", "noopener noreferrer"],
+    ["Leave a tip", SPONSOR, "_blank", "noopener noreferrer"],
+    ["Sponsor", SPONSOR, "_blank", "noopener noreferrer"],
+  ]);
 });
 
 test("the headings are exact and in order", () => {
@@ -64,6 +81,7 @@ test("the headings are exact and in order", () => {
     ["H2", "Asleep"],
     ["H2", "Local by design. Open source."],
     ["H2", "Keep your agents in sight."],
+    ["H2", "Tips are welcome, never expected."],
   ]);
 });
 
@@ -79,6 +97,7 @@ test("the body copy is exact", () => {
     "agentdock watches your GitHub repos for AI coding agents (Claude, Codex, Copilot, Cursor, Devin, Jules, Grok) so you can see what is working, in review, or queued at a glance.",
     "It sits quietly as a small pill in the corner of your screen, expands when you want details, and only notifies you when something merges, fails, or needs you.",
     "Runs locally. Read-only GitHub access. No account, no cloud.",
+    "agentdock is free, open source, and built solo. If you find it useful, you can leave a one-time tip on GitHub Sponsors to say thanks.",
   ]);
 });
 
@@ -89,6 +108,7 @@ test("the page has no license or installer jargon and no banned claim", () => {
   expect(text).not.toMatch(/unsigned|SmartScreen|security prompt/i);
   expect(text).not.toMatch(/read-only token/i);
   expect(text).not.toMatch(/auto-?\s?update/i);
+  expect(text).not.toMatch(/\bRust\b|Tauri|WebView|\bgh\b/i);
 });
 
 test("the stage slot sits between the hero and the four states", () => {
@@ -100,4 +120,14 @@ test("the stage slot sits between the hero and the four states", () => {
   expect(sections[2]).toBe(
     screen.getByRole("region", { name: "The four states" }),
   );
+});
+
+test("the Support / Tip section sits between the closing CTA and the footer", () => {
+  const main = screen.getByRole("main");
+  const [closing, support] = [...main.children].slice(-2) as HTMLElement[];
+  within(closing).getByRole("heading", { name: "Keep your agents in sight." });
+  within(support).getByRole("heading", {
+    name: "Tips are welcome, never expected.",
+  });
+  expect(main.nextElementSibling).toBe(screen.getByRole("contentinfo"));
 });
