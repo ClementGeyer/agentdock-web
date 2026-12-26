@@ -6,7 +6,6 @@ vi.mock("next/font/google", () => ({
   Geist: () => ({ variable: "" }),
   Geist_Mono: () => ({ variable: "" }),
   Inter: () => ({ variable: "" }),
-  JetBrains_Mono: () => ({ variable: "" }),
 }));
 
 test("the page metadata matches the copy approved in docs/DESIGN.md", () => {
