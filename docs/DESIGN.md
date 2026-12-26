@@ -2,7 +2,7 @@
 
 Source of truth: the approved prototype \`index.html\` (AgentDock V1 landing page). Implement the site from this document alone. Where this document and a habit disagree, this document wins.
 
-The page is a static, single-route promotional site for **agentdock**, a free MIT Windows desktop pill that follows GitHub issues from queued to merged. It has exactly **six blocks**, in this order, and nothing else:
+The page is a static, single-route promotional site for **agentdock**, a free MIT Windows desktop pill that follows GitHub issues from queued to merged. It has the **six blocks** below, in this order, plus one Support / Tip section approved by Clément on 27 Dec 2026, placed after the closing CTA and before the footer:
 
 1. Minimal top nav
 2. Editorial hero
@@ -10,6 +10,7 @@ The page is a static, single-route promotional site for **agentdock**, a free MI
 4. Four states in one row
 5. Local-first / Open source trust block
 6. Closing download CTA + footer
+7. Support / Tip section (approved 27 Dec 2026), between the closing CTA and the footer
 
 ---
 
@@ -149,7 +150,7 @@ All text colors meet WCAG AA (≥ 4.5:1). The asleep rim and dividers are decora
 
 ---
 
-## 4. Layout, rhythm and the six blocks
+## 4. Layout, rhythm and the blocks
 
 ### Containers
 
@@ -194,6 +195,7 @@ Centered.
   - Windows glyph path (viewBox \`0 0 16 16\`, \`fill="currentColor"\`): \`M1.2 2.9 6.9 2.1v5.5H1.2V2.9Zm6.5-.9 7.1-1v6.6H7.7V2Zm0 6.4h7.1V15l-7.1-1V8.4Zm-6.5 0h5.7v5.5l-5.7-.8V8.4Z\`
   - Secondary: \`View on GitHub →\` → \`https://github.com/ClementGeyer/agentdock\`. The arrow moves \`translateX(3px)\` on hover (200 ms).
 - Meta line, exact: \`Free & open source\`. Nothing else (no "Connects in seconds", no \`gh\` requirement).
+- Approved 27 Dec 2026: a subtle quick link \`Sponsor\` (or \`Leave a tip\`) to \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`, placed in the hero beside the secondary \`View on GitHub →\` link. Quieter than the secondary link (faint metadata \`#8A909C\`, hover \`#F5F7FA\`), so \`Download for Windows\` stays dominant. Hero only: the closing CTA keeps its two actions.
 
 ### Block 3 — Windows 11 desktop stage
 
@@ -282,6 +284,15 @@ A sleek horizontal bar spanning the full stage width, **above** the Windows desk
 - Footer: \`border-top: 1px solid rgba(255,255,255,0.08)\`. Inner row space-between, padding 26 px top, 30 px bottom, 13 px, \`#8A909C\`. Hover links \`#F5F7FA\`.
   - Left: \`Built by Clément Geyer (@cge_dev)\`, linked to \`https://x.com/cge_dev\`.
   - Right, gap 22 px: \`clementgeyer.com\` → \`https://clementgeyer.com\`; \`GitHub\` → \`https://github.com/ClementGeyer/agentdock\`; subtle \`Sponsor\` → \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`. Same size and color as the other footer links.
+
+### Support / Tip section (approved by Clément, 27 Dec 2026)
+
+Placed after the closing CTA and directly above the footer. Same graphite page tokens; amber \`#FBBF24\` only as a small restrained accent, if any. No card, no heavy bordered box, no eyebrow badge, no emoji, no metrics.
+
+- Content: AgentDock is free, open source, and built solo. Anyone who finds it useful is invited to leave a one-time tip.
+- One clear CTA button to \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`. It must stay visually quieter than the \`Download for Windows\` buttons.
+- Tone: warm, honest, plain English. No fake perks or rewards, no pushiness, no guilt. No MIT, license, Rust or Tauri wording.
+- The footer \`Sponsor\` link stays as specified in Block 6.
 
 ---
 
@@ -461,7 +472,7 @@ The mobile hero is deliberately calm and uncramped: the controls and the top of 
 
 ## 8. Acceptance checklist
 
-- [ ] Exactly six blocks, in order. No cards, badges, metrics, testimonials, logo walls or emoji.
+- [ ] The six original blocks, in order, plus the Support / Tip section after the closing CTA and above the footer. No cards, badges, metrics, testimonials, logo walls or emoji.
 - [ ] Desktop stage has no editor or terminal window and no desktop icons.
 - [ ] The interactive preview toolbar sits above the stage and is fully visible above the fold at both 1440×900 and 1920×1080.
 - [ ] At 1920×1080 the toolbar, the full 1160 × 440 px stage and the taskbar fit above the fold; at 1440×900 the toolbar and the whole open AgentDock panel are above the fold. \`?view=pill\` shows the collapsed pill above the taskbar.
