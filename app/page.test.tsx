@@ -39,6 +39,15 @@ test("the nav, main and footer links go to the approved targets", () => {
   ]);
 });
 
+test("the nav brand shows the logo, hidden from assistive tech", () => {
+  // The logo must not add to the name of the link.
+  const brand = screen.getByRole("link", { name: "agentdock" });
+  const logo = brand.querySelector("img");
+  expect(logo?.getAttribute("src")).toBe("/agentdock-mark.svg");
+  expect(logo?.getAttribute("alt")).toBe("");
+  expect(logo?.getAttribute("aria-hidden")).toBe("true");
+});
+
 test("the Sponsor link opens a new tab that cannot reach this one", () => {
   const sponsor = screen.getByRole("link", { name: "Sponsor" });
   expect(sponsor.getAttribute("target")).toBe("_blank");

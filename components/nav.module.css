@@ -6,6 +6,9 @@
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-weight: 500;
   letter-spacing: -0.015em;
 }

@@ -10,14 +10,26 @@ There is one route, `/`, prerendered as static HTML. It stacks the six blocks of
 
 ## Folders
 
-- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata and the optional tracking script, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block.
+- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata and the optional tracking script, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block. `icon.svg` (favicon), `apple-icon.png` and `opengraph-image.png` with its `.alt.txt` are Next.js file conventions: Next.js writes their tags in the `<head>`, so `metadata` does not list them.
 - `components/`: one file per block (`nav`, `hero`, `stage`, `states`, `trust`, then `closing` and `footer` for block 6), each with its own CSS Module. `actions` and `status-icons` are shared.
   - `stage` holds the state, the preview toolbar and the frame. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene; the rows of the two repos are in `panel`.
+- `assets/brand/`: the master files of the logo, Option A (Docking Aperture, Amber). Do not edit them, and do not link to them: they are not served. See "Brand assets".
+- `public/`: files served as they are. Only `agentdock-mark.svg`, the logo of the nav.
 - `lib/links.ts`: every external URL of the site.
 - `lib/revlog.ts`: checks the two revlog variables and writes the source of the tracking script.
 - `lib/stage-state.ts`: the scenes, the state of the stage, and how `?view=` and `?scene=` map to it.
 - Tests sit next to the file they cover, as `*.test.ts(x)`. Next.js does not turn them into routes.
 - Config at the root: `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.mts`.
+
+## Brand assets
+
+Every logo on the site comes from `assets/brand/`. When a master changes, remake its copies:
+
+| File | Made from | How |
+| --- | --- | --- |
+| `app/icon.svg`, `public/agentdock-mark.svg` | `agentdock-favicon.svg` | exact copies; `app/brand.test.ts` fails if they differ |
+| `app/apple-icon.png` | `agentdock-icon-1024.png` | resized to 180×180 and flattened on `#050507`, because iOS does not support transparency there. The logo touches the edges: iOS rounds the corners itself |
+| `app/opengraph-image.png` | `agentdock-icon-1024.png` | 1200×630 screenshot of a small HTML page: the page background, the logo at 200 px, then `agentdock` and the headline in Inter. Its words are those of the page title, so remake it and its `.alt.txt` if the title changes |
 
 ## Data & external services
 
@@ -50,6 +62,9 @@ The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_END
 - **`Show pill` / `Show panel` is a button of its own**, next to `Expanded` and `Pill`, and CSS shows either the pair or the single one. `docs/DESIGN.md` describes the prototype's way: relabel the pair with `::after` and hide the one that matches the view. That would hide the button just pressed, which loses the keyboard focus, and `::after` would add to its accessible name.
 - **The scene buttons have an `aria-label`**, so the third one is named "In review" at every width although it reads `Review` on mobile.
 - **The marks of the preview toolbar are the status icons, cropped** (`cropped` in `status-icons`), so the drawings exist once.
+- **The nav logo is a plain `<img>`**, not `next/image`, which serves an SVG as it is and would only add about 5 kB of JavaScript.
+- **X has no image of its own.** Without a `twitter-image`, Next.js reuses the Open Graph image and sets the `summary_large_image` card.
+- **`metadataBase` is not set.** On Vercel, Next.js builds the address of the social image from the production domain, or from the preview URL on a preview, so no domain is written in the code.
 - **Tests repeat the copy and URLs** instead of importing them, so an accidental change to either one fails.
 - **The security headers are set in `next.config.ts`**, on every path, and `X-Powered-By` is off. `X-Frame-Options: DENY` means no site can show this one in an iframe, ours included. There is no Content Security Policy.
 - **The tracking script is our own inline script**, not a file loaded from revlog, so the page loads no third-party code. `next/script` runs it after hydration.
@@ -65,6 +80,7 @@ The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_END
 - Keep TypeScript below 6.1: `eslint-config-next` 16.5 does not support newer versions.
 - jsdom 31 needs Node 22.22.2 or later within Node 22.
 - `npm run build` needs network access to Google Fonts.
+- Outside Vercel, `npm run build` warns that `metadataBase` is not set and uses `http://localhost:3000` for the social image. On Vercel this warning means that the system environment variables are not exposed to the build, and link previews have no image.
 - `next/font/google` only works inside the Next.js compiler. A test that imports `app/layout.tsx` must mock it, as `app/layout.test.tsx` does.
 - At 1440×900 the open panel ends 5 px above the fold. More extra height than that in the nav, the hero or the toolbar pushes it below, which `docs/DESIGN.md` forbids.
 - The toolbar just fits on one line at 761 px, with 6 px to spare. A longer label or a wider gap overflows there first.
