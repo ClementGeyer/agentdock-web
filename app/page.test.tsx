@@ -78,16 +78,8 @@ test("the body copy is exact", () => {
     "Nothing is queued or running, so the pill shrinks to a moon.",
     "agentdock watches your GitHub repos for AI coding agents (Claude, Codex, Copilot, Cursor, Devin, Jules, Grok) so you can see what is working, in review, or queued at a glance.",
     "It sits quietly as a small pill in the corner of your screen, expands when you want details, and only notifies you when something merges, fails, or needs you.",
-    "It uses your existing GitHub login, only reads your repo status, and keeps everything local on your PC — no separate account and no cloud server.",
+    "Runs locally. Read-only GitHub access. No account, no cloud.",
   ]);
-});
-
-test("the trust block emphasizes that the app only reads and stays local", () => {
-  expect(
-    screen.getByText(
-      "only reads your repo status, and keeps everything local on your PC",
-    ).tagName,
-  ).toBe("STRONG");
 });
 
 test("the page has no license or installer jargon and no banned claim", () => {

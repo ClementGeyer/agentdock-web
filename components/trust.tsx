@@ -19,13 +19,7 @@ export function Trust() {
             expands when you want details, and only notifies you when something
             merges, fails, or needs you.
           </p>
-          <p>
-            It uses your existing GitHub login,{" "}
-            <strong>
-              only reads your repo status, and keeps everything local on your PC
-            </strong>{" "}
-            — no separate account and no cloud server.
-          </p>
+          <p>Runs locally. Read-only GitHub access. No account, no cloud.</p>
         </div>
       </div>
     </section>

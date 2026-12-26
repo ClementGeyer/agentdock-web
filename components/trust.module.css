@@ -25,11 +25,6 @@
   font-size: 17px;
 }
 
-.prose strong {
-  color: var(--ink);
-  font-weight: 500;
-}
-
 @media (max-width: 760px) {
   .trust {
     padding-top: 72px;
