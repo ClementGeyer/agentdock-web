@@ -13,20 +13,20 @@ Next.js (App Router) with TypeScript, deployed on Vercel. Node 22 (`.nvmrc`). `l
 ## Current priorities, in order
 
 1. Apply the approved v4 desktop and v5 mobile rework in `docs/DESIGN.md`: the widened 1160 px grid and generous vertical spacing, the under-CTA line `Free & open source` only, the `Interactive preview` toolbar above the desktop stage with the four states (`Needs you`, `Coding`, `In review`, `Merged`) and the `Expanded` | `Pill` toggle, and the ground-up mobile layout. Keep direct click-to-toggle on the dock itself.
-2. Leave the "Local by design / Open source" trust block untouched.
+2. Rewrite the "Local by design / Open source" trust block with the approved plain-English overview of what agentdock does (see Decisions), remove the MIT license paragraph and the unsigned-installer line, and remove the `MIT License` footer link. Keep the heading, layout and the footer `Sponsor` link.
 
 ## Decisions made & why
 
 - `docs/DESIGN.md` (Max, from the approved `index.html` prototype) is the visual source of truth. Exactly six blocks, in order, and nothing else.
-- Download links go to `https://github.com/ClementGeyer/agentdock/releases/latest`. Source links go to `https://github.com/ClementGeyer/agentdock`. Footer credit links to `https://x.com/cge_dev` and `https://clementgeyer.com`. MIT License links to `https://github.com/ClementGeyer/agentdock/blob/main/LICENSE`.
-- Approved trust sentence, verbatim: "agentdock only sends read queries, and the token stays in the Rust process." Never write "read-only token".
-- V1 is a free MIT Windows app. The installer is unsigned, so SmartScreen may ask once. Do not claim auto-updates, star counts, or a Windows version beyond "Windows".
-- Fonts: Inter for the page, JetBrains Mono only for `gh`. Product UI inside the stage uses Geist / Geist Mono, as specified in `docs/DESIGN.md`.
+- Download links go to `https://github.com/ClementGeyer/agentdock/releases/latest`. Source links go to `https://github.com/ClementGeyer/agentdock`. Footer credit links to `https://x.com/cge_dev` and `https://clementgeyer.com`. The footer has no `MIT License` link.
+- Approved trust copy (plain, everyday English, three paragraphs in `components/trust.tsx`, exact text in `docs/DESIGN.md`): 1) agentdock watches your GitHub repos for AI coding agents (Claude, Codex, Copilot, Cursor, Devin, Jules, Grok) so you can see what is working, in review, or queued at a glance. 2) It sits quietly as a small pill in the corner of your screen, expands when you want details, and only notifies you when something merges, fails, or needs you. 3) It uses your existing GitHub login, **only reads your repo status, and keeps everything local on your PC** — no separate account and no cloud server. The bold phrase in paragraph 3 keeps the `<strong>` emphasis. Never write "read-only token".
+- V1 is a free Windows app. Visible landing-page copy never mentions MIT or any license, and never mentions an unsigned installer, Windows SmartScreen or a security prompt. Do not claim auto-updates, star counts, or a Windows version beyond "Windows".
+- Fonts: Inter for the page. Visible copy no longer shows `gh`, so JetBrains Mono is not needed on the page. Product UI inside the stage uses Geist / Geist Mono, as specified in `docs/DESIGN.md`.
 - One breakpoint, `max-width: 760px`. On mobile the stage is a mobile-native, unclipped panel (no desktop crop), with the `● Interactive preview` + `Show pill` / `Show panel` header line and one 4-segment bar (`Needs you` · `Coding` · `Review` · `Merged`).
 - Approved v2 hero, exact: headline `Track your coding agent fleet from your desktop.` Subhead `A small Windows pill that tracks every issue from queued to merged — what your agents are coding, which checks failed, and what is waiting on you.` The hero is agent-agnostic and does not mention `gh`. Under-CTA metadata, exact (approved v4): `Free & open source`. Drop `Connects in seconds`, `Windows`, `MIT` and `Requires gh` from that line.
 - Approved v4 preview controls: an `Interactive preview` toolbar above the desktop stage, replacing the floating capsule under the stage. Left: the label and four state pills, `Needs you` (red), `Coding` (amber), `In review` (blue dashed ring and track), `Merged` (green). Right: the `Expanded` | `Pill` toggle. Each scene shows the `agentdock` and `revlog` repo rows. No `All asleep` control. Direct click on the dock still toggles the pill and the panel. Specs are in `docs/DESIGN.md`.
-- The "Local by design / Open source" trust block stays as it is, including the approved token sentence and the unsigned-installer line.
-- Approved footer addition: a subtle `Sponsor` link after `MIT License`, to `https://github.com/sponsors/ClementGeyer`, with `target="_blank"` and `rel="noopener noreferrer"`. Same size and color as the other footer links.
+- The "Local by design / Open source" trust block keeps its heading, two-column layout, typography and spacing, but its three paragraphs use the approved plain-English overview above. Visible copy has no Rust, `gh` CLI, Tauri, WebView, cloud-relay or read-queries jargon.
+- Approved footer addition: a subtle `Sponsor` link after `GitHub`, to `https://github.com/sponsors/ClementGeyer`, with `target="_blank"` and `rel="noopener noreferrer"`. Same size and color as the other footer links.
 
 ## What I do not want
 
