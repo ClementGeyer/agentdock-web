@@ -8,7 +8,7 @@ The page is a static, single-route promotional site for **agentdock**, a free MI
 2. Editorial hero
 3. Interactive preview toolbar + Windows 11 desktop stage with the real V1 AgentDock
 4. Four states in one row
-5. Local-first / MIT trust block
+5. Local-first / Open source trust block
 6. Closing download CTA + footer
 
 ---
@@ -25,7 +25,7 @@ High-craft dark-minimal, at the level of Alcove, Linear and Ghostty. Typography,
 - **No fake background editor, terminal or browser window inside the desktop stage.** The desktop is wallpaper, taskbar and AgentDock only. No desktop icons.
 - No fake metrics, star counts, testimonials, customer logos or logo walls.
 - No emoji. No gradient text. No neon glows or colored glow blobs.
-- Never write "read-only token". The only approved phrasing is: *agentdock only sends read queries, and the token stays in the Rust process.*
+- Never write "read-only token". The trust block uses the approved plain-English copy in Block 5. Visible copy never mentions Rust, the \`gh\` CLI, Tauri, WebView, a cloud relay or read queries.
 - No auto-update claims. No Windows 10/11 version claims beyond "Windows".
 - No scroll-triggered entrance animations on sections.
 
@@ -53,7 +53,7 @@ Contrast is measured against the page ground \`#050507\` unless noted. Ratios ar
 | Primary ink | \`#F5F7FA\` | Headings, wordmark, active controls, primary button fill | 18.97:1 |
 | Secondary ink | \`#A1A7B3\` | Subhead, body prose, nav links, state descriptions | 8.43:1 |
 | Faint metadata | \`#8A909C\` | Meta line, demo toolbar label and inactive controls, footer, model line | 6.35:1 |
-| Inline code | \`#D0D7E3\` | \`gh\` in running text | 14.07:1 |
+| Inline code | \`#D0D7E3\` | Inline code in running text (none in the current copy) | 14.07:1 |
 | Hairline | \`rgba(255,255,255,0.08)\` | Section rules, footer rule, taskbar top edge | decorative |
 | Frame rim | \`rgba(255,255,255,0.10)\` | 1 px ring around the desktop frame | decorative |
 | Nav Download outline | \`rgba(255,255,255,0.12)\`, hover \`rgba(255,255,255,0.22)\` | Inset 1 px ring | decorative |
@@ -107,7 +107,7 @@ All text colors meet WCAG AA (≥ 4.5:1). The asleep rim and dividers are decora
 ### Families
 
 - Sans: \`"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif\`. Weights 400, 500, 600.
-- Mono: \`"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace\`. Weights 400, 500. Used only for \`gh\`.
+- Mono: \`"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace\`. Weights 400, 500. Reserved for inline code; the current visible copy has none.
 - Product UI inside the stage: \`"Geist", "Segoe UI", <sans>\`; product numerals and refs: \`"Geist Mono", ui-monospace, monospace\`.
 - Taskbar: \`"Segoe UI", <sans>\`.
 - Body base: \`400 16px/1.6\` sans, \`#F5F7FA\`. Antialiased, \`text-rendering: optimizeLegibility\`.
@@ -128,7 +128,7 @@ All text colors meet WCAG AA (≥ 4.5:1). The asleep rim and dividers are decora
 | State title | 16 px | 500 | — | \`-0.01em\` | \`#F5F7FA\` |
 | State sentence | 14.5 px | 400 | 1.6 | — | \`#A1A7B3\` |
 | Trust heading | 34 px | 600 | 1.12 | \`-0.03em\` | \`#F5F7FA\` |
-| Trust prose | 17 px | 400 | 1.6 | — | \`#A1A7B3\`; required sentence \`#F5F7FA\`, weight 500 |
+| Trust prose | 17 px | 400 | 1.6 | — | \`#A1A7B3\`; emphasized phrase \`#F5F7FA\`, weight 500 |
 | Closing heading | 44 px | 600 | 1.12 | \`-0.035em\` | \`#F5F7FA\` |
 | Footer | 13 px | 400 | — | — | \`#8A909C\` |
 
@@ -265,21 +265,23 @@ A sleek horizontal bar spanning the full stage width, **above** the Windows desk
 | Haloed dot | Done | The pull request merged and the issue is closed. |
 | Plump moon | Asleep | Nothing is queued or running, so the pill shrinks to a moon. |
 
-### Block 5 — Local-first and MIT trust
+### Block 5 — Local-first and open source trust
 
 - Top padding 116 px. Two columns \`1fr 1.35fr\`, gap 64 px, \`border-top: 1px solid rgba(255,255,255,0.08)\`, padding-top 48 px. No cards.
 - Left: heading \`Local by design.\` / \`Open source.\` (line break between).
 - Right, three paragraphs, 18 px apart:
-  1. \`agentdock reads GitHub through the gh login already on your machine. There is no GitHub App, no cloud relay, and no account of its own. \`**\`agentdock only sends read queries, and the token stays in the Rust process.\`**\`gh\` in mono. The bold sentence is required verbatim.
-  2. \`It is free and MIT licensed, so you can read the source or build it yourself.\`
-  3. \`The V1 Windows installer is unsigned, so Windows SmartScreen may ask once on first run.\`
+  1. \`agentdock watches your GitHub repos for AI coding agents (Claude, Codex, Copilot, Cursor, Devin, Jules, Grok) so you can see what is working, in review, or queued at a glance.\`
+  2. \`It sits quietly as a small pill in the corner of your screen, expands when you want details, and only notifies you when something merges, fails, or needs you.\`
+  3. \`It uses your existing GitHub login, \`**\`only reads your repo status, and keeps everything local on your PC\`**\` — no separate account and no cloud server.\` The bold phrase is \`<strong>\`.
+
+  Approved plain-English copy, exact. Keep the heading, the two-column layout, the typography and the spacing. The MIT license paragraph and the unsigned-installer / SmartScreen line are removed: visible copy never mentions MIT or any license, an unsigned installer, SmartScreen or a security prompt.
 
 ### Block 6 — Closing CTA and footer
 
 - Close: padding 128 px top, 120 px bottom, centered. Heading \`Keep your agents in sight.\` Then the same actions row as the hero: \`Download for Windows\` → \`https://github.com/ClementGeyer/agentdock/releases/latest\`, \`View on GitHub →\` → \`https://github.com/ClementGeyer/agentdock\`.
 - Footer: \`border-top: 1px solid rgba(255,255,255,0.08)\`. Inner row space-between, padding 26 px top, 30 px bottom, 13 px, \`#8A909C\`. Hover links \`#F5F7FA\`.
   - Left: \`Built by Clément Geyer (@cge_dev)\`, linked to \`https://x.com/cge_dev\`.
-  - Right, gap 22 px: \`clementgeyer.com\` → \`https://clementgeyer.com\`; \`GitHub\` → \`https://github.com/ClementGeyer/agentdock\`; \`MIT License\` → \`https://github.com/ClementGeyer/agentdock/blob/main/LICENSE\`; subtle \`Sponsor\` → \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`. Same size and color as the other footer links.
+  - Right, gap 22 px: \`clementgeyer.com\` → \`https://clementgeyer.com\`; \`GitHub\` → \`https://github.com/ClementGeyer/agentdock\`; subtle \`Sponsor\` → \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`. Same size and color as the other footer links.
 
 ---
 
@@ -468,7 +470,7 @@ The mobile hero is deliberately calm and uncramped: the controls and the top of 
 - [ ] Panel header is icon-only: counts left, Pin + Settings right, no Lock, no summary sentence.
 - [ ] Coding status line is never truncated; model and effort sit under the track with steps and ref on the right.
 - [ ] Needs input icon is the S3 diamond everywhere, never a bullseye.
-- [ ] Trust block contains the exact sentence "agentdock only sends read queries, and the token stays in the Rust process." and the unsigned installer line. "read-only token" appears nowhere. No auto-update claim.
+- [ ] Trust block contains the three approved plain-English paragraphs of Block 5, exact. "read-only token" appears nowhere. No auto-update claim. No visible copy mentions MIT or a license, an unsigned installer, SmartScreen, a security prompt, Rust, the \`gh\` CLI, Tauri, WebView, a cloud relay or read queries. The footer has no \`MIT License\` link and keeps the \`Sponsor\` link.
 - [ ] Links point to the targets listed above.
 - [ ] Click, query params and scene switching behave as in section 6; focus rings visible; reduced motion disables transitions.
 - [ ] At 390 px: calm hero (nav 56 px, 52 px top padding, 34 px H1 on 3 lines), stacked CTA, one quiet header line (\`Interactive preview\` + \`Show pill\` / \`Show panel\`) over one 4-segment bar, unclipped mobile-native AgentDock stage with no desktop crop, 2×2 states, stacked trust, \`scrollWidth === 390\`.
