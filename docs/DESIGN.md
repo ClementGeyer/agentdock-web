@@ -283,7 +283,7 @@ A sleek horizontal bar spanning the full stage width, **above** the Windows desk
 - Close: padding 128 px top, 120 px bottom, centered. Heading \`Keep your agents in sight.\` Then the same actions row as the hero: \`Download for Windows\` → \`https://github.com/ClementGeyer/agentdock/releases/latest\`, \`View on GitHub →\` → \`https://github.com/ClementGeyer/agentdock\`.
 - Footer: \`border-top: 1px solid rgba(255,255,255,0.08)\`. Inner row space-between, padding 26 px top, 30 px bottom, 13 px, \`#8A909C\`. Hover links \`#F5F7FA\`.
   - Left: \`Built by Clément Geyer (@clem_cc0)\`, linked to \`https://x.com/clem_cc0\`.
-  - Right, gap 22 px: \`clementgeyer.com\` → \`https://clementgeyer.com\`; \`GitHub\` → \`https://github.com/ClementGeyer/agentdock\`; subtle \`Sponsor\` → \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`. Same size and color as the other footer links.
+  - Right, gap 22 px: \`GitHub\` → \`https://github.com/ClementGeyer/agentdock\`; subtle \`Sponsor\` → \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`. Same size and color as the other footer links.
 
 ### Support / Tip section (approved by Clément, 27 Dec 2026)
 
