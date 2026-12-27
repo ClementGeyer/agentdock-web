@@ -3,7 +3,7 @@ import { DOWNLOAD_URL, SPONSOR_URL } from "./links";
 /** The clicks to record, as [CSS selector of the link, event type]. */
 const TRACKED_CLICKS = [
   [`main a[href="${DOWNLOAD_URL}"]`, "download"],
-  [`footer a[href="${SPONSOR_URL}"]`, "sponsor_click"],
+  [`a[href="${SPONSOR_URL}"]`, "sponsor_click"],
 ];
 
 /** The URL events are posted to, or null if the endpoint is not allowed. */

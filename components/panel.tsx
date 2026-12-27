@@ -39,7 +39,7 @@ const sceneRows: Record<Scene, { agentdock: ReactNode; revlog: ReactNode }> = {
         title="Add 30-day revenue sparkline"
         time="2m 41s"
         step="Reconcile daily totals"
-        model="Codex · high"
+        model="Codex"
         steps={[2, 4]}
         issue="#22"
       />
@@ -73,6 +73,14 @@ const sceneRows: Record<Scene, { agentdock: ReactNode; revlog: ReactNode }> = {
       <MergedRow title="Deep-black silver theme tokens" time="28m" pr="PR #18" />
     ),
   },
+};
+
+/** How long ago each repo last had work done, on its band. */
+const lastWork: Record<Scene, { agentdock: string; revlog: string }> = {
+  needs: { agentdock: "12m ago", revlog: "6m ago" },
+  coding: { agentdock: "4m ago", revlog: "2m ago" },
+  review: { agentdock: "3m ago", revlog: "9m ago" },
+  merged: { agentdock: "12m ago", revlog: "28m ago" },
 };
 
 /**
@@ -122,14 +130,15 @@ export function Panel({
         </HeaderButton>
       </div>
       <div className={styles.body}>
-        <div className={styles.repo}>
-          <div className={styles.band}>agentdock</div>
-          {sceneRows[scene].agentdock}
-        </div>
-        <div className={styles.repo}>
-          <div className={styles.band}>revlog</div>
-          {sceneRows[scene].revlog}
-        </div>
+        {(["agentdock", "revlog"] as const).map((repo) => (
+          <div key={repo} className={styles.repo}>
+            <div className={styles.band}>
+              <span>{repo}</span>
+              <span className={styles.lastWork}>{lastWork[scene][repo]}</span>
+            </div>
+            {sceneRows[scene][repo]}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -359,7 +368,7 @@ function MergedRow({
       }
     >
       <div className={styles.status}>
-        <span className={styles.state}>{pr} Merged</span> into debug
+        <span className={styles.state}>{pr} Merged</span> into main
       </div>
     </Row>
   );

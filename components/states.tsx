@@ -10,12 +10,12 @@ const states = [
   {
     Icon: NeedsInputIcon,
     title: "Needs you",
-    sentence: "Checks failed, or Claude is waiting on your answer.",
+    sentence: "Checks failed, or your agent is waiting on your answer.",
   },
   {
     Icon: WorkingIcon,
     title: "Working",
-    sentence: "Claude is coding. Open the panel to see the current step.",
+    sentence: "Your agent is coding. Open the panel to see the current step.",
   },
   {
     Icon: DoneIcon,

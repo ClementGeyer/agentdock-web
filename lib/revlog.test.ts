@@ -1,4 +1,7 @@
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { createElement } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import Home from "@/app/page";
 import { revlogScript } from "@/lib/revlog";
 
 const sendBeacon = vi.fn<(url: string, body: string) => boolean>();
@@ -8,9 +11,15 @@ beforeEach(() => {
   sendBeacon.mockReturnValue(true);
   vi.stubGlobal("navigator", { sendBeacon });
   vi.stubGlobal("fetch", fetchMock);
+  vi.spyOn(document, "addEventListener");
 });
 
 afterEach(() => {
+  // The page is never unloaded, so the script would still hear the next test.
+  for (const args of vi.mocked(document.addEventListener).mock.calls) {
+    document.removeEventListener(...args);
+  }
+  cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   vi.resetAllMocks();
@@ -105,6 +114,36 @@ test("a visit without UTM tags leaves them out", () => {
     "visitorId",
     "url",
     "referrer",
+  ]);
+});
+
+test("one event is sent per click on a download button or a Sponsors link", () => {
+  render(createElement(Home));
+  visit();
+  const events = screen.getAllByRole("link").map((link) => {
+    sendBeacon.mockClear();
+    fireEvent.click(link);
+    return [link.textContent, ...beacons().map((event) => event.type)];
+  });
+
+  expect(events).toEqual([
+    // Nav
+    ["agentdock"],
+    ["GitHub"],
+    ["Download"],
+    // Hero
+    ["Download for Windows", "download"],
+    ["View on GitHub →"],
+    ["Sponsor", "sponsor_click"],
+    // Closing CTA
+    ["Download for Windows", "download"],
+    ["View on GitHub →"],
+    // Support / Tip section
+    ["Leave a tip", "sponsor_click"],
+    // Footer
+    ["Built by Clément Geyer (@clem_cc0)"],
+    ["GitHub"],
+    ["Sponsor", "sponsor_click"],
   ]);
 });
 

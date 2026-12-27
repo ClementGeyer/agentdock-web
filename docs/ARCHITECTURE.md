@@ -42,7 +42,7 @@ The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_END
 | --- | --- | --- |
 | `visit` | page load | `url`, `referrer`, and `utm_source`, `utm_medium`, `utm_campaign` when the URL has them |
 | `download` | click on a `Download for Windows` button (hero and closing CTA) | none |
-| `sponsor_click` | click on the footer `Sponsor` link | none |
+| `sponsor_click` | click on a link to GitHub Sponsors (hero `Sponsor`, Support / Tip `Leave a tip`, footer `Sponsor`) | none |
 
 `visitorId` is a random id kept in `localStorage` under `revlog_visitor_id`. There are no cookies and no personal data, as `BRIEF.md` requires.
 
@@ -59,17 +59,19 @@ The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_END
 - **The pill and the panel are both always in the DOM**, so they can fade. The hidden one is `inert`, which keeps it out of the Tab order. A click on either one makes it inert, so the code moves focus to the other: to Unpin in the panel, or to the pill.
 - **The dock only reacts to clicks, not to hovering.** The open panel covers the pill, so if hovering opened it, the click meant for the pill would land on the panel and close it.
 - **The whole panel is clickable and closes on click.** Unpin has no handler of its own: its click bubbles to the panel, which gives the keyboard a way to close it. Settings is decorative and stops its click.
+- **The demo says what the V1 app shows, even where `docs/DESIGN.md` differs**: `into main`, no effort for Codex, and the time since the last work on the band of each repo. In the app that time counts from the start of a run under way, so each one is the time of the row below it, in whole minutes.
 - **The asleep scene is not in the stage.** Nothing can select it, so its pill and panel were removed; `AsleepIcon` is only used by the states row.
 - **`Show pill` / `Show panel` is a button of its own**, next to `Expanded` and `Pill`, and CSS shows either the pair or the single one. `docs/DESIGN.md` describes the prototype's way: relabel the pair with `::after` and hide the one that matches the view. That would hide the button just pressed, which loses the keyboard focus, and `::after` would add to its accessible name.
 - **The scene buttons have an `aria-label`**, so the third one is named "In review" at every width although it reads `Review` on mobile.
 - **The marks of the preview toolbar are the status icons, cropped** (`cropped` in `status-icons`), so the drawings exist once.
 - **The nav logo is a plain `<img>`**, not `next/image`, which serves an SVG as it is and would only add about 5 kB of JavaScript.
 - **X has no image of its own.** Without a `twitter-image`, Next.js reuses the Open Graph image and sets the `summary_large_image` card.
-- **`metadataBase` is not set.** On Vercel, Next.js builds the address of the social image from the production domain, or from the preview URL on a preview, so no domain is written in the code.
+- **`metadataBase` is `https://getagentdock.app`**, the production domain, and the canonical address is `/`. A preview has the same canonical, but Next.js still builds the address of its social image from the preview URL.
+- **`openGraph` only has the type and the URL.** Next.js copies the title and the description into it, and adds `app/opengraph-image.png`.
 - **Tests repeat the copy and URLs** instead of importing them, so an accidental change to either one fails.
 - **The security headers are set in `next.config.ts`**, on every path, and `X-Powered-By` is off. `X-Frame-Options: DENY` means no site can show this one in an iframe, ours included. There is no Content Security Policy.
 - **The tracking script is our own inline script**, not a file loaded from revlog, so the page loads no third-party code. `next/script` runs it after hydration.
-- **It finds the links by their `href`**, with one click listener on the document, so `actions` and `footer` stay Server Components and their markup is the same with or without tracking. The selectors are in `lib/revlog.ts`. The nav `Download` link is not counted, and neither are the two links to GitHub Sponsors in `<main>` (hero and Support / Tip section): `BRIEF.md` only allows tracking the footer one.
+- **It finds the links by their `href`**, with one click listener on the document, so the blocks that hold them stay Server Components and their markup is the same with or without tracking. The selectors are in `lib/revlog.ts`. All three links to GitHub Sponsors are counted, wherever they are on the page. The nav `Download` link is not.
 - **Events are sent with `sendBeacon`, as plain text**: it does not delay the navigation, and that content type needs no CORS preflight. The server must parse the body as JSON whatever its content type.
 - **No `typecheck` script**: `npm run build` already type-checks the project, tests included.
 - **No `AGENTS.md`**: `next dev` writes one by default, but agent instructions belong in `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.
@@ -81,7 +83,6 @@ The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_END
 - Keep TypeScript below 6.1: `eslint-config-next` 16.5 does not support newer versions.
 - jsdom 31 needs Node 22.22.2 or later within Node 22.
 - `npm run build` needs network access to Google Fonts.
-- Outside Vercel, `npm run build` warns that `metadataBase` is not set and uses `http://localhost:3000` for the social image. On Vercel this warning means that the system environment variables are not exposed to the build, and link previews have no image.
 - `next/font/google` only works inside the Next.js compiler. A test that imports `app/layout.tsx` must mock it, as `app/layout.test.tsx` does.
 - At 1440×900 the open panel ends 5 px above the fold. More extra height than that in the nav, the hero or the toolbar pushes it below, which `docs/DESIGN.md` forbids.
 - The toolbar just fits on one line at 761 px, with 6 px to spare. A longer label or a wider gap overflows there first.
