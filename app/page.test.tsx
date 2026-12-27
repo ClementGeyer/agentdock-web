@@ -38,7 +38,7 @@ test("the nav, main and footer links go to the approved targets", () => {
   ]);
 
   expect(linksIn(screen.getByRole("contentinfo"))).toEqual([
-    ["Built by Clément Geyer (@cge_dev)", "https://x.com/cge_dev"],
+    ["Built by Clément Geyer (@clem_cc0)", "https://x.com/clem_cc0"],
     ["clementgeyer.com", "https://clementgeyer.com"],
     ["GitHub", GITHUB],
     ["Sponsor", SPONSOR],
@@ -69,6 +69,14 @@ test("the links to GitHub Sponsors open a new tab that cannot reach this one", (
     ["Leave a tip", SPONSOR, "_blank", "noopener noreferrer"],
     ["Sponsor", SPONSOR, "_blank", "noopener noreferrer"],
   ]);
+});
+
+test("the footer credit opens X in a new tab that cannot reach this one", () => {
+  const credit = screen.getByRole("link", {
+    name: "Built by Clément Geyer (@clem_cc0)",
+  });
+  expect(credit.getAttribute("target")).toBe("_blank");
+  expect(credit.getAttribute("rel")).toBe("noopener noreferrer");
 });
 
 test("the headings are exact and in order", () => {
