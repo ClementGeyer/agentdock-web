@@ -140,10 +140,13 @@ test("one event is sent per click on a download button or a Sponsors link", () =
     ["View on GitHub →"],
     // Support / Tip section
     ["Leave a tip", "sponsor_click"],
+    ["Email me"],
+    ["X"],
     // Footer
     ["Built by Clément Geyer (@clem_cc0)"],
     ["GitHub"],
     ["Sponsor", "sponsor_click"],
+    ["Feedback"],
   ]);
 });
 

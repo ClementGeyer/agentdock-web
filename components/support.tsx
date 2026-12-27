@@ -1,4 +1,4 @@
-import { SPONSOR_URL } from "@/lib/links";
+import { AUTHOR_X_URL, FEEDBACK_EMAIL_URL, SPONSOR_URL } from "@/lib/links";
 import styles from "./support.module.css";
 
 export function Support() {
@@ -35,6 +35,13 @@ export function Support() {
             </svg>
             Leave a tip
           </a>
+          <p className={styles.feedback}>
+            Feedback? <a href={FEEDBACK_EMAIL_URL}>Email me</a> or reach me on{" "}
+            <a href={AUTHOR_X_URL} target="_blank" rel="noopener noreferrer">
+              X
+            </a>
+            .
+          </p>
         </div>
       </div>
     </section>

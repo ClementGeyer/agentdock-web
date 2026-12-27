@@ -5,6 +5,9 @@ import Home from "@/app/page";
 const DOWNLOAD = "https://github.com/ClementGeyer/agentdock/releases/latest";
 const GITHUB = "https://github.com/ClementGeyer/agentdock";
 const SPONSOR = "https://github.com/sponsors/ClementGeyer";
+const X = "https://x.com/clem_cc0";
+const FEEDBACK_EMAIL =
+  "mailto:cge.devpro@gmail.com?subject=AgentDock%20feedback";
 
 beforeEach(() => {
   render(<Home />);
@@ -35,12 +38,15 @@ test("the nav, main and footer links go to the approved targets", () => {
     ["Sponsor", SPONSOR], // Only in the hero.
     ...actions,
     ["Leave a tip", SPONSOR],
+    ["Email me", FEEDBACK_EMAIL],
+    ["X", X],
   ]);
 
   expect(linksIn(screen.getByRole("contentinfo"))).toEqual([
-    ["Built by Clément Geyer (@clem_cc0)", "https://x.com/clem_cc0"],
+    ["Built by Clément Geyer (@clem_cc0)", X],
     ["GitHub", GITHUB],
     ["Sponsor", SPONSOR],
+    ["Feedback", FEEDBACK_EMAIL],
   ]);
 });
 
@@ -78,6 +84,26 @@ test("the footer credit opens X in a new tab that cannot reach this one", () => 
   expect(credit.getAttribute("rel")).toBe("noopener noreferrer");
 });
 
+test("the Support / Tip section takes feedback by email or on X", () => {
+  const support = within(screen.getByRole("main").lastElementChild as HTMLElement);
+  const email = support.getByRole("link", { name: "Email me" });
+  expect(email.getAttribute("href")).toBe(FEEDBACK_EMAIL);
+  expect(email.hasAttribute("target")).toBe(false);
+
+  const x = support.getByRole("link", { name: "X" });
+  expect(x.getAttribute("href")).toBe(X);
+  expect(x.getAttribute("target")).toBe("_blank");
+  expect(x.getAttribute("rel")).toBe("noopener noreferrer");
+});
+
+test("the footer takes feedback by email and links to X only once", () => {
+  const footer = screen.getByRole("contentinfo");
+  const feedback = within(footer).getByRole("link", { name: "Feedback" });
+  expect(feedback.getAttribute("href")).toBe(FEEDBACK_EMAIL);
+  expect(feedback.hasAttribute("target")).toBe(false);
+  expect(linksIn(footer).filter(([, href]) => href === X)).toHaveLength(1);
+});
+
 test("the headings are exact and in order", () => {
   const headings = screen.getAllByRole("heading");
   expect(headings.map((h) => [h.tagName, h.textContent])).toEqual([
@@ -105,6 +131,7 @@ test("the body copy is exact", () => {
     "It sits quietly as a small pill in the corner of your screen, expands when you want details, and only notifies you when something merges, fails, or needs you.",
     "Runs locally. Read-only GitHub access. No account, no cloud.",
     "agentdock is free, open source, and built solo. If you find it useful, you can leave a one-time tip on GitHub Sponsors to say thanks.",
+    "Feedback? Email me or reach me on X.",
   ]);
 });
 
