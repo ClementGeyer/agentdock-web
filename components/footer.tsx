@@ -1,4 +1,9 @@
-import { AUTHOR_X_URL, GITHUB_URL, SPONSOR_URL } from "@/lib/links";
+import {
+  AUTHOR_X_URL,
+  FEEDBACK_EMAIL_URL,
+  GITHUB_URL,
+  SPONSOR_URL,
+} from "@/lib/links";
 import styles from "./footer.module.css";
 
 export function Footer() {
@@ -13,6 +18,7 @@ export function Footer() {
           <a href={SPONSOR_URL} target="_blank" rel="noopener noreferrer">
             Sponsor
           </a>
+          <a href={FEEDBACK_EMAIL_URL}>Feedback</a>
         </div>
       </div>
     </footer>

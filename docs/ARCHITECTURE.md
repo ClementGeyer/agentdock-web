@@ -16,7 +16,7 @@ There is one route, `/`, prerendered as static HTML. It stacks the six blocks of
   - `stage` holds the state, the preview toolbar and the frame. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene; the rows of the two repos are in `panel`.
 - `assets/brand/`: the master files of the logo, Option A (Docking Aperture, Amber). Do not edit them, and do not link to them: they are not served. See "Brand assets".
 - `public/`: files served as they are. Only `agentdock-mark.svg`, the logo of the nav.
-- `lib/links.ts`: every external URL of the site.
+- `lib/links.ts`: every external URL of the site, and the `mailto:` of the Feedback links.
 - `lib/revlog.ts`: checks the two revlog variables and writes the source of the tracking script.
 - `lib/stage-state.ts`: the scenes, the state of the stage, and how `?view=` and `?scene=` map to it.
 - Tests sit next to the file they cover, as `*.test.ts(x)`. Next.js does not turn them into routes.
@@ -71,7 +71,7 @@ The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_END
 - **Tests repeat the copy and URLs** instead of importing them, so an accidental change to either one fails.
 - **The security headers are set in `next.config.ts`**, on every path, and `X-Powered-By` is off. `X-Frame-Options: DENY` means no site can show this one in an iframe, ours included. There is no Content Security Policy.
 - **The tracking script is our own inline script**, not a file loaded from revlog, so the page loads no third-party code. `next/script` runs it after hydration.
-- **It finds the links by their `href`**, with one click listener on the document, so the blocks that hold them stay Server Components and their markup is the same with or without tracking. The selectors are in `lib/revlog.ts`. All three links to GitHub Sponsors are counted, wherever they are on the page. The nav `Download` link is not.
+- **It finds the links by their `href`**, with one click listener on the document, so the blocks that hold them stay Server Components and their markup is the same with or without tracking. The selectors are in `lib/revlog.ts`. All three links to GitHub Sponsors are counted, wherever they are on the page. The nav `Download` link and the Feedback links are not.
 - **Events are sent with `sendBeacon`, as plain text**: it does not delay the navigation, and that content type needs no CORS preflight. The server must parse the body as JSON whatever its content type.
 - **No `typecheck` script**: `npm run build` already type-checks the project, tests included.
 - **No `AGENTS.md`**: `next dev` writes one by default, but agent instructions belong in `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.

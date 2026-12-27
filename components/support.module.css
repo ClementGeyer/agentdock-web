@@ -45,6 +45,23 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
 }
 
+/* As quiet as the footer. The links are a step brighter, to stand out. */
+.feedback {
+  margin-top: 18px;
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+
+.feedback a {
+  color: var(--ink-secondary);
+  font-weight: 500;
+  transition: color 160ms;
+}
+
+.feedback a:hover {
+  color: var(--ink);
+}
+
 @media (max-width: 760px) {
   .support {
     padding-bottom: 72px;
