@@ -39,7 +39,6 @@ test("the nav, main and footer links go to the approved targets", () => {
 
   expect(linksIn(screen.getByRole("contentinfo"))).toEqual([
     ["Built by Clément Geyer (@clem_cc0)", "https://x.com/clem_cc0"],
-    ["clementgeyer.com", "https://clementgeyer.com"],
     ["GitHub", GITHUB],
     ["Sponsor", SPONSOR],
   ]);
