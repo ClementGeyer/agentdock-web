@@ -1,0 +1,84 @@
+.hero {
+  padding: 52px 0 40px;
+  text-align: center;
+}
+
+.heading {
+  max-width: 900px;
+  margin: 0 auto 18px;
+  font-size: clamp(42px, 4.2vw, 60px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.sub {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  color: var(--ink-secondary);
+  font-size: 18px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* The shared actions, then the Sponsor link, which only the hero has. */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.sponsor {
+  color: var(--ink-faint);
+  font-size: 14px;
+  transition: color 160ms;
+}
+
+.sponsor:hover {
+  color: var(--ink);
+}
+
+.meta {
+  margin-top: 14px;
+  color: var(--ink-faint);
+  font-size: 13px;
+  letter-spacing: 0.005em;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding-bottom: 48px;
+  }
+
+  .heading {
+    font-size: 34px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .sub {
+    max-width: 340px;
+    margin-bottom: 30px;
+    font-size: 15.5px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sponsor {
+    font-size: 13.5px;
+  }
+
+  .meta {
+    font-size: 12px;
+  }
+
+  /* The line breaks are placed for the desktop widths. */
+  .hero br {
+    display: none;
+  }
+}

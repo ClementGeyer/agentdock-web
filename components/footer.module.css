@@ -1,0 +1,38 @@
+.footer {
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 26px 0 30px;
+}
+
+.links {
+  display: flex;
+  gap: 22px;
+}
+
+.footer a {
+  transition: color 160ms;
+}
+
+.footer a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Below 380px the links do not fit on one line. */
+  .links {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+}

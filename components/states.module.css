@@ -1,0 +1,40 @@
+.states {
+  padding-top: 116px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--hairline);
+}
+
+.state svg {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.sentence {
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+}
+
+@media (max-width: 760px) {
+  .states {
+    padding-top: 72px;
+  }
+
+  .row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+    padding-top: 28px;
+  }
+}
