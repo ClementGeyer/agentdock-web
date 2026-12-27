@@ -113,39 +113,56 @@ test.each(["?scene=asleep", "?view=lock&scene=done"])(
 );
 
 // What each scene shows: the counts of the pill and of the panel header, then
-// the text of the two repo blocks.
+// the text of the two repo blocks, as [band, row].
 const scenes = [
   {
     scene: "needs",
     name: "Needs you",
     counts: "111",
-    agentdock: "Fix OAuth callback redirect12mChecks failed#48",
-    revlog:
+    agentdock: ["12m ago", "Fix OAuth callback redirect12mChecks failed#48"],
+    revlog: [
+      "6m ago",
       "Streamline 2-screen Overview6m 12sCoding · Wire channel tableClaude Opus 5.6 · xhigh3/5#19",
+    ],
   },
   {
     scene: "coding",
     name: "Coding",
     counts: "21",
-    agentdock:
+    agentdock: [
+      "4m ago",
       "Redesign V1 Settings panel4m 23sCoding · Build 4-corner position widgetClaude Opus 5.6 · xhigh3/5#57",
-    revlog:
-      "Add 30-day revenue sparkline2m 41sCoding · Reconcile daily totalsCodex · high2/4#22",
+    ],
+    revlog: [
+      "2m ago",
+      "Add 30-day revenue sparkline2m 41sCoding · Reconcile daily totalsCodex2/4#22",
+    ],
   },
   {
     scene: "review",
     name: "In review",
     counts: "21",
-    agentdock:
+    agentdock: [
+      "3m ago",
       "Add GitHub Releases auto-updater3mIn review · CI checks running4/5PR #56",
-    revlog: "Ship 1-click action logger9mIn review · Awaiting review4/5PR #21",
+    ],
+    revlog: [
+      "9m ago",
+      "Ship 1-click action logger9mIn review · Awaiting review4/5PR #21",
+    ],
   },
   {
     scene: "merged",
     name: "Merged",
     counts: "3",
-    agentdock: "Soften collapsed pill outline12mPR #52 Merged into debug",
-    revlog: "Deep-black silver theme tokens28mPR #18 Merged into debug",
+    agentdock: [
+      "12m ago",
+      "Soften collapsed pill outline12mPR #52 Merged into main",
+    ],
+    revlog: [
+      "28m ago",
+      "Deep-black silver theme tokens28mPR #18 Merged into main",
+    ],
   },
 ] as const;
 
@@ -160,9 +177,14 @@ test.each(scenes)(
 
     const [header, body] = panel().children;
     expect([pill().textContent, header.textContent]).toEqual([counts, counts]);
-    expect([...body.children].map((repo) => repo.textContent)).toEqual([
-      `agentdock${agentdock}`,
-      `revlog${revlog}`,
+    // Each repo is its band, with the name then the time, and one row.
+    expect(
+      [...body.children].map((repo) =>
+        [...repo.children].map((part) => part.textContent),
+      ),
+    ).toEqual([
+      [`agentdock${agentdock[0]}`, agentdock[1]],
+      [`revlog${revlog[0]}`, revlog[1]],
     ]);
   },
 );

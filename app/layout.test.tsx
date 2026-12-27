@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import RootLayout, { metadata, viewport } from "@/app/layout";
 import Home from "@/app/page";
@@ -22,10 +22,16 @@ afterEach(() => {
   sendBeacon.mockClear();
 });
 
-const footerSponsor = () =>
-  within(screen.getByRole("contentinfo")).getByRole("link", {
-    name: "Sponsor",
-  });
+/** The three links to GitHub Sponsors: hero, Support / Tip section, footer. */
+function sponsorLinks() {
+  const links = screen.getAllByRole("link", { name: /^(Sponsor|Leave a tip)$/ });
+  expect(links.map((link) => link.textContent)).toEqual([
+    "Sponsor",
+    "Leave a tip",
+    "Sponsor",
+  ]);
+  return links;
+}
 
 /** Loads the whole page with these values of the two revlog variables. */
 function load(endpoint?: string, productId?: string) {
@@ -49,6 +55,15 @@ test("the page metadata matches the copy approved in docs/DESIGN.md", () => {
   expect(viewport.colorScheme).toBe("dark");
 });
 
+test("the page is canonical on getagentdock.app", () => {
+  expect(String(metadata.metadataBase)).toBe("https://getagentdock.app/");
+  expect(metadata.alternates?.canonical).toBe("/");
+  expect(metadata.openGraph).toEqual({
+    type: "website",
+    url: "https://getagentdock.app",
+  });
+});
+
 test.each([
   ["neither variable", undefined, undefined],
   ["no endpoint", undefined, "agentdock"],
@@ -57,7 +72,7 @@ test.each([
 ])("nothing is tracked with %s", (_, endpoint, productId) => {
   const consoleError = vi.spyOn(console, "error");
   load(endpoint, productId);
-  fireEvent.click(footerSponsor());
+  for (const link of sponsorLinks()) fireEvent.click(link);
 
   expect(document.querySelector("script")).toBeNull();
   expect(sendBeacon).not.toHaveBeenCalled();
@@ -65,7 +80,7 @@ test.each([
 });
 
 // `next/script` runs a script once per id, so only one test can load it.
-test("the visit and the download and footer Sponsor clicks are tracked", () => {
+test("the visit and the download and Sponsors clicks are tracked", () => {
   load("https://revlog.example", "agentdock");
   expect(document.querySelector("script#revlog")?.textContent).toContain(
     'const productId = "agentdock";',
@@ -94,19 +109,18 @@ test("the visit and the download and footer Sponsor clicks are tracked", () => {
     expect(newEvents()).toEqual([{ type: "download", productId, visitorId }]);
   }
 
-  expect(fireEvent.click(footerSponsor())).toBe(true);
-  expect(newEvents()).toEqual([
-    { type: "sponsor_click", productId, visitorId },
-  ]);
+  for (const link of sponsorLinks()) {
+    // Leave a tip has an icon too.
+    expect(fireEvent.click(link.querySelector("path") ?? link)).toBe(true);
+    expect(newEvents()).toEqual([
+      { type: "sponsor_click", productId, visitorId },
+    ]);
+  }
 
-  // Not tracked: the source links, the small Download link of the nav, and the
-  // two links to GitHub Sponsors above the footer.
-  const main = within(screen.getByRole("main"));
-  for (const link of [
-    ...screen.getAllByRole("link", { name: /GitHub|^Download$/ }),
-    main.getByRole("link", { name: "Sponsor" }),
-    main.getByRole("link", { name: "Leave a tip" }),
-  ]) {
+  // Not tracked: the source links and the small Download link of the nav.
+  for (const link of screen.getAllByRole("link", {
+    name: /GitHub|^Download$/,
+  })) {
     fireEvent.click(link);
   }
   expect(newEvents()).toEqual([]);

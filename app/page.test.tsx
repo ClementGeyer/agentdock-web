@@ -97,8 +97,8 @@ test("the body copy is exact", () => {
   expect(paragraphs.map((p) => p.textContent)).toEqual([
     "A small Windows pill that tracks every issue from queued to merged — what your agents are coding, which checks failed, and what is waiting on you.",
     "Free & open source",
-    "Checks failed, or Claude is waiting on your answer.",
-    "Claude is coding. Open the panel to see the current step.",
+    "Checks failed, or your agent is waiting on your answer.",
+    "Your agent is coding. Open the panel to see the current step.",
     "The pull request merged and the issue is closed.",
     "Nothing is queued or running, so the pill shrinks to a moon.",
     "agentdock watches your GitHub repos for AI coding agents (Claude, Codex, Copilot, Cursor, Devin, Jules, Grok) so you can see what is working, in review, or queued at a glance.",
