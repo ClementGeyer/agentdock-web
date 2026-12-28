@@ -10,7 +10,7 @@ There is one route, `/`, prerendered as static HTML. It stacks the six blocks of
 
 ## Folders
 
-- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata and the Revlog script, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block. `icon.svg` (favicon), `apple-icon.png` and `opengraph-image.png` with its `.alt.txt` are Next.js file conventions: Next.js writes their tags in the `<head>`, so `metadata` does not list them.
+- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata, the Revlog script and the two Vercel components, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block. `icon.svg` (favicon), `apple-icon.png` and `opengraph-image.png` with its `.alt.txt` are Next.js file conventions: Next.js writes their tags in the `<head>`, so `metadata` does not list them.
 - `components/`: one file per block (`nav`, `hero`, `stage`, `states`, `trust`, then `closing` and `footer` for block 6, with `support`, the Support / Tip section, between those two), each with its own CSS Module. `actions` and `status-icons` are shared.
   - `actions` is the download button and the source link, used by `hero` and `closing`. The `Sponsor` link of the hero is in `hero`, not in `actions`, because the closing CTA must not have it.
   - `stage` holds the state, the preview toolbar and the frame. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene; the rows of the two repos are in `panel`.
@@ -35,11 +35,20 @@ Every logo on the site comes from `assets/brand/`. When a master changes, remake
 
 No API routes, no database, and no environment variables, so there is no `.env.example`. The first variable to be added must bring it back.
 
-The only external service is Revlog, which counts the visits. `app/layout.tsx` loads its standard snippet, `https://revlog-rho.vercel.app/t.js`, with the public product id in `data-product`. Revlog owns that script and can change it without a deployment here. As of 28 December 2026 it does this:
+There are two external services, both loaded by `app/layout.tsx`: Revlog and Vercel.
+
+Revlog counts the visits. The layout loads its standard snippet, `https://revlog-rho.vercel.app/t.js`, with the public product id in `data-product`. Revlog owns that script and can change it without a deployment here. As of 28 December 2026 it does this:
 
 - On page load, it posts a `visit` to `https://revlog-rho.vercel.app/api/track`, with the page URL without its query string, the referrer and the UTM tags.
 - It keeps a random visitor id in `localStorage`, under `revlog-visitor`. It sets no cookies and collects no personal data.
 - It can also count clicks, but only on elements with a `data-revlog-event` attribute. No element has one: `BRIEF.md` drops click tracking.
+
+Vercel gets the page views from `<Analytics />` (Web Analytics) and the Web Vitals from `<SpeedInsights />` (Speed Insights). The site sends no custom event.
+
+- Each component adds its script in the browser, after hydration. On Vercel the scripts and the data go through our own domain, under `/_vercel/insights/` and `/_vercel/speed-insights/` or under a path Vercel generates at build time.
+- Both products must be enabled in the Vercel dashboard, and the site deployed again after that. Until then the scripts are not found: the console says so and the page is not affected.
+- The `NEXT_PUBLIC_VERCEL_OBSERVABILITY_*` variables the packages read are set by Vercel itself. There is nothing to configure.
+- Vercel says that Web Analytics uses no third-party cookies and identifies a visitor by a hash of the request, dropped after 24 hours, and that Speed Insights is not tied to a visitor's identity or IP address.
 
 ## Technical decisions & why
 
@@ -66,7 +75,8 @@ The only external service is Revlog, which counts the visits. `app/layout.tsx` l
 - **Tests repeat the copy and URLs** instead of importing them, so an accidental change to either one fails.
 - **The security headers are set in `next.config.ts`**, on every path, and `X-Powered-By` is off. `X-Frame-Options: DENY` means no site can show this one in an iframe, ours included. There is no Content Security Policy.
 - **The Revlog script is the snippet every Revlog user installs**, written directly in the layout with no helper and no variables, because this site is also a test of that installation. `afterInteractive` runs it after hydration, so it does not delay the page.
-- **No `typecheck` script**: `npm run build` already type-checks the project, tests included.
+- **The Vercel components come from the `/next` entry points** of their packages, which read the route from the App Router. They wrap themselves in `Suspense`, so `/` stays static.
+- **`npm run typecheck` runs `next typegen` first**, so it works on a fresh checkout, where `next-env.d.ts` and the route types do not exist yet. CI runs it before the build, which checks the types again.
 - **No `AGENTS.md`**: `next dev` writes one by default, but agent instructions belong in `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.
 
 ## Pitfalls
@@ -84,6 +94,8 @@ The only external service is Revlog, which counts the visits. `app/layout.tsx` l
 - `overflow-x: hidden` on `body` hides an overflow without fixing it. Turn it off when checking the mobile layout.
 - The desktop stage scale is declared twice in `stage.module.css`. The first line is the fallback for browsers that cannot divide two CSS lengths; without it they would cut the pill and the panel off.
 - Every load of the page in a browser counts as a visit, on previews and with `npm run dev` too. Block `revlog-rho.vercel.app` when you check the page in a browser. `npm test` sends nothing: jsdom does not download scripts.
-- If a Content Security Policy is added, it must allow `https://revlog-rho.vercel.app` in `script-src` and `connect-src`.
+- With `npm start`, the console reports that the two Vercel scripts failed to load. This is normal: only Vercel serves them.
+- `<SpeedInsights />` does nothing without a Next.js route, so it adds no script in Vitest. `app/layout.test.tsx` replaces both Vercel components with stand-ins; check the real ones in a browser.
+- If a Content Security Policy is added, it must allow `https://revlog-rho.vercel.app` and `'self'` in `script-src` and `connect-src`, and `https://va.vercel-scripts.com` in `script-src` for `npm run dev`.
 - `next/script` adds a script once per URL, even across tests, so only one test per file can check it.
 - Vitest cannot render `async` Server Components. Keep components synchronous if they need a unit test.

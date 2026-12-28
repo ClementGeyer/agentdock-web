@@ -10,6 +10,15 @@ vi.mock("next/font/google", () => ({
   Inter: () => ({ variable: "" }),
 }));
 
+// The real components find no route outside Next.js, and <SpeedInsights /> then
+// does nothing. These stand-ins show that the layout renders both.
+vi.mock("@vercel/analytics/next", () => ({
+  Analytics: () => <i data-testid="analytics" />,
+}));
+vi.mock("@vercel/speed-insights/next", () => ({
+  SpeedInsights: () => <i data-testid="speed-insights" />,
+}));
+
 test("the page metadata matches the copy approved in docs/DESIGN.md", () => {
   expect(metadata.title).toBe(
     "agentdock — Track your coding agent fleet from your desktop.",
@@ -31,7 +40,7 @@ test("the page is canonical on getagentdock.app", () => {
 
 // `next/script` adds a script once per URL, so only one test can check it.
 // jsdom does not download it: no visit is sent.
-test("the only script of the page is the standard Revlog snippet", () => {
+test("the body loads the standard Revlog snippet, Vercel Analytics and Speed Insights", () => {
   const consoleError = vi.spyOn(console, "error");
   render(
     <RootLayout>
@@ -44,5 +53,8 @@ test("the only script of the page is the standard Revlog snippet", () => {
   expect(scripts.map((script) => [script.src, script.dataset.product])).toEqual(
     [["https://revlog-rho.vercel.app/t.js", "agentdock-f22d0d3e"]],
   );
+  for (const id of ["analytics", "speed-insights"]) {
+    expect(document.body.querySelectorAll(`[data-testid="${id}"]`)).toHaveLength(1);
+  }
   expect(consoleError).not.toHaveBeenCalled();
 });
