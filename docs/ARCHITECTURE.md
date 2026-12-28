@@ -10,14 +10,13 @@ There is one route, `/`, prerendered as static HTML. It stacks the six blocks of
 
 ## Folders
 
-- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata and the optional tracking script, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block. `icon.svg` (favicon), `apple-icon.png` and `opengraph-image.png` with its `.alt.txt` are Next.js file conventions: Next.js writes their tags in the `<head>`, so `metadata` does not list them.
+- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata and the Revlog script, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block. `icon.svg` (favicon), `apple-icon.png` and `opengraph-image.png` with its `.alt.txt` are Next.js file conventions: Next.js writes their tags in the `<head>`, so `metadata` does not list them.
 - `components/`: one file per block (`nav`, `hero`, `stage`, `states`, `trust`, then `closing` and `footer` for block 6, with `support`, the Support / Tip section, between those two), each with its own CSS Module. `actions` and `status-icons` are shared.
   - `actions` is the download button and the source link, used by `hero` and `closing`. The `Sponsor` link of the hero is in `hero`, not in `actions`, because the closing CTA must not have it.
   - `stage` holds the state, the preview toolbar and the frame. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene; the rows of the two repos are in `panel`.
 - `assets/brand/`: the master files of the logo, Option A (Docking Aperture, Amber). Do not edit them, and do not link to them: they are not served. See "Brand assets".
 - `public/`: files served as they are. Only `agentdock-mark.svg`, the logo of the nav.
 - `lib/links.ts`: every external URL of the site, and the `mailto:` of the Feedback links.
-- `lib/revlog.ts`: checks the two revlog variables and writes the source of the tracking script.
 - `lib/stage-state.ts`: the scenes, the state of the stage, and how `?view=` and `?scene=` map to it.
 - Tests sit next to the file they cover, as `*.test.ts(x)`. Next.js does not turn them into routes.
 - Config at the root: `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.mts`.
@@ -34,17 +33,13 @@ Every logo on the site comes from `assets/brand/`. When a master changes, remake
 
 ## Data & external services
 
-No API routes, no database, and no required environment variables: the build and the preview must pass with none set.
+No API routes, no database, and no environment variables, so there is no `.env.example`. The first variable to be added must bring it back.
 
-The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_ENDPOINT` and `NEXT_PUBLIC_REVLOG_PRODUCT_ID` turn on a tracking script. Without both, or if the endpoint is not `https://`, `http://localhost` or `http://127.0.0.1`, nothing is rendered or sent. The script posts JSON to `{endpoint}/api/track`:
+The only external service is Revlog, which counts the visits. `app/layout.tsx` loads its standard snippet, `https://revlog-rho.vercel.app/t.js`, with the public product id in `data-product`. Revlog owns that script and can change it without a deployment here. As of 28 December 2026 it does this:
 
-| `type` | Sent on | Fields besides `type`, `productId` and `visitorId` |
-| --- | --- | --- |
-| `visit` | page load | `url`, `referrer`, and `utm_source`, `utm_medium`, `utm_campaign` when the URL has them |
-| `download` | click on a `Download for Windows` button (hero and closing CTA) | none |
-| `sponsor_click` | click on a link to GitHub Sponsors (hero `Sponsor`, Support / Tip `Leave a tip`, footer `Sponsor`) | none |
-
-`visitorId` is a random id kept in `localStorage` under `revlog_visitor_id`. There are no cookies and no personal data, as `BRIEF.md` requires.
+- On page load, it posts a `visit` to `https://revlog-rho.vercel.app/api/track`, with the page URL without its query string, the referrer and the UTM tags.
+- It keeps a random visitor id in `localStorage`, under `revlog-visitor`. It sets no cookies and collects no personal data.
+- It can also count clicks, but only on elements with a `data-revlog-event` attribute. No element has one: `BRIEF.md` drops click tracking.
 
 ## Technical decisions & why
 
@@ -70,9 +65,7 @@ The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_END
 - **`openGraph` only has the type and the URL.** Next.js copies the title and the description into it, and adds `app/opengraph-image.png`.
 - **Tests repeat the copy and URLs** instead of importing them, so an accidental change to either one fails.
 - **The security headers are set in `next.config.ts`**, on every path, and `X-Powered-By` is off. `X-Frame-Options: DENY` means no site can show this one in an iframe, ours included. There is no Content Security Policy.
-- **The tracking script is our own inline script**, not a file loaded from revlog, so the page loads no third-party code. `next/script` runs it after hydration.
-- **It finds the links by their `href`**, with one click listener on the document, so the blocks that hold them stay Server Components and their markup is the same with or without tracking. The selectors are in `lib/revlog.ts`. All three links to GitHub Sponsors are counted, wherever they are on the page. The nav `Download` link and the Feedback links are not.
-- **Events are sent with `sendBeacon`, as plain text**: it does not delay the navigation, and that content type needs no CORS preflight. The server must parse the body as JSON whatever its content type.
+- **The Revlog script is the snippet every Revlog user installs**, written directly in the layout with no helper and no variables, because this site is also a test of that installation. `afterInteractive` runs it after hydration, so it does not delay the page.
 - **No `typecheck` script**: `npm run build` already type-checks the project, tests included.
 - **No `AGENTS.md`**: `next dev` writes one by default, but agent instructions belong in `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.
 
@@ -90,8 +83,7 @@ The only external service is revlog, and it is optional. `NEXT_PUBLIC_REVLOG_END
 - The frame shows the bottom 394 px of the desktop, and the dock starts 58 px from the bottom. A panel taller than about 336 px is cut off at the top; the tallest scene, Coding, is about 305 px.
 - `overflow-x: hidden` on `body` hides an overflow without fixing it. Turn it off when checking the mobile layout.
 - The desktop stage scale is declared twice in `stage.module.css`. The first line is the fallback for browsers that cannot divide two CSS lengths; without it they would cut the pill and the panel off.
-- The revlog variables are read at build time, because `/` is static. After changing them in Vercel, redeploy.
-- If a Content Security Policy is added, it must allow the revlog origin in `connect-src`, and the inline tracking script.
-- `next/script` runs a script once per `id`, even across tests, so only one test per file can load it.
-- Vitest makes `document.defaultView` the global scope of the test, but a `<script>` tag runs in the window of jsdom. A stub made with `vi.stubGlobal` is not visible there.
+- Every load of the page in a browser counts as a visit, on previews and with `npm run dev` too. Block `revlog-rho.vercel.app` when you check the page in a browser. `npm test` sends nothing: jsdom does not download scripts.
+- If a Content Security Policy is added, it must allow `https://revlog-rho.vercel.app` in `script-src` and `connect-src`.
+- `next/script` adds a script once per URL, even across tests, so only one test per file can check it.
 - Vitest cannot render `async` Server Components. Keep components synchronous if they need a unit test.
