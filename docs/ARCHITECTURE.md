@@ -10,7 +10,7 @@ There is one route, `/`, prerendered as static HTML. It stacks the six blocks of
 
 ## Folders
 
-- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata, the Revlog script and the two Vercel components, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block. `icon.svg` (favicon), `apple-icon.png` and `opengraph-image.png` with its `.alt.txt` are Next.js file conventions: Next.js writes their tags in the `<head>`, so `metadata` does not list them.
+- `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata, the Revlog script and the two Vercel components, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block. `icon.svg` (favicon), `favicon.ico` (the same logo, for clients that only request `/favicon.ico`), `apple-icon.png` and `opengraph-image.png` with its `.alt.txt` are Next.js file conventions: Next.js writes their tags in the `<head>`, so `metadata` does not list them.
 - `components/`: one file per block (`nav`, `hero`, `stage`, `states`, `trust`, then `closing` and `footer` for block 6, with `support`, the Support / Tip section, between those two), each with its own CSS Module. `actions` and `status-icons` are shared.
   - `actions` is the download button and the source link, used by `hero` and `closing`. The `Sponsor` link of the hero is in `hero`, not in `actions`, because the closing CTA must not have it.
   - `stage` holds the state, the preview toolbar and the frame. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene; the rows of the two repos are in `panel`.
@@ -28,6 +28,7 @@ Every logo on the site comes from `assets/brand/`. When a master changes, remake
 | File | Made from | How |
 | --- | --- | --- |
 | `app/icon.svg`, `public/agentdock-mark.svg` | `agentdock-favicon.svg` | exact copies; `app/brand.test.ts` fails if they differ |
+| `app/favicon.ico` | `agentdock-favicon.svg` | the SVG drawn at 16, 32 and 48 px (with `sharp`, which Next.js installs), each saved as a transparent PNG inside one `.ico` |
 | `app/apple-icon.png` | `agentdock-icon-1024.png` | resized to 180×180 and flattened on `#050507`, because iOS does not support transparency there. The logo touches the edges: iOS rounds the corners itself |
 | `app/opengraph-image.png` | `agentdock-icon-1024.png` | 1200×630 screenshot of a small HTML page: the page background, the logo at 200 px, then `agentdock` and the headline in Inter. Its words are those of the page title, so remake it and its `.alt.txt` if the title changes |
 
