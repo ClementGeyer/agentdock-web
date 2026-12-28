@@ -8,7 +8,7 @@ agentdock-web is the promotional website for **agentdock**, a free MIT Windows d
 
 ## Stack
 
-Next.js (App Router) with TypeScript, deployed on Vercel. Node 22 (`.nvmrc`). `lint`, `test` and `build` scripts in `package.json`, committed lockfile, and at least one real single-run test. No database, CMS, auth or API routes. An optional, env-gated revlog tracking snippet is allowed: it reads `NEXT_PUBLIC_REVLOG_ENDPOINT` and `NEXT_PUBLIC_REVLOG_PRODUCT_ID`, and renders nothing when either is unset. **Zero environment variables** are required: the build and the Vercel preview must pass with none set.
+Next.js (App Router) with TypeScript, deployed on Vercel. Node 22 (`.nvmrc`). `lint`, `test` and `build` scripts in `package.json`, committed lockfile, and at least one real single-run test. No database, CMS, auth or API routes. The standard Revlog `<Script>` snippet (`src="https://revlog-rho.vercel.app/t.js"`, `data-product="agentdock-f22d0d3e"`, `strategy="afterInteractive"`) is loaded directly in `app/layout.tsx` with no environment variables. **Zero environment variables** are required: the build and the Vercel preview must pass with none set.
 
 ## Current priorities, in order
 
@@ -28,11 +28,11 @@ Next.js (App Router) with TypeScript, deployed on Vercel. Node 22 (`.nvmrc`). `l
 - The "Local by design / Open source" trust block keeps its heading, two-column layout, typography and spacing, but its three paragraphs use the approved plain-English overview above. Visible copy has no Rust, `gh` CLI, Tauri, WebView, cloud-relay or read-queries jargon.
 - Approved footer addition: a subtle `Sponsor` link after `GitHub`, to `https://github.com/sponsors/ClementGeyer`, with `target="_blank"` and `rel="noopener noreferrer"`. Same size and color as the other footer links.
 - Approved by Clément (27 Dec 2026): the hero gets a subtle quick link to `https://github.com/sponsors/ClementGeyer` (`target="_blank"`, `rel="noopener noreferrer"`) beside the secondary `View on GitHub →` link. It lives in `components/hero.tsx` only, not in the shared `components/actions.tsx`, so the closing CTA stays unchanged, and the primary `Download for Windows` CTA stays visually dominant. A warm Support / Tip section sits after the closing CTA and before the footer: AgentDock is free, open source and built solo, and anyone who finds it useful is invited to leave a one-time tip through a clear CTA button to the same Sponsors URL (new tab, `noopener noreferrer`). Tone: warm, honest, plain English, no fake perks, no pushiness, no MIT, license, Rust or Tauri wording. The footer `Sponsor` link stays.
-- Approved by Clément (26 Dec 2026): the optional revlog tracking snippet may record page visits (referrer and UTM tags) and clicks on the Windows download buttons and on every link to GitHub Sponsors (the hero `Sponsor` link, the Support / Tip `Leave a tip` button, and the footer `Sponsor` link; extended from the footer only to all three, approved by Clément on 27 Dec 2026). It sets no cookies, collects no personal data, and changes no visible design.
+- Approved by Clément (28 Dec 2026, replacing the 26–27 Dec env-gated `lib/revlog.ts` helper): use the standard Revlog `/t.js` `<Script>` snippet (`src="https://revlog-rho.vercel.app/t.js"`, `data-product="agentdock-f22d0d3e"`, `strategy="afterInteractive"`) directly in `app/layout.tsx` with zero environment variables so `agentdock-web` dogfoods the normal Revlog user installation. `/t.js` sets no cookies, collects no personal data, and changes no visible design; counting preview visits is acceptable and custom click tracking via `lib/revlog.ts` is intentionally removed.
 
 ## What I do not want
 
 - Extra pages, a blog, docs site, pricing, accounts, or a contact form.
 - Generic SaaS feature-card grids, eyebrow badges, fake metrics, testimonials, logo walls, emoji, or a fake editor/terminal/browser window or desktop icons inside the stage.
-- Environment variables, a backend, or third-party scripts required to build or view the page. The optional env-gated revlog tracking snippet is allowed and must render nothing when `NEXT_PUBLIC_REVLOG_ENDPOINT` or `NEXT_PUBLIC_REVLOG_PRODUCT_ID` is unset.
+- Environment variables, a backend, or third-party scripts required to build or view the page (the standard Revlog `/t.js` `<Script>` in `app/layout.tsx` is explicitly allowed with zero environment variables).
 - Claims that are not in `docs/DESIGN.md`, including auto-updates and "read-only token".
