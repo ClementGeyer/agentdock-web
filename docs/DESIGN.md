@@ -2,7 +2,7 @@
 
 Source of truth: the approved prototype \`index.html\` (AgentDock V1 landing page). Implement the site from this document alone. Where this document and a habit disagree, this document wins.
 
-The page is a static, single-route promotional site for **agentdock**, a free MIT Windows desktop pill that follows GitHub issues from queued to merged. It has the **six blocks** below, in this order, plus one Support / Tip section approved by Clément on 27 Dec 2026, placed after the closing CTA and before the footer:
+The page is a static, single-route promotional site for **agentdock**, a free MIT Mac and Windows desktop pill that follows GitHub issues from queued to merged. It has the **six blocks** below, in this order, plus one Support / Tip section approved by Clément on 27 Dec 2026, placed after the closing CTA and before the footer:
 
 1. Minimal top nav
 2. Editorial hero
@@ -36,7 +36,7 @@ High-craft dark-minimal, at the level of Alcove, Linear and Ghostty. Typography,
 - Text selection: background \`rgba(208,215,227,0.22)\`, text \`#fff\`.
 - Keyboard focus: \`:focus-visible { outline: 2px solid #D0D7E3; outline-offset: 3px; border-radius: 6px; }\`
 - Links inherit color and have no underline.
-- Page metadata: \`<title>agentdock — Track your coding agent fleet from your desktop.</title>\`, description \`A small Windows pill that follows every issue from queued to merged.\`, \`lang="en"\`.
+- Page metadata: \`<title>agentdock — Track your coding agent fleet from your desktop.</title>\`, description \`A small desktop pill for Mac and Windows that follows every issue from queued to merged.\`, \`lang="en"\`.
 
 ---
 
@@ -188,14 +188,14 @@ Centered.
 
 - H1, exact: \`Track your coding agent fleet from your desktop.\`
   Desktop line break after "fleet": \`Track your coding agent fleet\` / \`from your desktop.\` (a \`<br class="hb">\` hidden at ≤ 760 px).
-- Sub, exact: \`A small Windows pill that tracks every issue from queued to merged — what your agents are coding, which checks failed, and what is waiting on you.\`
+- Sub, exact: \`A small Mac and Windows pill that tracks every issue from queued to merged — what your agents are coding, which checks failed, and what is waiting on you.\`
   Model-agnostic ("your agents", never a single vendor). Two balanced lines on desktop, max-width 720 px.
 - Actions, centered, gap 26 px:
-  - Primary: \`Download for Windows\` with a 16 px Windows logo glyph → \`https://github.com/ClementGeyer/agentdock/releases/latest\`. Height 46 px, padding 0 20 px, radius 10 px, fill \`#F5F7FA\`, ink \`#050507\`, shadow \`0 1px 0 rgba(255,255,255,0.6) inset, 0 10px 30px -12px rgba(245,247,250,0.28)\`. Hover: \`#fff\`, \`translateY(-1px)\`. Transition 160 ms, easing \`cubic-bezier(0.22, 1, 0.36, 1)\`.
+  - Downloads (Mac + Windows, approved 29 Dec 2026): two buttons, \`Download for Mac\` (universal: Apple Silicon and Intel) and \`Download for Windows\`, both → \`https://github.com/ClementGeyer/agentdock/releases/latest\`. The visitor's OS chooses which one is primary: macOS makes \`Download for Mac\` primary; Windows and anything else make \`Download for Windows\` primary. Both buttons keep fixed positions and only their style swaps after mount, so there is no hydration mismatch and no layout shift. The primary button uses the existing primary style that follows; the other download button is visually secondary. \`Download for Windows\` keeps the 16 px Windows logo glyph. Height 46 px, padding 0 20 px, radius 10 px, fill \`#F5F7FA\`, ink \`#050507\`, shadow \`0 1px 0 rgba(255,255,255,0.6) inset, 0 10px 30px -12px rgba(245,247,250,0.28)\`. Hover: \`#fff\`, \`translateY(-1px)\`. Transition 160 ms, easing \`cubic-bezier(0.22, 1, 0.36, 1)\`.
   - Windows glyph path (viewBox \`0 0 16 16\`, \`fill="currentColor"\`): \`M1.2 2.9 6.9 2.1v5.5H1.2V2.9Zm6.5-.9 7.1-1v6.6H7.7V2Zm0 6.4h7.1V15l-7.1-1V8.4Zm-6.5 0h5.7v5.5l-5.7-.8V8.4Z\`
   - Secondary: \`View on GitHub →\` → \`https://github.com/ClementGeyer/agentdock\`. The arrow moves \`translateX(3px)\` on hover (200 ms).
 - Meta line, exact: \`Free & open source\`. Nothing else (no "Connects in seconds", no \`gh\` requirement).
-- Approved 27 Dec 2026: a subtle quick link \`Sponsor\` (or \`Leave a tip\`) to \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`, placed in the hero beside the secondary \`View on GitHub →\` link. Quieter than the secondary link (faint metadata \`#8A909C\`, hover \`#F5F7FA\`), so \`Download for Windows\` stays dominant. Hero only: the closing CTA keeps its two actions.
+- Approved 27 Dec 2026: a subtle quick link \`Sponsor\` (or \`Leave a tip\`) to \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`, placed in the hero beside the secondary \`View on GitHub →\` link. Quieter than the secondary link (faint metadata \`#8A909C\`, hover \`#F5F7FA\`), so the primary download CTA (Mac or Windows, depending on the visitor's OS) stays dominant. Hero only: the closing CTA does not get the Sponsor link; it keeps the same actions row as the hero (the Mac and Windows download buttons and \`View on GitHub →\`).
 
 ### Block 3 — Windows 11 desktop stage
 
@@ -276,11 +276,11 @@ A sleek horizontal bar spanning the full stage width, **above** the Windows desk
   2. \`It sits quietly as a small pill in the corner of your screen, expands when you want details, and only notifies you when something merges, fails, or needs you.\`
   3. `Runs locally. Read-only GitHub access. No account, no cloud.`
 
-  Approved plain-English copy, exact. Keep the heading, the two-column layout, the typography and the spacing. The MIT license paragraph and the unsigned-installer / SmartScreen line are removed: visible copy never mentions MIT or any license, an unsigned installer, SmartScreen or a security prompt.
+  Approved plain-English copy, exact. Keep the heading, the two-column layout, the typography and the spacing. The MIT license paragraph and the unsigned-installer / SmartScreen line are removed: visible copy never mentions MIT or any license, an unsigned installer, SmartScreen or a security prompt. One exception, exact: "macOS: the app isn't notarized yet. On first launch, allow it once in System Settings → Privacy & Security → Open Anyway."
 
 ### Block 6 — Closing CTA and footer
 
-- Close: padding 128 px top, 120 px bottom, centered. Heading \`Keep your agents in sight.\` Then the same actions row as the hero: \`Download for Windows\` → \`https://github.com/ClementGeyer/agentdock/releases/latest\`, \`View on GitHub →\` → \`https://github.com/ClementGeyer/agentdock\`.
+- Close: padding 128 px top, 120 px bottom, centered. Heading \`Keep your agents in sight.\` Then the same actions row as the hero: the \`Download for Mac\` and \`Download for Windows\` buttons, both → \`https://github.com/ClementGeyer/agentdock/releases/latest\`, with the primary one chosen by the visitor's OS, and \`View on GitHub →\` → \`https://github.com/ClementGeyer/agentdock\`.
 - Footer: \`border-top: 1px solid rgba(255,255,255,0.08)\`. Inner row space-between, padding 26 px top, 30 px bottom, 13 px, \`#8A909C\`. Hover links \`#F5F7FA\`.
   - Left: \`Built by Clément Geyer (@clem_cc0)\`, linked to \`https://x.com/clem_cc0\`.
   - Right, gap 22 px: \`GitHub\` → \`https://github.com/ClementGeyer/agentdock\`; subtle \`Sponsor\` → \`https://github.com/sponsors/ClementGeyer\`, with \`target="_blank"\` and \`rel="noopener noreferrer"\`. Same size and color as the other footer links.
@@ -481,7 +481,7 @@ The mobile hero is deliberately calm and uncramped: the controls and the top of 
 - [ ] Panel header is icon-only: counts left, Pin + Settings right, no Lock, no summary sentence.
 - [ ] Coding status line is never truncated; model and effort sit under the track with steps and ref on the right.
 - [ ] Needs input icon is the S3 diamond everywhere, never a bullseye.
-- [ ] Trust block contains the three approved plain-English paragraphs of Block 5, exact. "read-only token" appears nowhere. No auto-update claim. No visible copy mentions MIT or a license, an unsigned installer, SmartScreen, a security prompt, Rust, the \`gh\` CLI, Tauri, WebView, a cloud relay or read queries. The footer has no \`MIT License\` link and keeps the \`Sponsor\` link.
+- [ ] Trust block contains the three approved plain-English paragraphs of Block 5, exact. "read-only token" appears nowhere. No auto-update claim. No visible copy mentions MIT or a license, an unsigned installer, SmartScreen, a security prompt (single exception, exact: "macOS: the app isn't notarized yet. On first launch, allow it once in System Settings → Privacy & Security → Open Anyway."), Rust, the \`gh\` CLI, Tauri, WebView, a cloud relay or read queries. The footer has no \`MIT License\` link and keeps the \`Sponsor\` link.
 - [ ] Links point to the targets listed above.
 - [ ] Click, query params and scene switching behave as in section 6; focus rings visible; reduced motion disables transitions.
 - [ ] At 390 px: calm hero (nav 56 px, 52 px top padding, 34 px H1 on 3 lines), stacked CTA, one quiet header line (\`Interactive preview\` + \`Show pill\` / \`Show panel\`) over one 4-segment bar, unclipped mobile-native AgentDock stage with no desktop crop, 2×2 states, stacked trust, \`scrollWidth === 390\`.
