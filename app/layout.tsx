@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://getagentdock.app"),
   title: "agentdock — Track your coding agent fleet from your desktop.",
   description:
-    "A small Windows pill that follows every issue from queued to merged.",
+    "A small desktop pill for Mac and Windows that follows every issue from queued to merged.",
   alternates: { canonical: "/" },
   // Next.js adds the title and description above, and app/opengraph-image.png.
   openGraph: { type: "website", url: "https://getagentdock.app" },
