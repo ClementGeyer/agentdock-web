@@ -24,7 +24,7 @@ test("the page metadata matches the copy approved in docs/DESIGN.md", () => {
     "agentdock — Track your coding agent fleet from your desktop.",
   );
   expect(metadata.description).toBe(
-    "A small Windows pill that follows every issue from queued to merged.",
+    "A small desktop pill for Mac and Windows that follows every issue from queued to merged.",
   );
   expect(viewport.colorScheme).toBe("dark");
 });

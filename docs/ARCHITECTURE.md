@@ -6,13 +6,13 @@
 
 Next.js 16 (App Router, TypeScript) app deployed on Vercel: `main` is production, `debug` and pull requests get preview deployments.
 
-There is one route, `/`, prerendered as static HTML. It stacks the six blocks of `docs/DESIGN.md`, plus the Support / Tip section between the closing CTA and the footer. Block 3, the Windows 11 stage, is the only interactive part and the only Client Component; its content is a fixed mock, not live data. There is one breakpoint, 760 px; at that width and below there is no desktop, and the stage only holds the pill or the panel.
+There is one route, `/`, prerendered as static HTML. It stacks the six blocks of `docs/DESIGN.md`, plus the Support / Tip section between the closing CTA and the footer. Block 3, the Windows 11 stage, is the only interactive part; its content is a fixed mock, not live data. The only other Client Component is `actions`, which picks the primary download from the visitor's OS. There is one breakpoint, 760 px; at that width and below there is no desktop, and the stage only holds the pill or the panel.
 
 ## Folders
 
 - `app/`: the App Router. `layout.tsx` holds the `<html>` shell, the fonts, the page metadata, the Revlog script and the two Vercel components, `page.tsx` is the `/` route and only lists the blocks in order. `globals.css` holds the design tokens, the element defaults and `.wrap`, the container of every block. `icon.svg` (favicon), `favicon.ico` (the same logo, for clients that only request `/favicon.ico`), `apple-icon.png` and `opengraph-image.png` with its `.alt.txt` are Next.js file conventions: Next.js writes their tags in the `<head>`, so `metadata` does not list them.
 - `components/`: one file per block (`nav`, `hero`, `stage`, `states`, `trust`, then `closing` and `footer` for block 6, with `support`, the Support / Tip section, between those two), each with its own CSS Module. `actions` and `status-icons` are shared.
-  - `actions` is the download button and the source link, used by `hero` and `closing`. The `Sponsor` link of the hero is in `hero`, not in `actions`, because the closing CTA must not have it.
+  - `actions` is the Mac and Windows download buttons and the source link, used by `hero` and `closing`. The same file has `MacNote`, the "Open Anyway" note that both show under the buttons. The `Sponsor` link of the hero is in `hero`, not in `actions`, because the closing CTA must not have it.
   - `stage` holds the state, the preview toolbar and the frame. It renders `taskbar`, `pill` and `panel`, which only draw what they are given. `scene-counts` is what the pill and the panel header both show for a scene; the rows of the two repos are in `panel`.
 - `assets/brand/`: the master files of the logo, Option A (Docking Aperture, Amber). Do not edit them, and do not link to them: they are not served. See "Brand assets".
 - `public/`: files served as they are. Only `agentdock-mark.svg`, the logo of the nav.
@@ -60,6 +60,9 @@ Vercel gets the page views from `<Analytics />` (Web Analytics) and the Web Vita
 - **The mobile layout is CSS only.** A module that needs mobile rules ends with one `@media (max-width: 760px)` block, and `globals.css` has the one for `.wrap`. The width is repeated because a media query cannot read a CSS variable. The markup is the same at every width: what only exists on one side, such as the taskbar or the marks and dots of the scene buttons, is hidden with `display: none` on the other.
 - **Fonts come from `next/font/google`**, which downloads them at build time and serves them from our own domain. `adjustFontFallback` is off so the font stacks are exactly those of `docs/DESIGN.md`. JetBrains Mono, which `docs/DESIGN.md` reserves for inline code, is not loaded and `code` has no style, because no visible copy uses it.
 - **The stage reads the query string in the browser**, with `useSyncExternalStore`, so `/` stays static. The HTML always holds the default state (panel open, Needs you), which can show for a moment before `?view=` or `?scene=` applies on a slow connection. Avoiding that needs an inline script that repeats the parsing and the scenes, which is not worth it for a preview link.
+- **The visitor's OS is read in the browser**, with `useSyncExternalStore` too, so the HTML is the same for everyone. It has Windows as the primary download, which is also the choice for any OS that is not macOS. On a Mac, `data-primary` moves to the other button when React hydrates. The CSS under `data-primary` only changes colors, so nothing moves.
+- **Both downloads link to `/releases/latest`**, not to a file: the asset names contain the version, so a direct link would break at the next release.
+- **The macOS note is shown on every OS**, because everyone sees the Mac download. It also keeps the layout the same for all.
 - **`data-open` and `data-scene` on the dock hold its state**, as `docs/DESIGN.md` asks. The CSS Modules of the pill and the panel select on `data-open` to fade; `data-scene` has no style of its own.
 - **The pill and the panel are both always in the DOM**, so they can fade. The hidden one is `inert`, which keeps it out of the Tab order. A click on either one makes it inert, so the code moves focus to the other: to Unpin in the panel, or to the pill.
 - **The dock only reacts to clicks, not to hovering.** The open panel covers the pill, so if hovering opened it, the click meant for the pill would land on the panel and close it.
@@ -88,7 +91,7 @@ Vercel gets the page views from `<Analytics />` (Web Analytics) and the Web Vita
 - jsdom 31 needs Node 22.22.2 or later within Node 22.
 - `npm run build` needs network access to Google Fonts.
 - `next/font/google` only works inside the Next.js compiler. A test that imports `app/layout.tsx` must mock it, as `app/layout.test.tsx` does.
-- At 1440×900 the open panel ends 5 px above the fold. More extra height than that in the nav, the hero or the toolbar pushes it below, which `docs/DESIGN.md` forbids.
+- At 1440×900 the open panel ends 5 px above the fold. More extra height than that in the nav, the hero or the toolbar pushes it below, which `docs/DESIGN.md` forbids. The macOS note sits inside the 40 px that `docs/DESIGN.md` sets between the `Free & open source` line and the toolbar, so it only fits there on one line. It wraps to two just above the breakpoint (at 761 px, for example), where the panel is well above the fold.
 - The toolbar just fits on one line at 761 px, with 6 px to spare. A longer label or a wider gap overflows there first.
 - The desktop is authored at 1040×598 px and scaled to the frame, so a size in `taskbar`, `pill` or `panel` is about 12% larger on screen at full width, and 33% smaller at 761 px. At ≤ 760 px nothing is scaled.
 - The frame shows the bottom 394 px of the desktop, and the dock starts 58 px from the bottom. A panel taller than about 336 px is cut off at the top; the tallest scene, Coding, is about 305 px.
