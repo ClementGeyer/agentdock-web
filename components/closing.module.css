@@ -11,6 +11,10 @@
   letter-spacing: -0.035em;
 }
 
+.note {
+  margin-top: 18px;
+}
+
 @media (max-width: 760px) {
   .closing {
     padding: 80px 0 72px;

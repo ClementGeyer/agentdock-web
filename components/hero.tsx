@@ -1,5 +1,5 @@
 import { SPONSOR_URL } from "@/lib/links";
-import { Actions } from "./actions";
+import { Actions, MacNote } from "./actions";
 import styles from "./hero.module.css";
 
 export function Hero() {
@@ -10,7 +10,8 @@ export function Hero() {
         <br /> from your desktop.
       </h1>
       <p className={styles.sub}>
-        A small Windows pill that tracks every issue from queued to merged —
+        A small Mac and Windows pill that tracks every issue from queued to
+        merged —
         <br /> what your agents are coding, which checks failed, and what is
         waiting on you.
       </p>
@@ -26,6 +27,7 @@ export function Hero() {
         </a>
       </div>
       <p className={styles.meta}>Free &amp; open source</p>
+      <MacNote className={styles.note} />
     </section>
   );
 }

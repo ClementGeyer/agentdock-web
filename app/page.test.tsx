@@ -8,6 +8,8 @@ const SPONSOR = "https://github.com/sponsors/ClementGeyer";
 const X = "https://x.com/clem_cc0";
 const FEEDBACK_EMAIL =
   "mailto:cge.devpro@gmail.com?subject=AgentDock%20feedback";
+const MAC_NOTE =
+  "macOS: the app isn't notarized yet. On first launch, allow it once in System Settings → Privacy & Security → Open Anyway.";
 
 beforeEach(() => {
   render(<Home />);
@@ -28,8 +30,9 @@ test("the nav, main and footer links go to the approved targets", () => {
     ["Download", DOWNLOAD],
   ]);
 
-  // The hero and the closing CTA share the same two actions.
+  // The hero and the closing CTA share the same three actions.
   const actions = [
+    ["Download for Mac", DOWNLOAD],
     ["Download for Windows", DOWNLOAD],
     ["View on GitHub →", GITHUB],
   ];
@@ -121,8 +124,9 @@ test("the headings are exact and in order", () => {
 test("the body copy is exact", () => {
   const paragraphs = [...document.querySelectorAll("p")];
   expect(paragraphs.map((p) => p.textContent)).toEqual([
-    "A small Windows pill that tracks every issue from queued to merged — what your agents are coding, which checks failed, and what is waiting on you.",
+    "A small Mac and Windows pill that tracks every issue from queued to merged — what your agents are coding, which checks failed, and what is waiting on you.",
     "Free & open source",
+    MAC_NOTE,
     "Checks failed, or your agent is waiting on your answer.",
     "Your agent is coding. Open the panel to see the current step.",
     "The pull request merged and the issue is closed.",
@@ -130,6 +134,7 @@ test("the body copy is exact", () => {
     "agentdock watches your GitHub repos for AI coding agents (Claude, Codex, Copilot, Cursor, Devin, Jules, Grok) so you can see what is working, in review, or queued at a glance.",
     "It sits quietly as a small pill in the corner of your screen, expands when you want details, and only notifies you when something merges, fails, or needs you.",
     "Runs locally. Read-only GitHub access. No account, no cloud.",
+    MAC_NOTE,
     "agentdock is free, open source, and built solo. If you find it useful, you can leave a one-time tip on GitHub Sponsors to say thanks.",
     "Feedback? Email me or reach me on X.",
   ]);

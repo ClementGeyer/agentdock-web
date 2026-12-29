@@ -1,5 +1,5 @@
 .hero {
-  padding: 52px 0 40px;
+  padding: 52px 0 18px;
   text-align: center;
 }
 
@@ -47,6 +47,12 @@
   letter-spacing: 0.005em;
 }
 
+/* With the bottom padding of the hero, one line of note fills the 40px between
+   the line above and the toolbar, so it does not push the stage down. */
+.note {
+  margin-top: 4px;
+}
+
 @media (max-width: 760px) {
   .hero {
     padding-bottom: 48px;
@@ -75,6 +81,10 @@
 
   .meta {
     font-size: 12px;
+  }
+
+  .note {
+    margin-top: 8px;
   }
 
   /* The line breaks are placed for the desktop widths. */
