@@ -5,5 +5,7 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
+  { linterOptions: { reportUnusedDisableDirectives: "error" } },
+
   globalIgnores([".next/**", "out/**", "coverage/**", "next-env.d.ts"]),
 ]);
