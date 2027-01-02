@@ -1,6 +1,6 @@
 # Architecture
 
-<!-- How the code is organized and why. Claude updates it in the same PR as the code. Describe the present, replace what is no longer true. -->
+<!-- How the code is organized and why. Update affected sections when technical decisions change. Describe the present, replace what is no longer true. -->
 
 ## Overview
 
@@ -81,7 +81,7 @@ Vercel gets the page views from `<Analytics />` (Web Analytics) and the Web Vita
 - **The Revlog script is the snippet every Revlog user installs**, written directly in the layout with no helper and no variables, because this site is also a test of that installation. `afterInteractive` runs it after hydration, so it does not delay the page.
 - **The Vercel components come from the `/next` entry points** of their packages, which read the route from the App Router. They wrap themselves in `Suspense`, so `/` stays static.
 - **`npm run typecheck` runs `next typegen` first**, so it works on a fresh checkout, where `next-env.d.ts` and the route types do not exist yet. CI runs it before the build, which checks the types again.
-- **No `AGENTS.md`**: `next dev` writes one by default, but agent instructions belong in `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.
+- **Agent instructions**: we maintain [AGENTS.md](../AGENTS.md) by hand. Claude imports it through `CLAUDE.md`. `agentRules` and `experimental.agentUpgrade` are off in `next.config.ts`. This also turns off the Next.js CLI's security upgrade reminders.
 
 ## Pitfalls
 

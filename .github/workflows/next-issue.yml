@@ -1,20 +1,14 @@
 name: Next issue
 
-# Hands "ready" issues to Claude one at a time, and retries the current one if it stalls.
+# Only an explicit queue event or a successful merge advances the batch.
 on:
   issues:
     types: [labeled]
-  workflow_dispatch: # also called by the auto-merge workflow
-  schedule:
-    - cron: "17 */3 * * *" # safety net: picks work back up after a usage limit
+  workflow_dispatch:
 
 permissions:
   contents: read
   issues: write
-  pull-requests: read
-  actions: write # reruns a failed review, starts the auto-merge
-  checks: read
-  statuses: read
 
 concurrency:
   group: next-issue
@@ -23,13 +17,10 @@ concurrency:
 jobs:
   next:
     if: |
-      (
-        github.event_name == 'schedule' ||
-        github.actor == github.repository_owner ||
-        github.actor == 'github-actions[bot]'
-      ) && (
-        github.event_name != 'issues' || github.event.label.name == 'ready' || github.event.label.name == 'blocked'
-      )
+      (github.event_name == 'issues' && github.actor == github.repository_owner &&
+        (github.event.label.name == 'ready' || github.event.label.name == 'blocked')) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+        (github.actor == github.repository_owner || github.actor == 'github-actions[bot]'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
