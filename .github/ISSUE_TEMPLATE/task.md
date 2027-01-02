@@ -1,9 +1,9 @@
 ---
 name: Task
-about: One piece of work for Claude, doable in a single PR
+about: One testable change for a desktop session or the automated queue
 ---
 
-<!-- The Claude who picks this up has never seen your conversations. Write everything it needs here or in the repo. -->
+<!-- Include the context needed to continue without chat history. Leave ready and in-progress off desktop work. Adding ready can start Claude. -->
 
 ## Goal
 
